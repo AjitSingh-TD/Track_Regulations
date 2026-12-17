@@ -1,0 +1,8 @@
+{
+  "name": "track-regulations-build",
+  "private": true,
+  "description": "Turns UCI regulations PDFs into data for the Track Regulations app",
+  "dependencies": {
+    "pdfjs-dist": "3.11.174"
+  }
+}

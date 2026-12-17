@@ -1,0 +1,23 @@
+{
+ "books": {
+  "part-3": {
+   "part": "3",
+   "title": "Track Races",
+   "current": "2026-09-01",
+   "versions": [
+    {
+     "vid": "2026-09-01",
+     "version": "01.09.2026",
+     "at": 1797485507438,
+     "json": "data/part-3/2026-09-01.json",
+     "pdf": "data/part-3/2026-09-01.pdf",
+     "articles": 563,
+     "file": "UCI Part 3 Track 01.09.2026.pdf"
+    }
+   ]
+  }
+ },
+ "processed": {
+  "878aea01ba6b111a3843c702e5eebfc04e732e0f88f5e6d413cbcc41a7e8993f": "part-3/2026-09-01"
+ }
+}
