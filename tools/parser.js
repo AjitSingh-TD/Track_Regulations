@@ -54,6 +54,58 @@ var RegParser = (function () {
     return lines.filter(L => L.text && !(L.h < 7 && L.text.length < 8) && !/^UCI CYCLING REGULATIONS$/i.test(L.text) && !/^E\d{3,4}\b.*\d+$/.test(L.text) && !(L.y < 60 && /^\d+$/.test(L.text)));
   }
 
+  // ---- drawings and images: where they sit on the page ----
+  function mul(m, n) { return [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]]; }
+  function tbox(m, x0, y0, x1, y1) { const P = [[x0, y0], [x1, y0], [x0, y1], [x1, y1]].map(([x, y]) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]]); const xs = P.map(q => q[0]), ys = P.map(q => q[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; }
+  async function graphics(page, OPS) {
+    const ol = await page.getOperatorList(); let m = [1, 0, 0, 1, 0, 0]; const st = [], out = [];
+    for (let i = 0; i < ol.fnArray.length; i++) {
+      const f = ol.fnArray[i], a = ol.argsArray[i];
+      if (f === OPS.save) st.push(m); else if (f === OPS.restore) m = st.pop() || m;
+      else if (f === OPS.transform) m = mul(m, a);
+      else if (f === OPS.paintFormXObjectBegin) { st.push(m); if (a && a[0]) m = mul(m, a[0]); }
+      else if (f === OPS.paintFormXObjectEnd) m = st.pop() || m;
+      else if (f === OPS.paintImageXObject || f === OPS.paintInlineImageXObject || f === OPS.paintImageMaskXObject || f === OPS.paintImageXObjectRepeat) out.push({ img: true, b: tbox(m, 0, 0, 1, 1) });
+      else if (f === OPS.constructPath) { const mm = a && a[2]; if (mm && mm.length === 4 && isFinite(mm[0]) && isFinite(mm[2])) out.push({ img: false, b: tbox(m, mm[0], mm[2], mm[1], mm[3]) }); }
+    }
+    return out;
+  }
+  function gfxRegions(boxes, W, H) {
+    const bs = boxes.filter(x => { const w = x.b[2] - x.b[0], h = x.b[3] - x.b[1];
+      if (!isFinite(w) || !isFinite(h)) return false;
+      if (w > W * 0.85 && h > H * 0.8) return false;
+      if (x.b[3] < 45 || x.b[1] > H - 60) return false;
+      return w > 0.5 || h > 0.5; }).sort((a, b) => b.b[3] - a.b[3]);
+    const R = [];
+    const near = (a, b) => b[1] <= a[3] + 8 && b[3] >= a[1] - 8;
+    const join = (a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])];
+    for (const x of bs) { const r = R.find(r => near(r.b, x.b)); if (r) { r.b = join(r.b, x.b); r.img = r.img || x.img; } else R.push({ b: x.b.slice(), img: x.img }); }
+    for (let i = 0; i < R.length; i++) for (let j = i + 1; j < R.length; j++) if (near(R[i].b, R[j].b)) { R[i].b = join(R[i].b, R[j].b); R[i].img = R[i].img || R[j].img; R.splice(j, 1); j = i; }
+    return R.filter(r => (r.b[3] - r.b[1]) >= 18 && (r.b[2] - r.b[0]) >= 60);
+  }
+  // lines laid out in columns with no borders: find runs of them
+  function colGaps(L) {
+    const cs = L.cells.filter(c => c.x >= L.textX - 8); let n = 0;
+    for (let i = 1; i < cs.length; i++) { const p = cs[i - 1], g = cs[i].x - (p.x + p.w); if (g > 14 && !(i === 1 && p.s.length <= 3)) n++; }
+    return n;
+  }
+  function textRegions(lines, step) {
+    const out = []; let run = null;
+    const close = () => { if (run && run.n >= 2) out.push({ b: run.b, img: false, text: true }); run = null; };
+    for (const L of lines) {
+      if (L.inReg) { close(); continue; }
+      const tl = colGaps(L) >= 1 && !/^[-–•▪]/.test(L.text);
+      const bx = [Math.min(...L.cells.map(c => c.x)), L.y - 3, Math.max(...L.cells.map(c => c.x + c.w)), L.y + L.h + 1];
+      if (tl) {
+        if (run && run.last - L.y < step * 2.6) { run.b = [Math.min(run.b[0], bx[0]), bx[1], Math.max(run.b[2], bx[2]), run.b[3]]; run.n++; run.last = L.y; run.lines.push(L); }
+        else { close(); run = { b: bx, n: 1, last: L.y, lines: [L] }; }
+      } else if (run && run.last - L.y < step * 1.6 && L.x >= L.textX - 8 && !ART.test(L.text)) { run.b[1] = bx[1]; run.b[0] = Math.min(run.b[0], bx[0]); run.b[2] = Math.max(run.b[2], bx[2]); run.last = L.y; run.lines.push(L); }
+      else close();
+    }
+    close();
+    return out;
+  }
+
   function bigGaps(L) {
     let n = 0;
     for (let i = 1; i < L.cells.length; i++) {
@@ -63,7 +115,7 @@ var RegParser = (function () {
     return n;
   }
 
-  async function parse(pdf, onProgress) {
+  async function parse(pdf, onProgress, OPS) {
     const pages = [];
     for (let p = 1; p <= pdf.numPages; p++) {
       const page = await pdf.getPage(p);
@@ -74,6 +126,9 @@ var RegParser = (function () {
       lines.forEach(l => { const k = Math.round(l.x / 4) * 4; hist[k] = (hist[k] || 0) + 1; });
       const textX = +Object.keys(hist).sort((a, b) => hist[b] - hist[a])[0] || 0;
       lines.forEach(l => { l.page = p; l.margin = l.x < textX - 22; l.textX = textX; });
+      lines.W = vp.width; lines.H = vp.height; lines.rot = page.rotate || 0;
+      lines.regions = [];
+      if (OPS) { try { lines.regions = gfxRegions(await graphics(page, OPS), vp.width, vp.height); } catch (e) { lines.regions = []; } }
       pages.push(lines);
       if (onProgress) onProgress(p, pdf.numPages);
       page.cleanup && page.cleanup();
@@ -133,9 +188,27 @@ var RegParser = (function () {
       steps.sort((a, b) => a - b);
       lineStep = steps.length ? steps[Math.floor(steps.length / 2)] : 13;
       prev = null;
+      // pictures: drawings/images, plus tables laid out without borders
+      const inside = (L, r) => L.y + 2 >= r.b[1] - 3 && L.y <= r.b[3] + 3 && L.cells.some(c => c.x + c.w > r.b[0] - 3 && c.x < r.b[2] + 3);
+      const regs = (lines.regions || []).slice();
+      lines.forEach(L => { L.inReg = regs.find(r => inside(L, r)) || null; });
+      for (const r of textRegions(lines, lineStep)) { regs.push(r); lines.forEach(L => { if (!L.inReg && inside(L, r)) L.inReg = r; }); }
+      if (regs.length) {
+        regs.forEach(r => { r.p = pi + 1; r.fig = true; r.y = r.b[3] + 0.01; r.text = '' ; r.cells = []; });
+        lines.push(...regs.map(r => ({ fig: r, y: r.y, page: pi + 1, text: '', cells: [] })));
+        lines.sort((a, b) => b.y - a.y);
+      }
       // table of contents pages: dotted leaders on many lines
       if (!started && lines.filter(l => /\.{6,}/.test(l.text)).length >= 4) continue;
       for (const line of lines) {
+        if (line.fig) {
+          if (!started || !chap) continue;
+          const r = line.fig, W = lines.W, H = lines.H;
+          const pad = 6, b = [Math.max(0, r.b[0] - pad), Math.max(0, r.b[1] - pad), Math.min(W, r.b[2] + pad), Math.min(H, r.b[3] + pad)].map(v => Math.round(v));
+          if (tbl) { const pa = book.articles.find(a => a.n === tbl.art); if (pa) pa.b.push({ k: 'img', p: line.page, r: b, w: W, h: H, t: 1 }); continue; }
+          ensureArt(line); art.b.push({ k: 'img', p: line.page, r: b, w: W, h: H, t: r.img ? 0 : 1 });
+          continue;
+        }
         if (!started && /\.{8,}\s*\d*$/.test(line.text)) continue;
         let t = line.text;
         const SUF = /^((?:bis|ter|quater|quarter|quinquies|sexies|septies|octies|nonies|decies)|[a-h])$/i;
@@ -181,6 +254,12 @@ var RegParser = (function () {
         }
         if (sect && !art && !pendingHead && /^[a-z]/.test(t) && !newPara && chap.sections[chap.sections.length - 1] === sect) { sect.title += ' ' + t; continue; }
         if (chap && chap.appendix) { ensureArt(line); art.b.push({ k: 'pre', x: line.cells.map(c => c.s).join('   ') }); continue; }
+
+        // text inside a picture: kept for search, not shown as text
+        if (line.inReg && !tbl && !(ART.test(t) && line.margin) && !MOD.test(t) && !inMod && !/^Column\s+1\b/.test(t)) {
+          if (art) art.st = (art.st ? art.st + ' ' : '') + t;
+          continue;
+        }
 
         // modification notes
         if (inMod || MOD.test(t)) {

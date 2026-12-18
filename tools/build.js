@@ -28,7 +28,7 @@ const vidOf = v => { const m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(v || ''); retu
     let book;
     try {
       const pdf = await pdfjs.getDocument({ data: new Uint8Array(buf), verbosity: 0 }).promise;
-      book = await RegParser.parse(pdf);
+      book = await RegParser.parse(pdf, null, pdfjs.OPS);
     } catch (e) { fail(`${f}: could not open this PDF (${e.message})`); }
     const n = book.articles.filter(a => a.n).length;
     if (book.part === '?' || n < 20) fail(`${f}: does not look like a UCI regulations PDF (part ${book.part}, ${n} articles found). Nothing was published. Remove or replace this file.`);

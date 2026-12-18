@@ -142,6 +142,12 @@ nav.tabs a[aria-current=page]{color:var(--red);font-weight:600}
 .pen b{font-weight:600}.pen+.pen{margin-top:6px}.pen em{display:block;font-style:normal;font-size:12px;color:var(--mute)}
 .fnote{margin:6px 0 0 48px;font-size:14px;color:var(--mute)}
 .fsub{padding:12px 0 2px;font-weight:600;display:flex;gap:10px}.fsub i{font-style:normal;color:var(--mute);width:38px;flex:none}
+.pdfimg{margin:12px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in;position:relative}
+.pdfimg canvas{display:block;width:100%;height:auto}
+.pdfimg .ph{display:grid;place-items:center;height:100%;min-height:80px;color:#5d666e;font-size:14px;padding:12px;text-align:center}
+.pdfimg figcaption{font-size:12px;color:var(--mute);background:var(--panel);padding:6px 10px;border-top:1px solid var(--line)}
+.zoomwrap{overflow:auto;max-height:70vh;background:#fff;border-radius:8px;touch-action:pan-x pan-y pinch-zoom}
+.zoomwrap canvas{display:block}
 .pdfp{margin:6px 0 0 48px;border:1px solid var(--line);background:none;border-radius:8px;min-height:32px;padding:0 10px;font-size:13px;color:var(--mute)}
 .notes{margin-top:20px;font-size:14px;color:var(--mute)}
 </style>
@@ -292,6 +298,7 @@ function blocksHTML(bl, hi) {
     if (b.k === 'li') { let s = '<ul>'; while (i < bl.length && bl[i].k === 'li') s += `<li>${tx(bl[i++].x)}</li>`; out += s + '</ul>'; continue; }
     if (b.k === 'tr') { let s = '<div class="scroll"><table>'; while (i < bl.length && bl[i].k === 'tr') s += '<tr>' + bl[i++].x.map(c => `<td>${tx(c)}</td>`).join('') + '</tr>'; out += s + '</table></div>'; continue; }
     if (b.k === 'pre') { out += `<pre>${esc(b.x)}</pre>`; i++; continue; }
+    if (b.k === 'img') { const r = b.r; out += `<figure class="pdfimg" data-p="${b.p}" data-r="${r.join(',')}" data-h="${b.h}" style="aspect-ratio:${(r[2] - r[0]).toFixed(1)}/${(r[3] - r[1] + 0).toFixed(1)}"><div class="ph">Loading ${b.t ? 'table' : 'drawing'} from PDF page ${b.p}…</div></figure><div class="note-s" style="margin-top:-8px">${b.t ? 'Table' : 'Drawing'} from PDF page ${b.p}. Tap to enlarge.</div>`; i++; continue; }
     out += `<p>${tx(b.x)}</p>`; i++;
   }
   return out;
@@ -320,7 +327,7 @@ function artHTML(a, hi) {
     </div></article>`;
 }
 function diffState(id) { const d = S.book.diff; if (!d) return ''; if (d.added.includes(id)) return 'New article'; if (d.changed.includes(id)) return 'Edited vs ' + d.from; return ''; }
-function plain(a) { return (a.n ? a.n + '\n' : '') + (a.h ? a.h + '\n' : '') + a.b.map(b => Array.isArray(b.x) ? b.x.join(' | ') : (b.k === 'li' ? '• ' : '') + b.x).join('\n'); }
+function plain(a) { return (a.n ? a.n + '\n' : '') + (a.h ? a.h + '\n' : '') + a.b.filter(b => b.k !== 'img').map(b => Array.isArray(b.x) ? b.x.join(' | ') : (b.k === 'li' ? '• ' : '') + b.x).join('\n'); }
 const secName = (c, s) => { const ch = S.book.chapters[c]; if (!ch) return ''; return s >= 0 && ch.sections[s] ? `§${ch.sections[s].num} ${ch.sections[s].title}` : `Chapter ${ch.num} ${ch.title}`; };
 
 /* ---------- views ---------- */
@@ -389,7 +396,7 @@ function viewEvents() {
 }
 function buildIdx() {
   if (S.idx) return;
-  S.idx = S.book.articles.map(a => ({ a, t: (a.n + ' ' + (a.h || '') + ' ' + a.b.map(b => Array.isArray(b.x) ? b.x.join(' ') : b.x).join(' ')).toLowerCase() }));
+  S.idx = S.book.articles.map(a => ({ a, t: (a.n + ' ' + (a.h || '') + ' ' + a.b.map(b => Array.isArray(b.x) ? b.x.join(' ') : (b.x || '')).join(' ') + ' ' + (a.st || '')).toLowerCase() }));
 }
 function viewSearch() {
   app().innerHTML = `<div class="sbox"><input id="q" type="search" placeholder="e.g. false start, 3.2.112, neutralisation" aria-label="Search the regulations" value="${esc(S.q)}" autocomplete="off"></div><div id="sres"></div>`;
@@ -468,7 +475,7 @@ function viewFines() {
   draw();
   $('fq').addEventListener('input', e => { S.fq = e.target.value; draw(); snap(); });
 }
-function artLine(a) { const t = a.b[0] ? (Array.isArray(a.b[0].x) ? a.b[0].x.join(' ') : a.b[0].x) : ''; return `<a class="res" href="#${a.id}"><b>${esc(a.n || '—')}</b><small>${esc(secName(a.c, a.s))}</small><p>${esc(t.slice(0, 160))}${t.length > 160 ? '…' : ''}</p></a>`; }
+function artLine(a) { const b0 = a.b.find(b => b.k !== 'img'); const t = b0 ? (Array.isArray(b0.x) ? b0.x.join(' ') : b0.x) : (a.b.length ? '(table or drawing)' : ''); return `<a class="res" href="#${a.id}"><b>${esc(a.n || '—')}</b><small>${esc(secName(a.c, a.s))}</small><p>${esc(t.slice(0, 160))}${t.length > 160 ? '…' : ''}</p></a>`; }
 function viewChanges() {
   const B = S.book, d = B.diff;
   const ch = [...S.changed].map(id => S.byId.get(id)).filter(Boolean);
@@ -571,13 +578,63 @@ function loadPdfjs() {
   pdfjsP.catch(() => pdfjsP = null);
   return pdfjsP;
 }
+async function getPdf() {
+  const v = S.meta && S.meta.versions.find(x => x.vid === S.vid);
+  if (!v || !v.pdf) throw new Error('no pdf');
+  if (S.pdfDoc && S.pdfDocVid === S.vid) return S.pdfDoc;
+  if (S.pdfP && S.pdfPVid === S.vid) return S.pdfP;
+  S.pdfPVid = S.vid;
+  S.pdfP = (async () => { const lib = await loadPdfjs(); const r = await fetch(v.pdf); if (!r.ok) throw new Error(r.status); const d = await lib.getDocument({ data: await r.arrayBuffer() }).promise; S.pdfDoc = d; S.pdfDocVid = S.vid; return d; })();
+  S.pdfP.catch(() => { S.pdfP = null; });
+  return S.pdfP;
+}
+// draw one cut-out of a PDF page into a canvas
+async function drawRegion(canvas, p, r, pxWidth) {
+  const doc = await getPdf(), page = await doc.getPage(p);
+  const vp1 = page.getViewport({ scale: 1 });
+  let scale, vp;
+  if (page.rotate) { scale = Math.min(4, pxWidth / vp1.width); vp = page.getViewport({ scale }); canvas.width = vp.width; canvas.height = vp.height; }
+  else {
+    const w = r[2] - r[0], h = r[3] - r[1];
+    scale = Math.min(5, Math.max(0.5, pxWidth / w));
+    vp = page.getViewport({ scale, offsetX: -r[0] * scale, offsetY: -(vp1.height - r[3]) * scale });
+    canvas.width = Math.round(w * scale); canvas.height = Math.round(h * scale);
+  }
+  const ctx = canvas.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  await page.render({ canvasContext: ctx, viewport: vp }).promise;
+}
+let figQ = Promise.resolve();
+const figIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { figIO.unobserve(e.target); queueFig(e.target); } }), { rootMargin: '400px 0px' }) : null;
+function queueFig(fig) {
+  figQ = figQ.then(async () => {
+    if (!fig.isConnected || fig.dataset.done) return;
+    const r = fig.dataset.r.split(',').map(Number), cv = document.createElement('canvas');
+    try { await drawRegion(cv, +fig.dataset.p, r, Math.max(320, fig.clientWidth) * Math.min(3, devicePixelRatio || 2)); fig.innerHTML = ''; fig.appendChild(cv); fig.style.aspectRatio = ''; fig.dataset.done = 1; }
+    catch { fig.querySelector('.ph') && (fig.querySelector('.ph').textContent = `Could not show this from the PDF. The first time, the app needs internet to download the PDF. Use "PDF p.${fig.dataset.p}" below.`); }
+  });
+}
+function hydrateFigs() { document.querySelectorAll('figure.pdfimg:not([data-done])').forEach(f => figIO ? figIO.observe(f) : queueFig(f)); }
+new MutationObserver(() => hydrateFigs()).observe(document.getElementById('app'), { childList: true, subtree: true });
+async function zoomFig(fig) {
+  const p = +fig.dataset.p, r = fig.dataset.r.split(',').map(Number);
+  openSheet(`<h2>PDF page ${p}</h2><div class="zoomwrap" id="zw"><p class="note-s" style="padding:10px">Loading…</p></div>
+  <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn alt" id="zOut">−</button><button class="btn alt" id="zIn">+</button><button class="btn alt" data-act="page" data-p="${p}">Whole page</button><button class="btn" data-close style="margin-left:auto">Close</button></div>
+  <p class="note-s">Pinch or use + and − to zoom. Drag to move around.</p>`);
+  let z = 1.6;
+  const draw = async () => { const zw = $('zw'); if (!zw) return; const cv = document.createElement('canvas'); const base = zw.clientWidth || 340;
+    try { await drawRegion(cv, p, r, base * z * Math.min(2, devicePixelRatio || 2)); cv.style.width = (base * z) + 'px'; zw.innerHTML = ''; zw.appendChild(cv); } catch { zw.innerHTML = '<p style="padding:10px">Could not load the PDF. Check your connection.</p>'; } };
+  $('zIn').onclick = () => { z = Math.min(5, z * 1.4); draw(); };
+  $('zOut').onclick = () => { z = Math.max(1, z / 1.4); draw(); };
+  draw();
+}
+document.addEventListener('click', e => { const f = e.target.closest('figure.pdfimg'); if (f && f.dataset.done) zoomFig(f); });
 async function showPage(p) {
   const v = S.meta && S.meta.versions.find(x => x.vid === S.vid);
   if (!v || !v.pdf) return openSheet(`<h2>Page ${p}</h2><p>The original PDF is not available for this version.</p><button class="btn" data-close>Close</button>`);
   openSheet(`<h2>Original PDF · page ${p}</h2><div class="pv" id="pv"><p class="note-s">Loading page…</p></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn alt" id="pvPrev">← p.${p - 1}</button><button class="btn alt" id="pvNext">p.${p + 1} →</button><button class="btn" data-close style="margin-left:auto">Close</button></div>`);
   try {
     const lib = await loadPdfjs();
-    if (!S.pdfDoc || S.pdfDocVid !== S.vid) { const r = await fetch(v.pdf); if (!r.ok) throw new Error(r.status); S.pdfDoc = await lib.getDocument({ data: await r.arrayBuffer() }).promise; S.pdfDocVid = S.vid; }
+    await getPdf();
     const page = await S.pdfDoc.getPage(Math.min(Math.max(1, p), S.pdfDoc.numPages));
     const box = $('pv'); if (!box) return;
     const w = box.clientWidth || 340, vp0 = page.getViewport({ scale: 1 }), scale = (w / vp0.width) * Math.min(2.5, devicePixelRatio || 1.5);
