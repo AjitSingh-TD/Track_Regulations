@@ -3,7 +3,7 @@ var RegParser = (function () {
   const ART = /^(\d{1,2}\.\d{1,2}\.\d{3})(\s?(?:bis|ter|quater|[a-d]))?(?:\s+(.*))?$/;
   const CHAP = /^Chapter\s+([IVXL]+)\b\.?\s*(.*)$/;
   const SECT = /^§\s*(\d+)\s*(.*)$/;
-  const APPX = /^Appendix\s+(\d+)\s*$/i;
+  const APPX = /^(Appendix|Annex)\s+(\d+)\s*(?:[-–:]\s*(.*))?$/i;
   const MOD = /^\((?:text|article|paragraph|chapter|§|table|section|title|new|provision|articles)[^)]*?(?:modified|introduced|amended|added|renumbered|deleted|moved)/i;
 
   function cleanText(s) {
@@ -16,11 +16,20 @@ var RegParser = (function () {
       s: i.str, x: i.transform[4], y: i.transform[5], w: i.width, h: Math.abs(i.transform[3]) || i.height || 10
     }));
     its.sort((a, b) => b.y - a.y || a.x - b.x);
+    const hs = its.map(i => i.h).sort((a, b) => a - b), med = hs[Math.floor(hs.length / 2)] || 10;
+    const small = its.filter(i => i.h < med * 0.72 && i.s.trim().length <= 3);
     const lines = [];
     for (const it of its) {
+      if (small.includes(it)) continue;
       let L = lines.find(l => Math.abs(l.y - it.y) < Math.max(2.2, it.h * 0.3));
       if (!L) { L = { y: it.y, items: [] }; lines.push(L); }
       L.items.push(it);
+    }
+    // superscripts (1st, 2nd) sit slightly higher in smaller type: put them back in their line
+    for (const it of small) {
+      let best = null, bd = med * 0.9;
+      for (const L of lines) { const d = Math.abs(L.y - it.y); if (d < bd && L.items.some(o => Math.abs(o.x + o.w - it.x) < 3)) { bd = d; best = L; } }
+      if (best) best.items.push(it); else { const L = { y: it.y, items: [it] }; lines.push(L); }
     }
     lines.sort((a, b) => b.y - a.y);
     for (const L of lines) {
@@ -124,12 +133,18 @@ var RegParser = (function () {
       steps.sort((a, b) => a - b);
       lineStep = steps.length ? steps[Math.floor(steps.length / 2)] : 13;
       prev = null;
+      // table of contents pages: dotted leaders on many lines
+      if (!started && lines.filter(l => /\.{6,}/.test(l.text)).length >= 4) continue;
       for (const line of lines) {
+        if (!started && /\.{8,}\s*\d*$/.test(line.text)) continue;
         let t = line.text;
-        const sx = line.cells[0] && art && art.y0 && art.b.length <= 1 && (art.p === line.page ? art.y0 - line.y < 30 : (line.page === art.p + 1 && prev === null)) && line.cells[0].s.match(/^(bis|ter|quater|quarter|quinquies|sexies|septies|octies|nonies|decies)$/i);
-        if (sx && line.margin && art && art.n && !/\s/.test(art.n)) {
+        const SUF = /^((?:bis|ter|quater|quarter|quinquies|sexies|septies|octies|nonies|decies)|[a-h])$/i;
+        const sc0 = art && art.n && !/\s/.test(art.n) && art.y0 && (art.p === line.page ? art.y0 - line.y < 45 : (line.page === art.p + 1 && prev === null))
+          && art.b.map(b => b.x).join(' ').length < 500 && line.cells.find(c => c.x < line.textX - 15 && SUF.test(c.s) && (c.s.length > 1 || /[a-h]/.test(c.s)));
+        const sx = sc0 && sc0.s.match(SUF);
+        if (sx) {
           art.n += ' ' + sx[1].toLowerCase().replace('quarter', 'quater');
-          line.cells.shift();
+          line.cells.splice(line.cells.indexOf(sc0), 1);
           if (!line.cells.length) { prev = line; continue; }
           line.x = line.cells[0].x; t = line.text = cleanText(line.cells.map(c => c.s).join(' '));
         }
@@ -139,7 +154,7 @@ var RegParser = (function () {
 
         // structural headings
         let m;
-        if ((m = t.match(CHAP)) && !/\d+$/.test(t)) {
+        if ((m = t.match(CHAP)) && !/\d+$/.test(t) && isCaps(m[2]) && (!book.chapters.length || chap.appendix || romanToInt(m[1]) > romanToInt(book.chapters[book.chapters.length - 1].num))) {
           started = true; tbl = null;
           chap = { num: m[1], title: titleCase(m[2] || ''), p: line.page, sections: [] };
           book.chapters.push(chap); sect = null; art = null; pendingHead = null; inMod = false;
@@ -148,9 +163,12 @@ var RegParser = (function () {
         if (!started) continue;
         if ((m = t.match(APPX)) && line.page > 2) {
           tbl = null;
-          chap = { num: 'A' + m[1], title: 'Appendix ' + m[1], p: line.page, sections: [], appendix: true };
+          chap = { num: 'A' + m[2], title: titleCase(m[1]) + ' ' + m[2] + (m[3] ? ': ' + m[3] : ''), p: line.page, sections: [], appendix: true };
           book.chapters.push(chap); sect = null; art = null; pendingHead = null; inMod = false;
           continue;
+        }
+        if (chap && !chap.appendix && chap.title && !chap.sections.length && !book.articles.some(a => a.c === book.chapters.length - 1) && !newPara && /^[A-Z][A-Z ,&'’()-]+$/.test(t) && t.length < 60) {
+          chap.title += ' ' + titleCase(t); continue;
         }
         if (chap && chap.title === '' && !book.articles.some(a => a.c === book.chapters.length - 1) && /^[A-Z][A-Z ,&'-]+$/.test(t)) {
           chap.title = titleCase(t); continue;
@@ -166,6 +184,7 @@ var RegParser = (function () {
 
         // modification notes
         if (inMod || MOD.test(t)) {
+          tbl = null;
           if (art) art.m = (art.m ? art.m + ' ' : '') + t;
           inMod = (art ? art.m : t).split('(').length > (art ? art.m : t).split(')').length;
           continue;
@@ -176,7 +195,7 @@ var RegParser = (function () {
           if (handleTable(tbl, line, newPara)) continue;
           tbl = null;
         }
-        if (/^Column\s+1\b/.test(t) && line.cells.length >= 3) {
+        if (/^Column\s+1\b/.test(t) && line.cells.length >= 2) {
           const cols = line.cells.filter(c => /^Column\s+\d/.test(c.s));
           if (cols.length >= 2) {
             tbl = { xs: cols.map(c => c.x), cols: cols.map(() => ''), groups: [], notes: [], row: null, started: false, art: art ? art.n : '' };
@@ -193,7 +212,7 @@ var RegParser = (function () {
             const cn = num.split('.')[1];
             const expect = chap.num.startsWith('A') ? null : String(romanToInt(chap.num));
             if (!expect || cn === expect) {
-              const sc = line.cells.slice(1).find(c => c.x < line.textX - 15 && /^(bis|ter|quater|quarter|quinquies|sexies|septies|octies|nonies|decies)$/i.test(c.s));
+              const sc = line.cells.slice(1).find(c => c.x < line.textX - 15 && /^(bis|ter|quater|quarter|quinquies|sexies|septies|octies|nonies|decies|[a-h])$/.test(c.s));
               if (sc && !m[2]) { num += ' ' + sc.s.toLowerCase().replace('quarter', 'quater'); rest = cleanText(line.cells.slice(1).filter(c => c !== sc).map(c => c.s).join(' ')); }
               newArt(num, line, rest);
               inMod = false;
@@ -223,13 +242,15 @@ var RegParser = (function () {
       const T = book.penalties;
       book.penalties = {
         art: T.art, cols: T.cols.map(s => s.trim()),
-        groups: T.groups.map(g => ({ n: g.n, t: g.t.trim(), rows: g.rows.map(r => ({ n: r.n, t: r.t.trim(), c: r.c.map(x => x.trim()), note: r.note.trim() })) })),
+        groups: T.groups.map(g => ({ n: g.n, t: g.t.trim(), rows: mergeOffences(g.rows.map(r => ({ n: r.n, t: r.t.trim(), c: r.c.map(x => x.trim()), note: r.note.trim(), p: r.p }))) })),
         notes: T.notes
       };
     }
     // ids, mod dates
+    const seen = {};
     book.articles.forEach((a, i) => {
       a.id = a.n ? 'a' + a.n.replace(/[^0-9a-z]+/gi, '-') : 'x' + i;
+      if (seen[a.id]) a.id += '-' + (++seen[a.id]); else seen[a.id] = 1;
       delete a.y0; a.d = (a.m.match(/\d{2}\.\d{2}\.\d{2,4}/g) || []).map(normDate);
     });
     // drop empty pseudo-articles
@@ -260,33 +281,66 @@ var RegParser = (function () {
     }
     if (T.lastWide && !wide && parts.filter(Boolean).length === 1 && parts[1] && T.row) { T.row.note += ' ' + parts[1]; return true; }
     T.lastWide = !!wide;
-    const c0 = parts[0];
+    let c0 = parts[0];
     let m;
     if (!T.started) {
-      if ((m = c0.match(/^(\d+)\.\s+(.+)$/)) && !parts.slice(1).some(Boolean)) { T.started = true; }
+      if ((m = c0.match(/^(\d+)\.(?!\d)\s*(.+)$/)) && !parts.slice(1).some(Boolean)) { T.started = true; }
       else { parts.slice(1).forEach((s, i) => { if (s && i < T.cols.length) T.cols[i] += ' ' + s; }); return true; }
     }
-    if ((m = c0.match(/^(\d+)\.\s+(.+)$/)) && !parts.slice(1).some(Boolean)) {
-      T.groups.push({ n: m[1], t: m[2], rows: [] }); T.row = null; return true;
-    }
-    if ((m = c0.match(/^(\d+\.\d+(?:\.\d+)?)\s*(.*)$/))) {
+    const hasCells = parts.slice(1).some(Boolean);
+    if ((m = c0.match(/^(\d+)\.(?!\d)\s*(.+)$/)) || (m = c0.match(/^(\d+)\s+([A-Z].+)$/))) {
+      T.groups.push({ n: m[1], t: m[2], rows: [] }); T.row = null; T.label = null;
+      if (!hasCells) return true;
+      // a numbered item with no sub-rows: it is its own row
+      T.row = { n: m[1], t: m[2], c: T.cols.map(() => ''), note: '', p: line.page };
+      T.groups[T.groups.length - 1].rows.push(T.row);
+      c0 = '';
+    } else if ((m = c0.match(/^(\d+\.\d+(?:\.\d+)?)\.?(?:\s+(.*))?$/))) {
       const g = T.groups[T.groups.length - 1] || (T.groups.push({ n: '', t: '', rows: [] }), T.groups[0]);
-      T.row = { n: m[1], t: m[2], c: T.cols.map(() => ''), note: '' };
-      g.rows.push(T.row);
-    } else if (!T.row) return true;
-    else if (c0) T.row.t += ' ' + c0;
+      T.row = { n: m[1], t: m[2] || '', c: T.cols.map(() => ''), note: '', p: line.page };
+      g.rows.push(T.row); T.label = null;
+      c0 = '';
+    } else if (!T.row) {
+      // text under a group heading before its first row: a group with its own cells
+      const g = T.groups[T.groups.length - 1];
+      if (!g) return true;
+      if (!hasCells) { if (/^[A-Z][A-Z \-'’]+$/.test(c0)) { T.pendLabel = c0; return true; } g.t += ' ' + c0; return true; }
+      T.row = { n: g.n, t: g.t, c: T.cols.map(() => ''), note: '', p: line.page }; g.rows.push(T.row); g.self = true;
+    }
+    if (T.row && c0) {
+      if (/^[A-Z][A-Z \-'’]{3,}$/.test(c0) || (hasCells && T.row.t && /^[A-Z][A-Za-z\-’' ]{2,24}$/.test(c0) && c0.split(' ').length <= 3)) { T.label = c0; T.labelUsed = {}; }
+      else T.row.t += (T.row.t ? ' ' : '') + c0;
+    }
+    if (T.row && T.pendLabel) { T.label = T.pendLabel; T.labelUsed = {}; T.pendLabel = null; }
     if (T.row) {
-      parts.slice(1, T.cols.length + 1).forEach((s, i) => { if (s) T.row.c[i] += (T.row.c[i] ? ' ' : '') + s; });
+      parts.slice(1, T.cols.length + 1).forEach((s, i) => {
+        if (!s) return;
+        if (T.label && !T.labelUsed[i]) { T.labelUsed[i] = 1; T.row.c[i] += (T.row.c[i] ? '\n' : '') + T.label + ': ' + s; }
+        else T.row.c[i] += (T.row.c[i] ? ' ' : '') + s;
+      });
       if (wide) T.row.note += (T.row.note ? ' ' : '') + wide;
     }
     return true;
   }
 
+  // "2nd offence" printed beside the next row continues the cell above
+  function mergeOffences(rows) {
+    for (let i = 1; i < rows.length; i++) {
+      const a = rows[i - 1], b = rows[i];
+      b.c.forEach((x, k) => {
+        if (/^2(nd)?\s+offen[cs]e/i.test(x) && /\b1(st)?\s+offen[cs]e/i.test(a.c[k]) && !/\b2(nd)?\s+offen[cs]e/i.test(a.c[k])) { a.c[k] += ' ' + x; b.c[k] = ''; b.cont = true; }
+      });
+    }
+    let last = null;
+    rows.forEach(r => { if (r.c.every(x => !x) && last && !/abrogat/i.test(r.t) && !rows.some(o => o.n.startsWith(r.n + '.'))) r.same = last.n; if (r.c.some(Boolean)) last = r; });
+    return rows;
+  }
+  function isCaps(s) { const L = (s || '').replace(/[^A-Za-z]/g, ''); if (!L) return true; return L.replace(/[^A-Z]/g, '').length / L.length > 0.7; }
   function normDate(s) { const p = s.split('.'); return p[0] + '.' + p[1] + '.' + (p[2].length === 4 ? p[2].slice(2) : p[2]); }
   function romanToInt(r) { const v = { I: 1, V: 5, X: 10, L: 50 }; let n = 0; for (let i = 0; i < r.length; i++) { const a = v[r[i]], b = v[r[i + 1]] || 0; n += a < b ? -a : a; } return n; }
   function titleCase(s) {
     const small = /^(and|of|the|for|in|on|to|a|an|or)$/i;
-    return s.toLowerCase().split(' ').map((w, i) => (i && small.test(w)) ? w : w.charAt(0).toUpperCase() + w.slice(1)).join(' ').replace(/\bUci\b/g, 'UCI');
+    return s.toLowerCase().split(' ').map((w, i) => (i && small.test(w)) ? w : w.charAt(0).toUpperCase() + w.slice(1)).join(' ').replace(/\bUci\b/g, 'UCI').replace(/\((n)\)/g, '(N)').replace(/\bMtb\b/g, 'MTB').replace(/\bWorldtour\b/g, 'WorldTour').replace(/\bProteams\b/g, 'ProTeams').replace(/\bProseries\b/g, 'ProSeries');
   }
 
   // compare two parsed books -> {added:[ids], removed:[ids], changed:[ids]}

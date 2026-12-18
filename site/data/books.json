@@ -1,5 +1,21 @@
 {
  "books": {
+  "part-4": {
+   "part": "4",
+   "title": "Mountain Bike",
+   "current": "2026-01-01",
+   "versions": [
+    {
+     "vid": "2026-01-01",
+     "version": "01.01.2026",
+     "at": 1797508188416,
+     "json": "data/part-4/2026-01-01.json",
+     "pdf": "data/part-4/2026-01-01.pdf",
+     "articles": 371,
+     "file": "UCI Part 4 MTB 01.01.2026.pdf"
+    }
+   ]
+  },
   "part-3": {
    "part": "3",
    "title": "Track Races",
@@ -8,16 +24,34 @@
     {
      "vid": "2026-09-01",
      "version": "01.09.2026",
-     "at": 1797485507438,
+     "at": 1797508188419,
      "json": "data/part-3/2026-09-01.json",
      "pdf": "data/part-3/2026-09-01.pdf",
      "articles": 563,
      "file": "UCI Part 3 Track 01.09.2026.pdf"
     }
    ]
+  },
+  "part-2": {
+   "part": "2",
+   "title": "Road Races",
+   "current": "2026-10-19",
+   "versions": [
+    {
+     "vid": "2026-10-19",
+     "version": "19.10.2026",
+     "at": 1797508188426,
+     "json": "data/part-2/2026-10-19.json",
+     "pdf": "data/part-2/2026-10-19.pdf",
+     "articles": 1255,
+     "file": "UCI Part 2 Road 19.10.2026.pdf"
+    }
+   ]
   }
  },
  "processed": {
-  "878aea01ba6b111a3843c702e5eebfc04e732e0f88f5e6d413cbcc41a7e8993f": "part-3/2026-09-01"
+  "32a35397be5c0111ea7d130ad504666c241a54aa6db61752697b23951dc732e8": "part-4/2026-01-01",
+  "878aea01ba6b111a3843c702e5eebfc04e732e0f88f5e6d413cbcc41a7e8993f": "part-3/2026-09-01",
+  "bbd8376198d84a2bac5aa3db859495a1f9aefa5d0f2bf747b79b5b537cb48451": "part-2/2026-10-19"
  }
 }

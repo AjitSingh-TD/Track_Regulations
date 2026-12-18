@@ -133,6 +133,8 @@ nav.tabs a[aria-current=page]{color:var(--red);font-weight:600}
 .pen{margin:6px 0 0 48px;background:var(--chip);border-left:4px solid var(--red);border-radius:6px;padding:8px 10px;font-size:15px}
 .pen b{font-weight:600}.pen+.pen{margin-top:6px}.pen em{display:block;font-style:normal;font-size:12px;color:var(--mute)}
 .fnote{margin:6px 0 0 48px;font-size:14px;color:var(--mute)}
+.fsub{padding:12px 0 2px;font-weight:600;display:flex;gap:10px}.fsub i{font-style:normal;color:var(--mute);width:38px;flex:none}
+.pdfp{margin:6px 0 0 48px;border:1px solid var(--line);background:none;border-radius:8px;min-height:32px;padding:0 10px;font-size:13px;color:var(--mute)}
 .notes{margin-top:20px;font-size:14px;color:var(--mute)}
 </style>
 
@@ -211,7 +213,6 @@ async function openBook(k, first) {
 
 /* ---------- routing ---------- */
 const TABS = [['rules', 'Rules'], ['events', 'Events'], ['search', 'Search'], ['fines', 'Fines'], ['changes', 'Changes'], ['saved', 'Saved']];
-const hasEvents = () => S.book && S.book.part === '3' && S.book.chapters[1] && S.book.chapters[1].sections.length > 3;
 function renderTabs() {
   const t = TABS.filter(([k]) => (k !== 'events' || hasEvents()) && (k !== 'fines' || (S.book && S.book.penalties)));
   $('tabs').style.setProperty('--n', t.length);
@@ -322,17 +323,37 @@ function viewReader(c, s, focus) {
   const cur = app().querySelector('.chips [aria-current=true]'); if (cur) cur.scrollIntoView({ inline: 'center', block: 'nearest' });
   if (focus) requestAnimationFrame(() => { const el = $('art-' + focus); if (el) { el.scrollIntoView(); el.classList.add('hl'); } });
 }
+const EVENTS = {
+  '3': { lead: 'Chapter II, race by race. Tap an event for its full rules.', sections: 'II' },
+  '2': { lead: 'Race types, chapter by chapter. Tap one for its full rules.', groups: [['Rules for all road races', ['I', 'II']], ['Race types', ['III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX']]] },
+  '4': { lead: 'Formats, chapter by chapter. Tap one for its full rules.', groups: [['Rules for all MTB events', ['I']], ['Formats', ['II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']], ['World Cups and series', ['IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV']]] }
+};
+const evCfg = () => S.book && EVENTS[S.book.part];
+const hasEvents = () => { const c = evCfg(); if (!c) return false; if (c.sections) { const ch = S.book.chapters.find(x => x.num === c.sections); return !!(ch && ch.sections.length > 3); } return true; };
 function viewEvents() {
-  const ch = S.book.chapters[1];
-  const evs = ch.sections.map((s, j) => ({ s, j, n: S.book.articles.filter(a => a.c === 1 && a.s === j && a.n).length }));
-  const gen = evs.filter(e => /general/i.test(e.s.title)), rest = evs.filter(e => !/general/i.test(e.s.title));
-  const sprint = /sprint|keirin|time trial|kilometre|flying|500|200/i, end = /pursuit|points|madison|scratch|elimination|omnium|tempo|six|motor/i;
-  const grp = (name, list) => list.length ? `<div class="grp">${name}</div><div class="evgrid">${list.map((e, k) => `<a class="ev" href="#c2-s${e.j + 1}" style="--c:${EVCOL[(e.j) % EVCOL.length]}"><b>${esc(e.s.title)}</b><small>§${esc(e.s.num)} · ${e.n} articles · p.${e.s.p}</small></a>`).join('')}</div>` : '';
-  app().innerHTML = `<section class="hero" style="grid-template-columns:1fr"><div><h1>Events</h1><p>Chapter II, race by race. Tap an event for its full rules.</p></div></section>
-  ${gen.map(e => `<div class="evgrid"><a class="ev gen" href="#c2-s${e.j + 1}"><b>${esc(e.s.title)}</b><small>Rules for all track races · ${e.n} articles</small></a></div>`).join('')}
-  ${grp('Sprint events', rest.filter(e => sprint.test(e.s.title) && !end.test(e.s.title)))}
-  ${grp('Endurance events', rest.filter(e => end.test(e.s.title)))}
-  ${grp('Other', rest.filter(e => !sprint.test(e.s.title) && !end.test(e.s.title) || (sprint.test(e.s.title) && end.test(e.s.title) && false)))}`;
+  const B = S.book, cfg = evCfg();
+  const nArts = (c, s) => B.articles.filter(a => a.c === c && (s == null || a.s === s) && a.n).length;
+  let body = '';
+  if (cfg.sections) {
+    const ci = B.chapters.findIndex(x => x.num === cfg.sections), ch = B.chapters[ci];
+    const evs = ch.sections.map((s, j) => ({ s, j, n: nArts(ci, j) }));
+    const gen = evs.filter(e => /general/i.test(e.s.title)), rest = evs.filter(e => !/general/i.test(e.s.title));
+    const sprint = /sprint|keirin|time trial|kilometre|flying|500|200/i, end = /pursuit|points|madison|scratch|elimination|omnium|tempo|six|motor/i;
+    const card = e => `<a class="ev" href="#c${ci + 1}-s${e.j + 1}" style="--c:${EVCOL[e.j % EVCOL.length]}"><b>${esc(e.s.title)}</b><small>§${esc(e.s.num)} · ${e.n} articles · p.${e.s.p}</small></a>`;
+    const grp = (name, list) => list.length ? `<div class="grp">${name}</div><div class="evgrid">${list.map(card).join('')}</div>` : '';
+    body = gen.map(e => `<div class="evgrid"><a class="ev gen" href="#c${ci + 1}-s${e.j + 1}"><b>${esc(e.s.title)}</b><small>Rules for all ${esc(B.title.toLowerCase())} · ${e.n} articles</small></a></div>`).join('')
+      + grp('Sprint events', rest.filter(e => sprint.test(e.s.title) && !end.test(e.s.title)))
+      + grp('Endurance events', rest.filter(e => end.test(e.s.title)))
+      + grp('Other', rest.filter(e => !sprint.test(e.s.title) && !end.test(e.s.title)));
+  } else {
+    body = cfg.groups.map(([name, nums], gi) => {
+      const list = nums.map(n => B.chapters.findIndex(c => c.num === n)).filter(i => i >= 0);
+      if (!list.length) return '';
+      return `<div class="grp">${esc(name)}</div><div class="evgrid">${list.map((i, k) => { const c = B.chapters[i];
+        return `<a class="ev${gi === 0 ? ' gen' : ''}" href="#c${i + 1}" style="--c:${EVCOL[i % EVCOL.length]}"><b>${esc(c.title)}</b><small>Chapter ${esc(c.num)} · ${nArts(i)} articles · p.${c.p}</small></a>`; }).join('')}</div>`;
+    }).join('');
+  }
+  app().innerHTML = `<section class="hero" style="grid-template-columns:1fr"><div><h1>Events</h1><p>${esc(cfg.lead)}</p></div></section>${body}`;
 }
 function buildIdx() {
   if (S.idx) return;
@@ -365,29 +386,51 @@ function doSearch() {
     return `<a class="res" href="#${a.id}"><b>${esc(a.n || 'Text')}</b><small>${esc(secName(a.c, a.s))}</small><p>${hilite(esc(snip), terms)}</p></a>`;
   }).join('');
 }
-const COLNAME = [['Column 1', 'Olympics, Worlds, World Cup'], ['Column 2', 'Continental, Class 1–2 Elite/U23'], ['Column 3', 'National, Junior, other']];
+const COLS = {
+  '3': ['Olympics, Worlds, World Cup', 'Continental, Class 1–2 Elite/U23', 'National, Junior, other'],
+  '2': ['Olympics, Elite Worlds, WorldTour', 'U23/Junior Worlds, Continental, ProSeries, Class 1, Women’s WorldTour', 'Class 2, U23, Junior, National, other'],
+  '4': ['Olympics, Worlds, World Cup, Continental, HC', 'Other events']
+};
+const NATNOTE = { '3': '3.10.007', '2': '2.12.006' };
+const colNames = () => { const P = S.book.penalties; return P.cols.map((c, i) => ['Column ' + (i + 1), (COLS[S.book.part] || [])[i] || c.replace(/^(Event|Games and Championships)\s+/, '').slice(0, 48)]); };
 function penHTML(s) {
-  return esc(s).replace(/(Riders?|Team Manager|Team|Other licence holders?|Other team member|Rider or any other licen[cs]e holder|Other licence holder|Licence holder)\s*:/g, '\n<b>$1:</b>').trim().replace(/^\n/, '').replace(/\n/g, '<br>');
+  return esc(s)
+    .replace(/(Riders?|Rider\(s\)|Sport Director(?: in charge)?|Team Manager|Team|Other licen[cs]e holders?|Other team member|Rider or any other licen[cs]e holder|Licen[cs]e holder|Mechanic)\s*:/g, '\n<b>$1:</b>')
+    .replace(/\s(\d(?:st|nd|rd|th)?\s+offen[cs]e)/gi, '\n$1')
+    .trim().replace(/^\n/, '').replace(/\n+/g, '<br>');
 }
 function viewFines() {
-  const P = S.book.penalties;
-  const col = S.finesCol, fq = (S.fq || '').toLowerCase();
-  const art = S.byN.get((P.art || '').replace(/\s+/g, ''));
-  app().innerHTML = `<section class="hero" style="grid-template-columns:1fr;margin-bottom:6px"><div><h1>Fines and penalties</h1><p>Table of race incidents${P.art ? ' (art. ' + esc(P.art) + ')' : ''}. Fines are in Swiss francs (CHF).</p></div></section>
-  <div class="seg">${COLNAME.map((c, i) => `<button data-col="${i}" aria-pressed="${!S.allCols && col === i}"><b>${c[0]}</b>${esc(c[1])}</button>`).join('')}</div>
-  <div class="chips" style="padding-top:0"><button data-col="all" aria-current="${S.allCols}">Show all 3 columns</button><button data-colinfo="1">Who is in each column?</button></div>
+  const P = S.book.penalties, CN = colNames(), nc = P.cols.length;
+  const key = 'trr-col-' + S.book.part;
+  let col = LS.get(key, nc - 1); if (col >= nc) col = nc - 1; S.finesCol = col;
+  const nat = NATNOTE[S.book.part] && S.byN.get(NATNOTE[S.book.part]);
+  app().innerHTML = `<section class="hero" style="grid-template-columns:1fr;margin-bottom:6px"><div><h1>Fines and penalties</h1><p>Table of race incidents${P.art ? ' (art. ' + esc(P.art) + ')' : ''}. Amounts are in Swiss francs (CHF).</p></div></section>
+  <div class="seg" style="grid-template-columns:repeat(${nc},minmax(0,1fr))">${CN.map((c, i) => `<button data-col="${i}" aria-pressed="${!S.allCols && col === i}"><b>${c[0]}</b>${esc(c[1])}</button>`).join('')}</div>
+  <div class="chips" style="padding-top:0"><button data-col="all" aria-current="${S.allCols}">Show all ${nc} columns</button><button data-colinfo="1">Who is in each column?</button></div>
   <div class="sbox" style="top:var(--hh,69px)"><input id="fq" type="search" placeholder="Filter, e.g. helmet, feeding, number" aria-label="Filter fines" value="${esc(S.fq || '')}" autocomplete="off"></div>
   <div id="flist"></div>
   ${P.notes.length ? `<div class="notes">${P.notes.map(n => `<p>${esc(n)}</p>`).join('')}</div>` : ''}
-  <p class="note-s">Article 3.10.007: national federations may set fines lower than Column 3 for national calendar events. ${art ? `<a href="#${art.id}">Open the article</a>.` : ''} Check the original PDF page before applying a sanction.</p>`;
+  <p class="note-s">${nat ? `Article ${esc(nat.n)}: national federations may set fines lower than Column ${nc} for national calendar races. <a href="#${nat.id}">Open the article</a>. ` : ''}The table is read automatically from the PDF: tap "PDF p." on any line to check the original before applying a sanction.</p>`;
+  const cell = (r, i) => {
+    if (r.c[i]) return penHTML(r.c[i]);
+    if (r.same) return `<i>No sanction printed on this line. It probably shares the one for ${esc(r.same)} above: check the PDF page.</i>`;
+    const k = r.c.findIndex(Boolean);
+    return k >= 0 ? `<i>No entry in ${CN[i][0]}.</i> ${CN[k][0]} says:<br>${penHTML(r.c[k])}` : '—';
+  };
   const draw = () => {
     const f = (S.fq || '').toLowerCase().trim();
     $('flist').innerHTML = P.groups.map(g => {
-      const rows = g.rows.filter(r => !f || (r.n + ' ' + r.t + ' ' + r.c.join(' ') + ' ' + r.note).toLowerCase().includes(f));
+      const self = g.rows.length >= 1 && g.rows[0].n === g.n;
+      const title = self ? g.rows[0].t : g.t;
+      const rows = g.rows.filter(r => !f || (g.t + ' ' + r.n + ' ' + r.t + ' ' + r.c.join(' ') + ' ' + r.note).toLowerCase().includes(f));
       if (!rows.length) return '';
-      return `<div class="fgrp"><h3>${esc(g.n)}. ${esc(g.t)}</h3>${rows.map(r => `<div class="frow"><div class="ft"><i>${esc(r.n)}</i><span>${hilite(esc(r.t), f ? [f] : [])}</span></div>
-        ${S.allCols ? r.c.map((c, i) => `<div class="pen"><em>${COLNAME[i][0]} · ${esc(COLNAME[i][1])}</em>${penHTML(c)}</div>`).join('') : `<div class="pen">${penHTML(r.c[col] || '—')}</div>`}
-        ${r.note ? `<div class="fnote">${esc(r.note)}</div>` : ''}</div>`).join('')}</div>`;
+      return `<div class="fgrp"><h3>${esc(g.n)}. ${hilite(esc(title), f ? [f] : [])}</h3>${rows.map(r => {
+        const isSub = r.c.every(x => !x) && (g.rows.some(o => o !== r && o.n.startsWith(r.n + '.')) || /abrogat/i.test(r.t));
+        if (isSub) return `<div class="fsub"><i>${esc(r.n)}</i> ${hilite(esc(r.t), f ? [f] : [])}</div>`;
+        const head = self && r === g.rows[0] ? '' : `<div class="ft"><i>${esc(r.n)}</i><span>${hilite(esc(r.t), f ? [f] : [])}</span></div>`;
+        const pens = S.allCols ? (r.same && r.c.every(x => !x) ? `<div class="pen"><i>No sanction printed on this line. It probably shares the one for ${esc(r.same)} above: check the PDF page.</i></div>` : r.c.map((c, i) => `<div class="pen"><em>${CN[i][0]} · ${esc(CN[i][1])}</em>${c ? penHTML(c) : '—'}</div>`).join('')) : `<div class="pen">${cell(r, col)}</div>`;
+        return `<div class="frow">${head}${pens}${r.note ? `<div class="fnote">${esc(r.note)}</div>` : ''}${r.p ? `<button class="pdfp" data-act="page" data-p="${r.p}">PDF p.${r.p}</button>` : ''}</div>`;
+      }).join('')}</div>`;
     }).join('') || '<div class="empty">No matching infringements.</div>';
   };
   draw();
@@ -420,7 +463,7 @@ document.addEventListener('click', async e => {
   const t = e.target.closest('button,a'); if (!t) return;
   if (t.dataset.go) { location.hash = t.dataset.go; return; }
   if (t.dataset.tog != null) { const i = +t.dataset.tog; S.open = S.open === i ? null : i; viewRules(); return; }
-  if (t.dataset.col != null) { if (t.dataset.col === 'all') S.allCols = !S.allCols; else { S.allCols = false; S.finesCol = +t.dataset.col; LS.set('trr-col', S.finesCol); } const y = scrollY; viewFines(); scrollTo(0, y); return; }
+  if (t.dataset.col != null) { if (t.dataset.col === 'all') S.allCols = !S.allCols; else { S.allCols = false; S.finesCol = +t.dataset.col; LS.set('trr-col-' + S.book.part, S.finesCol); } const y = scrollY; viewFines(); scrollTo(0, y); return; }
   if (t.dataset.colinfo) return colInfo();
   if (t.dataset.ver) return switchVersion(t.dataset.ver);
   const act = t.dataset.act; if (!act) return;
@@ -452,7 +495,7 @@ $('sheet').addEventListener('click', e => { if (e.target === $('sheet') || e.tar
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sheet').hidden) closeSheet(); });
 function colInfo() {
   const P = S.book.penalties;
-  openSheet(`<h2>Which column applies?</h2>${P.cols.map((c, i) => `<div class="sum"><b>${COLNAME[i][0]}</b><br>${esc(c)}</div>`).join('')}<button class="btn" data-close>Close</button>`);
+  openSheet(`<h2>Which column applies?</h2>${P.cols.map((c, i) => `<div class="sum"><b>Column ${i + 1}</b><br>${esc(c)}</div>`).join('')}<button class="btn" data-close>Close</button>`);
 }
 $('bookBtn').addEventListener('click', () => {
   const keys = Object.keys(S.books).sort((a, b) => parseInt(a.slice(5)) - parseInt(b.slice(5)));
