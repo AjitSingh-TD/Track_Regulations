@@ -51,7 +51,7 @@ var RegParser = (function () {
       L.h = Math.max(...L.items.map(i => i.h));
     }
     // drop running header/footer
-    return lines.filter(L => L.text && !(L.h < 7 && L.text.length < 8) && !/^UCI CYCLING REGULATIONS$/i.test(L.text) && !/^E\d{3,4}\b.*\d+$/.test(L.text) && !(L.y < 60 && /^\d+$/.test(L.text)));
+    return lines.filter(L => L.text && !(L.h < 7 && L.text.length < 8) && !/^CLARIFICATION GUIDE OF THE UCI TECHNICAL REGULATION$/i.test(L.text) && !(L.y > pageH - 70 && /^\d+$/.test(L.text)) && !(L.y < 60 && /^\d+$/.test(L.text)) && !/^UCI CYCLING REGULATIONS$/i.test(L.text) && !/^E\d{3,4}\b.*\d+$/.test(L.text) && !(L.y < 60 && /^\d+$/.test(L.text)));
   }
 
   // ---- drawings and images: where they sit on the page ----
@@ -140,7 +140,8 @@ var RegParser = (function () {
     const all = [].concat(...pages);
     const first = all.slice(0, 40).map(l => l.text).join(' ');
     const pm = first.match(/PART\s+(\d+[A-Z]?)\s+([A-Z][A-Z ,&'-]+?)(?=\s+Version|\s+TABLE|\s+Chapter|$)/i);
-    const vm = first.match(/Version\s+(?:on\s+)?(\d{2})\.(\d{2})\.(\d{4})/i);
+    const vm = first.match(/(?:Version\s+(?:on\s+)?|As from\s+)(\d{2})\.(\d{2})\.(\d{4})/i);
+    const G = /CLARIFICATION GUIDE/i.test(first);
     const book = {
       schema: 1,
       part: pm ? pm[1] : '?',
@@ -150,6 +151,8 @@ var RegParser = (function () {
       pages: numPages,
       chapters: [], articles: [], penalties: null
     };
+    if (G) { book.part = 'EQ'; book.key = 'equipment'; book.title = 'Equipment Clarification Guide'; book.kind = 'guide'; }
+    let gQuote = false, gStop = false; const gChanged = [];
     let chap = null, sect = null, art = null, pendingHead = null, inMod = false, prev = null;
     let lineStep = 13;
     let tbl = null; // penalty table state
@@ -190,7 +193,9 @@ var RegParser = (function () {
       prev = null;
       // pictures: drawings/images, plus tables laid out without borders
       const inside = (L, r) => L.y + 2 >= r.b[1] - 3 && L.y <= r.b[3] + 3 && L.cells.some(c => c.x + c.w > r.b[0] - 3 && c.x < r.b[2] + 3);
-      const regs = (lines.regions || []).slice();
+      let regs = (lines.regions || []).slice();
+      // in the guide, boxes drawn around plain paragraphs (quoted rules) stay as text
+      if (G) regs = regs.filter(r => { if (r.img) return true; const inl = lines.filter(L => inside(L, r)); return !(inl.length >= 2 && inl.every(L => colGaps(L) === 0)); });
       lines.forEach(L => { L.inReg = regs.find(r => inside(L, r)) || null; });
       for (const r of textRegions(lines, lineStep)) { regs.push(r); lines.forEach(L => { if (!L.inReg && inside(L, r)) L.inReg = r; }); }
       if (regs.length) {
@@ -207,6 +212,39 @@ var RegParser = (function () {
           const pad = 6, b = [Math.max(0, r.b[0] - pad), Math.max(0, r.b[1] - pad), Math.min(W, r.b[2] + pad), Math.min(H, r.b[3] + pad)].map(v => Math.round(v));
           if (tbl) { const pa = book.articles.find(a => a.n === tbl.art); if (pa) pa.b.push({ k: 'img', p: line.page, r: b, w: W, h: H, t: 1 }); continue; }
           ensureArt(line); art.b.push({ k: 'img', p: line.page, r: b, w: W, h: H, t: r.img ? 0 : 1 });
+          continue;
+        }
+        if (G) {
+          const t0 = line.text;
+          if (/^\d{1,3}$/.test(t0) || /^(CLARIFICATION GUIDE|OF THE UCI TECHNICAL REGULATION)$/i.test(t0)) continue;
+          if (gStop) { const mm = t0.match(/(\d{2}\.\d{2}\.\d{4})\s+(\d\.\d+\.\d{3}(?:\s*(?:bis|ter|quater))?)/i); if (mm) gChanged.push(mm[2].replace(/\s+/g, ' ').toLowerCase()); continue; }
+          if (/^TRACKING MODIFICATIONS/i.test(t0)) { gStop = true; continue; }
+          if (!started) {
+            if (/^DEFINITIONS$/i.test(t0)) { started = true; chap = { num: 'D', title: 'Definitions', p: line.page, sections: [] }; book.chapters.push(chap); sect = null; art = null; }
+            else { if (!chap) { chap = { num: 'I', title: 'Introduction', p: line.page, sections: [] }; book.chapters.push(chap); } ensureArt(line); addText(t0, line, true); }
+            continue;
+          }
+          let mg;
+          if ((mg = t0.match(/^Section\s+(\d+)\s*:\s*(.+)$/i))) { chap = { num: mg[1], title: titleCase(mg[2]), p: line.page, sections: [] }; book.chapters.push(chap); sect = null; art = null; gQuote = false; prev = line; continue; }
+          if ((mg = t0.match(SECT)) && t0.length < 60) { sect = { num: mg[1], title: mg[2] || '', p: line.page }; chap.sections.push(sect); art = null; gQuote = false; prev = line; continue; }
+          if ((mg = t0.match(/^ARTICLE\s+(\d\.\d+\.\d{3})\s*(BIS|TER|QUATER|QUARTER)?\s*$/i))) {
+            art = null; newArt(mg[1] + (mg[2] ? ' ' + mg[2].toLowerCase().replace('quarter', 'quater') : ''), line, ''); gQuote = false; prev = line; continue;
+          }
+          if (/^[A-Z]$/.test(t0)) { prev = line; continue; }               // A, B, C… letters in the definitions
+          if (line.inReg) { if (art) art.st = (art.st ? art.st + ' ' : '') + t0; prev = line; continue; }
+          const firstOnPage = !prev;
+          const gap = prev ? prev.y - line.y : 99; prev = line;
+          ensureArt(line);
+          const lb = art.b[art.b.length - 1];
+          const np = firstOnPage ? !(lb && (lb.k === 'p' || lb.k === 'q' || lb.k === 'li') && !/[.:;!?”"]$/.test(lb.x) && /^[a-z(]/.test(t0)) : gap > lineStep * 1.45;
+          if (t0.length < 80 && isCaps(t0) && /[A-Z]{3}/.test(t0) && !/[“"”]/.test(t0) && !/^•/.test(t0) && np) { art.b.push({ k: 'h', x: titleCase(t0) }); gQuote = false; continue; }
+          if (/^Figure\s+\d+/i.test(t0) && np) { art.b.push({ k: 'cap', x: t0 }); continue; }
+          if (/^\(?(text|article)\s+(modified|introduced)/i.test(t0)) { art.m = (art.m ? art.m + ' ' : '') + t0; continue; }
+          const last = art.b[art.b.length - 1];
+          if (/^[“"]/.test(t0) && np) { gQuote = true; art.b.push({ k: 'q', x: t0 }); if (/[”"]\s*$/.test(t0) && t0.length > 2) gQuote = false; continue; }
+          if (gQuote) { if (last && last.k === 'q' && !np) last.x += ' ' + t0; else art.b.push({ k: 'q', x: t0 }); if (/[”"]\s*\)?\s*$/.test(t0)) gQuote = false; continue; }
+          if (last && last.k === 'cap' && !np) { last.x += ' ' + t0; continue; }
+          addText(t0, line, np);
           continue;
         }
         if (!started && /\.{8,}\s*\d*$/.test(line.text)) continue;
@@ -335,6 +373,7 @@ var RegParser = (function () {
     // drop empty pseudo-articles
     book.articles = book.articles.filter(a => a.n || a.b.length);
     book.changedThisEdition = book.articles.filter(a => a.d.includes(normDate(book.versionShort))).map(a => a.id);
+    if (G) book.changedThisEdition = book.articles.filter(a => gChanged.includes(a.n)).map(a => a.id);
     return book;
   }
 

@@ -100,6 +100,7 @@ nav.tabs a[aria-current=page]{color:var(--red);font-weight:600}
 .mod{font-size:13px;color:var(--mute);margin-top:6px}
 .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .acts button{border:1px solid var(--line);background:none;border-radius:10px;min-height:40px;padding:0 12px;font-size:14px;display:flex;gap:6px;align-items:center}
+.acts .btn{background:var(--ink);color:var(--bg);border-color:var(--ink)}.acts .btn.alt{background:var(--panel);color:var(--ink);border-color:var(--line)}
 .acts button[aria-pressed=true]{color:var(--red);border-color:var(--red)}
 .acts svg{width:18px;height:18px}
 .mynote{background:var(--chip);border-radius:10px;padding:10px 12px;margin-top:8px;white-space:pre-wrap;font-size:15px}
@@ -142,6 +143,39 @@ nav.tabs a[aria-current=page]{color:var(--red);font-weight:600}
 .pen b{font-weight:600}.pen+.pen{margin-top:6px}.pen em{display:block;font-style:normal;font-size:12px;color:var(--mute)}
 .fnote{margin:6px 0 0 48px;font-size:14px;color:var(--mute)}
 .fsub{padding:12px 0 2px;font-weight:600;display:flex;gap:10px}.fsub i{font-style:normal;color:var(--mute);width:38px;flex:none}
+.sanc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}
+.sanc span,.sanc button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:10px;border:2px solid var(--sc);background:color-mix(in srgb,var(--sc) 18%,transparent);font-size:12px;text-align:center;min-height:56px;color:var(--ink)}
+.sanc b{font:700 22px/1 "Barlow Condensed",sans-serif}.sanc button[aria-pressed=true]{background:var(--sc);color:#111}
+.pcode{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 2px;min-height:52px;color:var(--ink)}
+.pcode i{font:700 20px/1 "Barlow Condensed",sans-serif;font-style:normal;width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--chip);color:var(--blue)}
+.fl{display:block;font-size:14px;color:var(--mute);margin:8px 0}.fl input,.fl textarea{display:block;width:100%;margin-top:4px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink)}
+.lbl{font-size:14px;color:var(--mute);margin-top:8px}.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 10px}
+.starter{margin:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:0 12px}
+.starter summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}.starter h4{margin:10px 0 4px;color:var(--blue)}
+.starter dl{margin:0 0 8px;display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 10px;font-size:15px}.starter dt{color:var(--mute)}.starter dd{margin:0}
+.linkbtn{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;font:inherit;cursor:pointer}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tcard{display:block;text-align:left;border:1px solid var(--line);border-left:6px solid var(--red);border-radius:14px;padding:16px;background:var(--panel);color:var(--ink);text-decoration:none;min-height:96px;width:100%}
+.tcard b{display:block;font:700 22px/1.1 "Barlow Condensed",sans-serif;margin-bottom:6px}.tcard span{font-size:15px;color:var(--mute)}.tcard.off{opacity:.6;border-left-color:var(--line)}
+.dt{border-collapse:collapse;font-size:14px;margin:10px 0}.dt th,.dt td{border:1px solid var(--line);padding:6px 8px;text-align:center;min-width:44px}.dt th{background:var(--panel)}
+.tgwrap{border:1px solid var(--line);border-radius:10px;max-height:70vh}
+.tg{border-collapse:separate;border-spacing:0;font-size:14px}.tg th,.tg td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:0}
+.tg thead th{position:sticky;top:0;background:var(--panel);padding:8px;z-index:2;white-space:nowrap}
+.tg tbody th{position:sticky;left:0;background:var(--bg);z-index:1;text-align:left;font-weight:600;padding:4px 4px 4px 8px;min-width:170px;max-width:200px}
+.tg tbody th span{display:inline-block;width:calc(100% - 40px);vertical-align:middle;font-size:13px;line-height:1.2}
+.fillr{width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--blue);vertical-align:middle}
+.tg input{width:150px;min-height:40px;border:0;padding:6px 8px;background:transparent;color:var(--ink);font-size:16px}
+.tg input:focus{background:var(--chip)}
+.art .ah2{font:700 19px/1.2 "Barlow Condensed",sans-serif;margin:16px 0 4px;color:var(--blue)}
+.art blockquote{margin:8px 0;padding:10px 12px;border-left:4px solid var(--blue);background:var(--chip);border-radius:0 8px 8px 0}
+.art .cap{font-size:13px;color:var(--mute);font-style:italic;margin-top:-4px}
+.wm{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));text-align:center;font-size:10.5px;letter-spacing:.02em;color:var(--ink);opacity:.22;pointer-events:none;z-index:15}
+body.home .wm{bottom:calc(6px + env(safe-area-inset-bottom))}
+.credit{margin:26px 0 10px;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-size:14px;color:var(--mute)}.credit b{color:var(--ink)}
+#printArea{display:none}
+@media print{body>*:not(#printArea){display:none!important}body{padding:0;background:#fff;color:#000}#printArea{display:block!important;font:10pt/1.3 Arial,sans-serif}
+#printArea h1{font-size:16pt;margin:0 0 4px}#printArea table{border-collapse:collapse;width:100%}#printArea th,#printArea td{border:1px solid #777;padding:3px 4px;font-size:8.5pt;text-align:left}
+#printArea thead th{background:#eee}#printArea .pfoot{margin-top:8px;font-size:8pt;color:#666;text-align:right}}
 .pdfimg{margin:12px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in;position:relative}
 .pdfimg canvas{display:block;width:100%;height:auto}
 .pdfimg .ph{display:grid;place-items:center;height:100%;min-height:80px;color:#5d666e;font-size:14px;padding:12px;text-align:center}
@@ -167,6 +201,7 @@ nav.tabs a[aria-current=page]{color:var(--red);font-weight:600}
 </style>
 <div class="sheet" id="sheet" hidden><div id="sheetBody" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" hidden></div>
+<div class="wm" aria-hidden="true">Crafted by Ajit Singh · Technical Director, CFI</div>
 
 <script>
 {
@@ -197,6 +232,7 @@ function setBook(book, meta, vid) {
   book.articles.forEach((a, i) => { a.i = i; S.byId.set(a.id, a); if (a.n) S.byN.set(a.n.replace(/\s+/g, ''), a); });
   S.idx = null;
   S.changed = new Set(book.changedThisEdition || []);
+  setTimeout(loadExtras, 0);
   renderTabs(); route();
 }
 async function boot() {
@@ -204,6 +240,7 @@ async function boot() {
   try { idx = await getJSON('data/books.json'); }
   catch { $('app').innerHTML = '<div class="empty">Could not load the regulations. Connect to the internet once so the app can download them; after that it works offline.</div>'; return; }
   S.books = idx.books || {};
+  getJSON('data/sheets.json').then(d => { S.sheets = d.sheets || []; renderTabs(); if (/^sheet/.test(curRoute())) route(); }).catch(() => { S.sheets = []; });
   const keys = Object.keys(S.books);
   if (!keys.length) { $('app').innerHTML = '<div class="empty">No rulebooks yet. Upload a regulations PDF to the pdfs folder on GitHub.</div>'; $('bookSub').textContent = ''; return; }
   if (!S.key || !S.books[S.key]) S.key = S.books['part-3'] ? 'part-3' : keys[0];
@@ -227,36 +264,43 @@ async function openBook(k, first) {
 const DISC = {
   'part-2': { name: 'Road', color: '#c8231c', icon: '<path d="M38 92 54 8h12l16 84z" fill="rgb(255 255 255/.25)"/><path d="M60 14v10M60 34v12M60 56v14M60 80v12" stroke="#fff" stroke-width="5" stroke-linecap="round"/>' },
   'part-3': { name: 'Track', color: '#1f5fbf', icon: '<rect x="6" y="22" width="108" height="56" rx="28" fill="none" stroke="#9fd0f0" stroke-width="9"/><rect x="17" y="33" width="86" height="34" rx="17" fill="none" stroke="#fff" stroke-width="3"/><rect x="27" y="41" width="66" height="18" rx="9" fill="none" stroke="#ff6b61" stroke-width="3"/>' },
+  'equipment': { name: 'Equipment', color: '#5b3e96', icon: '<circle cx="28" cy="68" r="20" fill="none" stroke="#fff" stroke-width="5"/><circle cx="92" cy="68" r="20" fill="none" stroke="#fff" stroke-width="5"/><path d="M28 68 50 36h34l8 32M50 36l14 32h-36M84 36l-4-12h-10M50 36l-4-8h-8" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>' },
   'part-4': { name: 'Mountain Bike', color: '#2c7a47', icon: '<path d="M4 90 40 30l18 28 14-20 44 52z" fill="rgb(255 255 255/.28)"/><path d="M4 90 40 30l18 28 14-20 44 52" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M34 40l6-10 6 10" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>' }
 };
+const ORDER = ['part-2', 'part-3', 'part-4', 'equipment'];
+const sortKeys = ks => ks.sort((a, b) => { const ia = ORDER.indexOf(a), ib = ORDER.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b); });
 const isHome = () => /^(home)?$/.test(curRoute());
 function setHeader() {
   document.body.classList.toggle('home', isHome());
+  requestAnimationFrame(setHH);
   if (isHome()) { $('bookTitle').textContent = 'UCI Regulations'; $('bookSub').textContent = 'Choose a discipline'; return; }
   if (!S.book) return;
   const d = DISC[S.key];
-  $('bookTitle').textContent = (d ? d.name : 'Part ' + S.book.part) + ' · Part ' + S.book.part;
+  $('bookTitle').textContent = isGuide() ? 'Equipment Guide' : (d ? d.name : 'Part ' + S.book.part) + ' · Part ' + S.book.part;
   const old = S.meta && S.vid !== S.meta.current;
   $('bookSub').textContent = `Version ${S.book.version || '—'}${old ? ' (older version)' : ''} · ${S.book.articles.filter(a => a.n).length} articles`;
 }
 function viewHome() {
-  const keys = Object.keys(S.books).sort((a, b) => parseInt(a.slice(5)) - parseInt(b.slice(5)));
+  const keys = sortKeys(Object.keys(S.books));
   app().innerHTML = `<section class="homehero" style="margin-top:10px"><h1>UCI Regulations</h1><p>Official UCI cycling regulations, readable on your phone and usable offline. Tap a discipline.</p></section>
   <div class="disc">${keys.map(k => { const m = S.books[k], v = m.versions.find(x => x.vid === m.current) || {}, d = DISC[k] || { name: m.title, color: '#444', icon: '' };
-    return `<button class="dc" data-open="${esc(k)}" style="--dc:${d.color}"><span><b>${esc(d.name)}</b><small>Part ${esc(m.part)} · ${esc(m.title)}</small><small>Version ${esc(v.version || '')} · ${v.articles || ''} articles</small>${k === S.key && S.book ? '<em>Last opened</em>' : ''}</span><svg viewBox="0 0 120 100" aria-hidden="true">${d.icon}</svg></button>`; }).join('')}</div>
-  <p class="note-s">The app checks for newer versions each time it opens with internet. The PDF is the official text.</p>`;
+    return `<button class="dc" data-open="${esc(k)}" style="--dc:${d.color}"><span><b>${esc(d.name)}</b><small>${k === 'equipment' ? 'UCI technical regulation explained' : 'Part ' + esc(m.part) + ' · ' + esc(m.title)}</small><small>${k === 'equipment' ? 'As from' : 'Version'} ${esc(v.version || '')} · ${v.articles || ''} articles</small>${k === S.key && S.book ? '<em>Last opened</em>' : ''}</span><svg viewBox="0 0 120 100" aria-hidden="true">${d.icon}</svg></button>`; }).join('')}</div>
+  <p class="note-s">The app checks for newer versions each time it opens with internet. The PDF is the official text.</p>
+  <p class="credit"><b>${CREDIT}</b></p>`;
 }
 
 /* ---------- routing ---------- */
-const TABS = [['rules', 'Rules'], ['events', 'Events'], ['search', 'Search'], ['fines', 'Fines'], ['changes', 'Changes'], ['saved', 'Saved']];
+const TABS = [['rules', 'Rules'], ['events', 'Events'], ['search', 'Search'], ['fines', 'Fines'], ['penalties', 'Penalties'], ['tools', 'Tools'], ['sheets', 'Sheets'], ['saved', 'Saved']];
 function renderTabs() {
-  const t = TABS.filter(([k]) => (k !== 'events' || hasEvents()) && (k !== 'fines' || (S.book && S.book.penalties)));
+  const t = TABS.filter(([k]) => (k !== 'events' || hasEvents()) && (k !== 'fines' || (S.book && S.book.penalties)) && (!/^(penalties|tools)$/.test(k) || (isTrack() && S.extras)) && (k !== 'sheets' || bookSheets().length)).map(([k, l]) => [k, k === 'rules' && isGuide() ? 'Guide' : l]);
   $('tabs').style.setProperty('--n', t.length);
   $('tabs').innerHTML = t.map(([k, l]) => `<a href="#${k === 'rules' ? 'rules' : k}" data-tab="${k}">${ico(k)}<span>${l}</span></a>`).join('');
   markTab();
 }
 function markTab() {
   const r = curRoute(); let tab = r.split('-')[0] || 'rules';
+  if (/^(derny|taskgrid)$/.test(r)) tab = 'tools';
+  if (/^sheet/.test(r)) tab = 'sheets';
   if (/^(c\d|a\d)/.test(r)) tab = S.fromEvents ? 'events' : 'rules';
   document.querySelectorAll('#tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.tab === tab ? 'page' : 'false'));
 }
@@ -275,6 +319,12 @@ function route(keepScroll) {
   else if (r === 'fines') viewFines();
   else if (r === 'changes') viewChanges();
   else if (r === 'saved') viewSaved();
+  else if (r === 'penalties') viewPenalties();
+  else if (r === 'tools') viewTools();
+  else if (r === 'derny') viewDerny();
+  else if (r === 'taskgrid') viewTaskGrid();
+  else if (r === 'sheets') viewSheets();
+  else if (/^sheet-/.test(r)) viewSheet(r.slice(6));
   else if (/^c\d+/.test(r)) { const m = r.match(/^c(\d+)(?:-s(\d+))?$/); if (m) viewReader(+m[1] - 1, m[2] ? +m[2] - 1 : -1); }
   else if (/^[ax]/.test(r)) { const a = S.byId.get(r); if (a) { viewReader(a.c, a.s, a.id); markTab(); return; } viewRules(); }
   markTab();
@@ -298,6 +348,9 @@ function blocksHTML(bl, hi) {
     if (b.k === 'li') { let s = '<ul>'; while (i < bl.length && bl[i].k === 'li') s += `<li>${tx(bl[i++].x)}</li>`; out += s + '</ul>'; continue; }
     if (b.k === 'tr') { let s = '<div class="scroll"><table>'; while (i < bl.length && bl[i].k === 'tr') s += '<tr>' + bl[i++].x.map(c => `<td>${tx(c)}</td>`).join('') + '</tr>'; out += s + '</table></div>'; continue; }
     if (b.k === 'pre') { out += `<pre>${esc(b.x)}</pre>`; i++; continue; }
+    if (b.k === 'h') { out += `<h4 class="ah2">${tx(b.x)}</h4>`; i++; continue; }
+    if (b.k === 'q') { out += `<blockquote>${tx(b.x)}</blockquote>`; i++; continue; }
+    if (b.k === 'cap') { out += `<p class="cap">${tx(b.x)}</p>`; i++; continue; }
     if (b.k === 'img') { const r = b.r; out += `<figure class="pdfimg" data-p="${b.p}" data-r="${r.join(',')}" data-h="${b.h}" style="aspect-ratio:${(r[2] - r[0]).toFixed(1)}/${(r[3] - r[1] + 0).toFixed(1)}"><div class="ph">Loading ${b.t ? 'table' : 'drawing'} from PDF page ${b.p}…</div></figure><div class="note-s" style="margin-top:-8px">${b.t ? 'Table' : 'Drawing'} from PDF page ${b.p}. Tap to enlarge.</div>`; i++; continue; }
     out += `<p>${tx(b.x)}</p>`; i++;
   }
@@ -336,7 +389,7 @@ function viewRules() {
   const B = S.book;
   const counts = B.chapters.map((c, i) => B.articles.filter(a => a.c === i && a.n).length);
   app().innerHTML = `
-  <section class="hero"><div><h1>${esc(B.title)}</h1><p>UCI Regulations Part ${esc(B.part)} · version ${esc(B.version)} · ${B.pages} pages</p></div>
+  <section class="hero"><div><h1>${esc(B.title)}</h1><p>${isGuide() ? 'UCI Clarification Guide of the Technical Regulation · as from ' + esc(B.version) : 'UCI Regulations Part ' + esc(B.part) + ' · version ' + esc(B.version)} · ${B.pages} pages</p></div>
   <svg viewBox="0 0 120 100" style="background:${(DISC[S.key] || {}).color || '#444'};border-radius:18px;padding:10px" aria-hidden="true">${(DISC[S.key] || {}).icon || ''}</svg></section>
   <button class="qs" data-go="search">${ico('search')}<span>Search rules, terms or article numbers</span></button>
   ${S.changed.size ? `<button class="strip" data-go="changes"><b>${S.changed.size}</b><span>articles changed in this edition (${esc(B.versionShort)}). See what changed →</span></button>` : ''}
@@ -349,7 +402,8 @@ function viewReader(c, s, focus) {
   if (s >= 0 && !ch.sections[s]) s = -1;
   const arts = B.articles.filter(a => a.c === c && (s < 0 || a.s === s));
   const title = s >= 0 ? ch.sections[s].title : ch.title;
-  const sub = s >= 0 ? `Chapter ${ch.num} · §${ch.sections[s].num} · ${arts.filter(a => a.n).length} articles` : `Chapter ${ch.num} · ${arts.filter(a => a.n).length} articles`;
+  const chl = isGuide() ? (/^\d+$/.test(ch.num) ? 'Section ' + ch.num : ch.title) : 'Chapter ' + ch.num;
+  const sub = s >= 0 ? `${chl} · §${ch.sections[s].num} · ${arts.filter(a => a.n).length} articles` : `${chl} · ${arts.filter(a => a.n).length} articles`;
   // prev/next
   const units = []; B.chapters.forEach((C, i) => { if (C.sections.length) C.sections.forEach((S2, j) => units.push([i, j])); else units.push([i, -1]); });
   const ui = units.findIndex(u => u[0] === c && u[1] === s);
@@ -357,6 +411,7 @@ function viewReader(c, s, focus) {
   const prev = ui > 0 ? units[ui - 1] : null, next = ui >= 0 && ui < units.length - 1 ? units[ui + 1] : null;
   app().innerHTML = `<div class="rhead"><a class="icon" href="#${S.fromEvents ? 'events' : 'rules'}" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg></a><h2>${esc(title)}<small>${esc(sub)}</small></h2></div>
   ${ch.sections.length ? `<div class="chips">${ch.sections.map((x, j) => `<a href="#c${c + 1}-s${j + 1}" aria-current="${j === s}">§${esc(x.num)} ${esc(x.title)}</a>`).join('')}</div>` : ''}
+  ${s >= 0 && c === 1 ? starterHTML(ch.sections[s].title) : ''}
   ${arts.map(a => artHTML(a)).join('') || '<div class="empty">No articles found in this part.</div>'}
   <div class="pager">${prev ? `<a href="${lk(prev)}"><small>← Previous</small>${esc(secName(prev[0], prev[1]))}</a>` : '<span></span>'}${next ? `<a href="${lk(next)}"><small>Next →</small>${esc(secName(next[0], next[1]))}</a>` : ''}</div>`;
   const cur = app().querySelector('.chips [aria-current=true]'); if (cur) cur.scrollIntoView({ inline: 'center', block: 'nearest' });
@@ -418,7 +473,8 @@ function doSearch() {
     res = phrase.concat(all);
   }
   const terms = q.split(/\s+/).filter(w => w.length > 1);
-  box.innerHTML = `<p class="note-s">${res.length} result${res.length === 1 ? '' : 's'}${res.length > 80 ? ' · showing first 80' : ''}</p>` + res.slice(0, 80).map(a => {
+  const sh = bookSheets().filter(x => terms.every(w => (x.title + ' ' + x.text).toLowerCase().includes(w)));
+  box.innerHTML = sh.map(x => `<a class="res" href="#sheet-${esc(x.id)}"><b>Sheet</b><small>Measurement sheet</small><p>${esc(x.title)}</p></a>`).join('') + `<p class="note-s">${res.length} result${res.length === 1 ? '' : 's'}${res.length > 80 ? ' · showing first 80' : ''}</p>` + res.slice(0, 80).map(a => {
     const txt = a.b.map(b => Array.isArray(b.x) ? b.x.join(' ') : b.x).join(' ');
     const at = txt.toLowerCase().indexOf(terms[0] || ''); const st = Math.max(0, at - 70);
     const snip = (st ? '…' : '') + txt.slice(st, st + 220) + (txt.length > st + 220 ? '…' : '');
@@ -501,6 +557,9 @@ function viewSaved() {
 document.addEventListener('click', async e => {
   const t = e.target.closest('button,a'); if (!t) return;
   if (t.dataset.go) { location.hash = t.dataset.go; return; }
+  if (t.dataset.plang) { S.penLang = t.dataset.plang; viewPenalties(); return; }
+  if (t.dataset.pcode) { codeSheet(+t.dataset.pcode); return; }
+  if (t.dataset.gpage) { if (t.closest('.tcard')) guidePages(); else guidePage(+t.dataset.gpage, ({ 279: 'Commissaire task grid', 280: 'Track penalties summary', 281: 'Starter regulation summary', 282: 'Keirin derny pace guidelines' })[t.dataset.gpage]); return; }
   if (t.dataset.open) { const k = t.dataset.open; if (k === S.key && S.book && S.vid === S.meta?.current) location.hash = 'rules'; else openBook(k); return; }
   if (t.dataset.tog != null) { const i = +t.dataset.tog; S.open = S.open === i ? null : i; viewRules(); return; }
   if (t.dataset.col != null) { if (t.dataset.col === 'all') S.allCols = !S.allCols; else { S.allCols = false; S.finesCol = +t.dataset.col; LS.set('trr-col-' + S.book.part, S.finesCol); } const y = scrollY; viewFines(); scrollTo(0, y); return; }
@@ -528,6 +587,274 @@ async function removeMark(a) {
 }
 let toastT; function toast(m) { const t = $('toast'); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); }
 
+/* ---------- extras: penalties, starter, tools, guide, print ---------- */
+ICONS.penalties = '<rect x="5" y="3" width="11" height="15" rx="2"/><rect x="9" y="7" width="11" height="15" rx="2" fill="currentColor" fill-opacity=".15"/>';
+ICONS.tools = '<path d="M14 6a4 4 0 0 0-5 5L4 16l4 4 5-5a4 4 0 0 0 5-5l-2 2-3-1-1-3z"/>';
+const CREDIT = 'Crafted by: Ajit Singh, Technical Director, CFI';
+const isTrack = () => S.book && S.book.part === '3';
+const isGuide = () => S.book && S.book.kind === 'guide';
+async function loadExtras() {
+  if (!isTrack() || S.extras) return;
+  try { const r = await fetch('extras/track.json', { cache: 'no-cache' }); S.extras = await r.json(); renderTabs(); if (/^(penalties|tools|derny|taskgrid)$/.test(curRoute()) || isReader()) route(true); } catch { }
+}
+const sanc = k => S.extras.sanctions.find(x => x.k === k);
+function guidePage(p, title) {
+  openSheet(`<h2>${esc(title)}</h2><div class="zoomwrap"><img src="extras/uci-guide-p${p}.jpg" alt="${esc(title)}, UCI guide page ${p}" style="width:180%;max-width:none;display:block"></div>
+  <p class="note-s">UCI Training Guide for Track Commissaires 2019, page ${p}. Pinch to zoom, drag to move.</p><button class="btn" data-close style="width:100%">Close</button>`);
+}
+
+/* Measurement sheets */
+const bookSheets = () => (S.sheets || []).filter(x => x.book === S.key);
+function viewSheets() {
+  const L = bookSheets();
+  app().innerHTML = `<section class="hero" style="grid-template-columns:1fr"><div><h1>Measurement sheets</h1><p>UCI drawings for checking bikes and positions. Tap one to open it full size.</p></div></section>
+  <div class="tgrid">${L.map(x => `<a class="tcard" href="#sheet-${esc(x.id)}" style="border-left-color:#5b3e96"><b>${esc(x.title)}</b><span>${x.pages} page${x.pages > 1 ? 's' : ''}${x.land ? ' · landscape' : ''}. Tap to open, pinch to zoom.</span></a>`).join('') || '<div class="empty">No sheets yet.</div>'}</div>`;
+}
+function viewSheet(id) {
+  const x = (S.sheets || []).find(y => y.id === id);
+  if (!x) { app().innerHTML = '<div class="empty">Loading sheet…</div>'; return; }
+  app().innerHTML = `<div class="rhead"><a class="icon" href="#sheets" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg></a><h2>${esc(x.title)}<small>${x.pages} page${x.pages > 1 ? 's' : ''} · tap a page to enlarge</small></h2></div>
+  ${Array.from({ length: x.pages }, (_, i) => `<figure class="pdfimg" data-p="${i + 1}" data-src="${esc(x.file)}" style="aspect-ratio:${x.land ? '1.414/1' : '1/1.414'}"><div class="ph">Loading page ${i + 1}…</div></figure>`).join('')}
+  <p class="note-s">The first time, the sheet needs internet to download; after that it works offline.</p>`;
+}
+
+/* Penalties (codes) */
+function viewPenalties() {
+  if (!S.extras) { app().innerHTML = '<div class="empty">Loading penalties…</div>'; return; }
+  const X = S.extras, L = S.penLang || 'en', f = (S.pq || '').toLowerCase().trim();
+  const li = L === 'fr' ? 2 : L === 'es' ? 3 : 1;
+  app().innerHTML = `<section class="hero" style="grid-template-columns:1fr;margin-bottom:6px"><div><h1>Penalties</h1><p>Commissaires' penalty codes. Tap a code to write the decision. Fine amounts are in the Fines tab.</p></div></section>
+  <div class="sanc">${X.sanctions.map(s => `<span style="--sc:${s.c}"><b>${s.k}</b>${esc(s.en)}</span>`).join('')}</div>
+  <div class="chips" style="padding-top:4px">${[['en', 'English'], ['fr', 'Français'], ['es', 'Español']].map(([k, n]) => `<button data-plang="${k}" aria-current="${L === k}">${n}</button>`).join('')}<button data-gpage="280">Original page</button></div>
+  <div class="sbox"><input id="pq" type="search" placeholder="Filter, e.g. blue band, helmet, 12" aria-label="Filter penalty codes" value="${esc(S.pq || '')}" autocomplete="off"></div>
+  <div id="plist"></div>
+  <p class="note-s">From the UCI Training Guide for Track Commissaires 2019 (page 280). Check every decision against the current Track regulations, article 3.10.008, in the Fines tab.</p>`;
+  const draw = () => {
+    const q = (S.pq || '').toLowerCase().trim();
+    $('plist').innerHTML = X.penaltyGroups.map(g => {
+      const rows = g.codes.filter(c => !q || String(c[0]) === q || c.slice(1).join(' ').toLowerCase().includes(q));
+      if (!rows.length) return '';
+      return `<div class="fgrp"><h3>${esc(L === 'fr' ? g.fr : g.en)}</h3>${rows.sort((a, b) => a[0] - b[0]).map(c => `<button class="pcode" data-pcode="${c[0]}"><i>${c[0]}</i><span>${hilite(esc(c[li]), q && isNaN(+q) ? [q] : [])}</span></button>`).join('')}</div>`;
+    }).join('') || '<div class="empty">No matching codes.</div>';
+  };
+  draw();
+  $('pq').addEventListener('input', e => { S.pq = e.target.value; draw(); });
+}
+function codeSheet(n) {
+  const X = S.extras; let code, grp;
+  X.penaltyGroups.forEach(g => g.codes.forEach(c => { if (c[0] === n) { code = c; grp = g; } }));
+  if (!code) return;
+  openSheet(`<h2>Code ${n}</h2><p class="note-s">${esc(grp.en)}</p>
+  <p><b>${esc(code[1])}</b></p><p class="note-s" lang="fr">${esc(code[2])}</p><p class="note-s" lang="es">${esc(code[3])}</p>
+  <label class="fl">Rider or team number<input id="pcRider" inputmode="numeric" autocomplete="off" placeholder="e.g. 45"></label>
+  <div class="sanc pick">${X.sanctions.map(s => `<button data-psanc="${s.k}" style="--sc:${s.c}"><b>${s.k}</b>${esc(s.en)}</button>`).join('')}</div>
+  <div class="sum" id="pcOut">Choose a sanction.</div>
+  <div style="display:flex;gap:8px"><button class="btn" id="pcCopy">Copy decision</button><button class="btn alt" data-close style="margin-left:auto">Close</button></div>`);
+  let k = null;
+  const out = () => { const r = $('pcRider').value.trim(); const s = k && sanc(k); $('pcOut').textContent = s ? `${r ? 'No. ' + r + ' – ' : ''}${n}${k} ${s.en.toUpperCase()} – ${code[1]}` : 'Choose a sanction.'; };
+  $('pcRider').addEventListener('input', out);
+  $('sheetBody').querySelectorAll('[data-psanc]').forEach(b => b.onclick = () => { k = b.dataset.psanc; $('sheetBody').querySelectorAll('[data-psanc]').forEach(x => x.setAttribute('aria-pressed', x === b)); out(); });
+  $('pcCopy').onclick = async () => { if (!k) return toast('Choose a sanction first'); try { await navigator.clipboard.writeText($('pcOut').textContent); toast('Decision copied'); } catch { toast('Copy not allowed here'); } };
+}
+
+/* Starter's summary inside Track events */
+function starterHTML(title) {
+  if (!isTrack() || !S.extras) return '';
+  const list = S.extras.starter.filter(e => new RegExp(e.match, 'i').test(title.trim()));
+  if (!list.length) return '';
+  const rows = S.extras.starterRows;
+  return `<details class="starter"><summary>Starter's ${list.length > 1 ? 'summaries' : 'summary'} · ${list.map(e => esc(e.name)).join(', ')}</summary>
+  ${list.map(e => `<h4>${esc(e.name)}</h4><dl>${rows.map((r, i) => e.cells[i] ? `<dt>${esc(r)}</dt><dd>${esc(e.cells[i])}</dd>` : '').join('')}</dl>`).join('')}
+  <p class="note-s">World Cup and World Championships practice, from the UCI Training Guide for Track Commissaires 2019 (page 281). <button class="linkbtn" data-gpage="281">Original page</button></p></details>`;
+}
+
+/* Tools */
+function viewTools() {
+  app().innerHTML = `<section class="hero" style="grid-template-columns:1fr"><div><h1>Race tools</h1><p>For commissaires at the velodrome. Everything works offline once opened.</p></div></section>
+  <div class="tgrid">
+    <a class="tcard" href="#taskgrid"><b>Commissaire task grid</b><span>Who does which job in each event. Fill in, print, or use an Excel or Word file.</span></a>
+    <a class="tcard" href="#derny"><b>Keirin derny pace</b><span>Speed and time for each half lap on 250 m, 200 m and 333.33 m tracks. Printable.</span></a>
+    <div class="tcard off"><b>Lap and bell sheets</b><span>Coming next, matched to the Points Race and Omnium tools.</span></div>
+    <button class="tcard" data-gpage="279"><b>Original UCI pages</b><span>Task grid, penalties, starter's summary and derny pace from the UCI guide (2019).</span></button>
+  </div>`;
+}
+function guidePages() {
+  openSheet(`<h2>Original UCI pages</h2>${[[279, 'Commissaire task grid'], [280, 'Track penalties summary'], [281, 'Starter regulation summary'], [282, 'Keirin derny pace guidelines']].map(([p, t]) => `<button class="mi" data-gpage="${p}"><span><b>${t}</b><small>UCI guide 2019, page ${p}</small></span></button>`).join('')}<button class="btn alt" data-close style="width:100%;margin-top:10px">Close</button>`);
+}
+
+/* Keirin derny pace */
+function dernyRows(L, halves, v0, v1) {
+  const d = L / 2, rows = [];
+  let t = 0;
+  for (let i = 1; i <= halves; i++) {
+    const va = v0 + (v1 - v0) * (i - 1) / halves, vb = v0 + (v1 - v0) * i / halves;
+    const ht = d / (((va + vb) / 2) / 3.6); t += ht;
+    rows.push({ i, dist: d * i, v: vb, ht, t });
+  }
+  return rows;
+}
+function viewDerny() {
+  const st = Object.assign({ L: 250, custom: 285.714, opt: 0, v0: 30, v1: 50, heats: 6 }, LS.get('trr-derny', {}));
+  const Ls = [[250, '250 m'], [200, '200 m'], [333.33, '333.33 m'], ['c', 'Other']];
+  const L = st.L === 'c' ? +st.custom || 250 : +st.L;
+  const exact = 750 / (L / 2), lo = Math.max(1, Math.floor(exact + 1e-9)), hi = Math.ceil(exact - 1e-9);
+  const opts = lo === hi ? [lo] : [lo, hi];
+  const halves = opts[Math.min(st.opt, opts.length - 1)];
+  const rows = dernyRows(L, halves, +st.v0, +st.v1);
+  const lapT = v => (L / (v / 3.6)).toFixed(1);
+  const f1 = n => n.toFixed(1).replace('.', ','), dec = n => n.toFixed(2).replace(/\.?0+$/, '');
+  app().innerHTML = `<section class="hero" style="grid-template-columns:1fr;margin-bottom:6px"><div><h1>Keirin derny pace</h1><p>Pacer starts at ${st.v0} km/h and builds evenly to ${st.v1} km/h when leaving the track, closest to 750 m from the finish (art. 3.2.134 and 3.2.137).</p></div></section>
+  <div class="form">
+    <div><div class="lbl">Track length</div><div class="chips" style="padding:4px 0">${Ls.map(([v, n]) => `<button data-dl="${v}" aria-current="${String(st.L) === String(v)}">${n}</button>`).join('')}</div>
+    ${st.L === 'c' ? `<label class="fl">Track length in metres<input id="dCustom" type="number" inputmode="decimal" min="130" max="500" step="0.01" value="${esc(st.custom)}"></label>` : ''}</div>
+    ${opts.length > 1 ? `<div><div class="lbl">Pacer distance</div><div class="chips" style="padding:4px 0">${opts.map((h, i) => `<button data-dopt="${i}" aria-current="${halves === h}">${dec(h / 2)} laps · ${Math.round(h * L / 2)} m</button>`).join('')}</div></div>` : `<div class="lbl">Pacer distance: ${dec(halves / 2)} laps · ${Math.round(halves * L / 2)} m</div>`}
+    <div class="row3"><label class="fl">Start speed (km/h)<input id="dv0" type="number" inputmode="decimal" value="${esc(st.v0)}"></label><label class="fl">Leaving speed (km/h)<input id="dv1" type="number" inputmode="decimal" value="${esc(st.v1)}"></label><label class="fl">Heats to record<input id="dHeats" type="number" inputmode="numeric" min="0" max="10" value="${esc(st.heats)}"></label></div>
+  </div>
+  <div class="scroll"><table class="dt" id="dTable"><thead><tr><th>Half lap</th><th>Distance (m)</th><th>Speed (km/h)</th><th>Half-lap time (s)</th><th>Total time (s)</th>${Array.from({ length: +st.heats }, (_, i) => `<th>E${i + 1}</th>`).join('')}</tr></thead>
+  <tbody><tr><td>Start</td><td>0</td><td>${f1(+st.v0)}</td><td>0</td><td>0</td>${'<td></td>'.repeat(+st.heats)}</tr>${rows.map(r => `<tr><td>${r.i}</td><td>${Math.round(r.dist * 100) / 100}</td><td>${f1(r.v)}</td><td>${f1(r.ht)}</td><td>${f1(r.t)}</td>${'<td></td>'.repeat(+st.heats)}</tr>`).join('')}</tbody></table></div>
+  <p class="note-s">Average increase: ${f1((st.v1 - st.v0) / halves)} km/h per half lap. Each half-lap time uses the average speed over that half lap.</p>
+  <table class="dt small"><thead><tr><th>Speed (km/h)</th><th>Time per lap (s)</th></tr></thead><tbody>${[+st.v0, (+st.v0 + +st.v1) / 2, +st.v1].map(v => `<tr><td>${dec(v)}</td><td>${lapT(v).replace('.', ',')}</td></tr>`).join('')}</tbody></table>
+  <div class="acts" style="margin-top:14px"><button class="btn" id="dPrint">Print or save as PDF</button><button class="btn alt" data-gpage="282">UCI guide page</button></div>`;
+  const save = () => { LS.set('trr-derny', st); viewDerny(); };
+  app().querySelectorAll('[data-dl]').forEach(b => b.onclick = () => { st.L = b.dataset.dl === 'c' ? 'c' : +b.dataset.dl; st.opt = 0; save(); });
+  app().querySelectorAll('[data-dopt]').forEach(b => b.onclick = () => { st.opt = +b.dataset.dopt; save(); });
+  [['dv0', 'v0'], ['dv1', 'v1'], ['dHeats', 'heats'], ['dCustom', 'custom']].forEach(([id, k]) => { const el = $(id); if (el) el.addEventListener('change', () => { const v = parseFloat(el.value); if (!isNaN(v)) { st[k] = k === 'heats' ? Math.max(0, Math.min(10, Math.round(v))) : v; save(); } }); });
+  $('dPrint').onclick = () => printHTML(`Keirin derny pace – ${dec(L)} m track`, `<p>Pacer from ${st.v0} to ${st.v1} km/h over ${dec(halves / 2)} laps (${Math.round(halves * L / 2)} m). Competition: ____________________ Date: __________</p>${$('dTable').outerHTML}`, false);
+}
+
+/* Commissaire task grid */
+function tgState() {
+  const d = S.extras.taskGrid;
+  const st = LS.get('trr-taskgrid', null) || { title: '', venue: '', dates: '', positions: d.positions.slice(), events: d.events.slice(), cells: {} };
+  return st;
+}
+const tgKey = (p, e) => p + '||' + e;
+function viewTaskGrid() {
+  if (!S.extras) { app().innerHTML = '<div class="empty">Loading…</div>'; return; }
+  const st = tgState();
+  const save = () => LS.set('trr-taskgrid', st);
+  app().innerHTML = `<section class="hero" style="grid-template-columns:1fr;margin-bottom:6px"><div><h1>Commissaire task grid</h1><p>Type a name once and tap → to copy it across all events. Saved on this phone.</p></div></section>
+  <div class="form"><div class="row3"><label class="fl">Competition<input id="tgTitle" value="${esc(st.title)}" placeholder="e.g. 78th National Track Championships"></label><label class="fl">Venue<input id="tgVenue" value="${esc(st.venue)}" placeholder="e.g. Ranchi"></label><label class="fl">Dates<input id="tgDates" value="${esc(st.dates)}" placeholder="e.g. 28 Oct – 1 Nov 2026"></label></div></div>
+  <div class="acts" style="margin:10px 0"><button class="btn" id="tgPrint">Print or save as PDF</button><button class="btn alt" id="tgXlsx">Excel template</button><button class="btn alt" id="tgDocx">Word template</button><button class="btn alt" id="tgUp">Upload filled file</button><button class="btn alt" id="tgEdit">Edit jobs and events</button></div>
+  <input type="file" id="tgFile" accept=".xlsx,.xls,.csv,.docx" hidden>
+  <div class="scroll tgwrap"><table class="tg"><thead><tr><th>Position</th>${st.events.map(e => `<th>${esc(e)}</th>`).join('')}</tr></thead>
+  <tbody>${st.positions.map((p, pi) => `<tr><th><span>${esc(p)}</span><button class="fillr" data-fill="${pi}" aria-label="Copy first name across ${esc(p)}">→</button></th>${st.events.map((e, ei) => `<td><input data-tg="${pi}|${ei}" value="${esc(st.cells[tgKey(p, e)] || '')}" aria-label="${esc(p)}, ${esc(e)}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <p class="note-s">Layout from the UCI Training Guide for Track Commissaires 2019 (page 279). <button class="linkbtn" data-gpage="279">Original page</button> · <button class="linkbtn" id="tgReset">Reset to UCI layout</button></p>`;
+  [['tgTitle', 'title'], ['tgVenue', 'venue'], ['tgDates', 'dates']].forEach(([id, k]) => $(id).addEventListener('input', e => { st[k] = e.target.value; save(); }));
+  app().querySelectorAll('[data-tg]').forEach(inp => inp.addEventListener('input', () => { const [pi, ei] = inp.dataset.tg.split('|').map(Number); const k = tgKey(st.positions[pi], st.events[ei]); if (inp.value.trim()) st.cells[k] = inp.value; else delete st.cells[k]; save(); }));
+  app().querySelectorAll('[data-fill]').forEach(b => b.onclick = () => {
+    const pi = +b.dataset.fill, p = st.positions[pi];
+    const v = st.events.map(e => st.cells[tgKey(p, e)]).find(Boolean);
+    if (!v) return toast('Type a name in the first box of this row first');
+    st.events.forEach((e, ei) => { st.cells[tgKey(p, e)] = v; const inp = app().querySelector(`[data-tg="${pi}|${ei}"]`); if (inp) inp.value = v; });
+    save(); toast('Copied across all events');
+  });
+  $('tgPrint').onclick = () => printHTML(st.title || 'Commissaire task grid', `<p>${esc([st.venue, st.dates].filter(Boolean).join(' · '))}</p>${tgTableHTML(st)}`, true);
+  $('tgXlsx').onclick = () => exportXlsx(st);
+  $('tgDocx').onclick = () => exportDocx(st);
+  $('tgUp').onclick = () => $('tgFile').click();
+  $('tgFile').onchange = e => { const f = e.target.files[0]; if (f) importGrid(f, st); e.target.value = ''; };
+  $('tgEdit').onclick = () => editGrid(st);
+  $('tgReset').onclick = () => openSheet(`<h2>Reset the grid?</h2><p>This brings back the UCI jobs and events and clears every name on this phone.</p><div style="display:flex;gap:8px"><button class="btn red" id="tgDoReset">Clear and reset</button><button class="btn alt" data-close>Cancel</button></div>`) || ($('tgDoReset').onclick = () => { LS.set('trr-taskgrid', null); closeSheet(); viewTaskGrid(); toast('Grid reset'); });
+}
+function tgTableHTML(st) {
+  return `<table class="ptab"><thead><tr><th>Position</th>${st.events.map(e => `<th>${esc(e)}</th>`).join('')}</tr></thead><tbody>${st.positions.map(p => `<tr><th>${esc(p)}</th>${st.events.map(e => `<td>${esc(st.cells[tgKey(p, e)] || '')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+function editGrid(st) {
+  openSheet(`<h2>Edit jobs and events</h2><p class="note-s">One per line. Names already typed stay with their job and event.</p>
+  <label class="fl">Jobs (rows)<textarea id="egPos" rows="10">${esc(st.positions.join('\n'))}</textarea></label>
+  <label class="fl">Events (columns)<textarea id="egEv" rows="6">${esc(st.events.join('\n'))}</textarea></label>
+  <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="egSave">Save</button><button class="btn alt" data-close>Cancel</button></div>`);
+  $('egSave').onclick = () => {
+    const clean = v => [...new Set(v.split('\n').map(x => x.trim()).filter(Boolean))];
+    const P = clean($('egPos').value), E = clean($('egEv').value);
+    if (!P.length || !E.length) return toast('Keep at least one job and one event');
+    st.positions = P; st.events = E; LS.set('trr-taskgrid', st); closeSheet(); viewTaskGrid(); toast('Grid updated');
+  };
+}
+let libP = {};
+function loadLib(name, file) { if (!libP[name]) { libP[name] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'vendor/' + file; s.onload = () => res(window[name]); s.onerror = () => { libP[name] = null; rej(); }; document.head.appendChild(s); }); } return libP[name]; }
+function gridAoa(st) {
+  return [['Commissaire task grid'], ['Competition', st.title], ['Venue', st.venue], ['Dates', st.dates], [], ['Position', ...st.events], ...st.positions.map(p => [p, ...st.events.map(e => st.cells[tgKey(p, e)] || '')])];
+}
+function saveBlob(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); }
+async function exportXlsx(st) {
+  try {
+    const X = await loadLib('XLSX', 'xlsx.full.min.js');
+    const ws = X.utils.aoa_to_sheet(gridAoa(st));
+    ws['!cols'] = [{ wch: 32 }, ...st.events.map(() => ({ wch: 18 }))];
+    const wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, 'Task grid');
+    const out = X.write(wb, { bookType: 'xlsx', type: 'array' });
+    saveBlob(new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), 'Commissaire task grid.xlsx');
+    toast('Excel file saved. Fill the names, then upload it here.');
+  } catch { toast('Could not make the Excel file. Open the app once with internet.'); }
+}
+const xmlEsc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+async function exportDocx(st) {
+  try {
+    const JSZip = await loadLib('JSZip', 'jszip.min.js');
+    const cell = (t, b, w) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:spacing w:after="0"/></w:pPr><w:r><w:rPr>${b ? '<w:b/>' : ''}<w:sz w:val="16"/></w:rPr><w:t xml:space="preserve">${xmlEsc(t)}</w:t></w:r></w:p></w:tc>`;
+    const W = 14800, w0 = 2600, we = Math.floor((W - w0) / st.events.length);
+    const rows = [['Position', ...st.events], ...st.positions.map(p => [p, ...st.events.map(e => st.cells[tgKey(p, e)] || '')])];
+    const tbl = `<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/><w:tblBorders>${['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(s => `<w:${s} w:val="single" w:sz="4" w:color="999999"/>`).join('')}</w:tblBorders></w:tblPr>${rows.map((r, i) => `<w:tr>${r.map((t, j) => cell(t, i === 0 || j === 0, j ? we : w0)).join('')}</w:tr>`).join('')}</w:tbl>`;
+    const para = (t, b, sz) => `<w:p><w:r><w:rPr>${b ? '<w:b/>' : ''}<w:sz w:val="${sz || 20}"/></w:rPr><w:t xml:space="preserve">${xmlEsc(t)}</w:t></w:r></w:p>`;
+    const body = para('Commissaire task grid', true, 28) + para('Competition: ' + st.title) + para('Venue: ' + st.venue) + para('Dates: ' + st.dates) + tbl + para('') + para(CREDIT, false, 14);
+    const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+    const z = new JSZip();
+    z.file('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+    z.file('_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+    z.file('word/document.xml', doc);
+    saveBlob(await z.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }), 'Commissaire task grid.docx');
+    toast('Word file saved. Fill the names in the table, then upload it here.');
+  } catch { toast('Could not make the Word file. Open the app once with internet.'); }
+}
+async function importGrid(file, st) {
+  try {
+    let aoa;
+    if (/\.docx$/i.test(file.name)) {
+      const JSZip = await loadLib('JSZip', 'jszip.min.js');
+      const z = await JSZip.loadAsync(await file.arrayBuffer());
+      const xml = new DOMParser().parseFromString(await z.file('word/document.xml').async('string'), 'application/xml');
+      const W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+      const paras = [...xml.getElementsByTagNameNS(W, 'body')[0].children].filter(n => n.localName === 'p').map(p => [...p.getElementsByTagNameNS(W, 't')].map(t => t.textContent).join(''));
+      const tbl = xml.getElementsByTagNameNS(W, 'tbl')[0];
+      if (!tbl) throw new Error('No table found in the Word file.');
+      aoa = paras.map(t => { const m = t.match(/^(Competition|Venue|Dates)\s*:\s*(.*)$/i); return m ? [m[1], m[2]] : [t]; });
+      [...tbl.getElementsByTagNameNS(W, 'tr')].forEach(tr => aoa.push([...tr.getElementsByTagNameNS(W, 'tc')].map(tc => [...tc.getElementsByTagNameNS(W, 'p')].map(p => [...p.getElementsByTagNameNS(W, 't')].map(t => t.textContent).join('')).join(' ').trim())));
+    } else {
+      const X = await loadLib('XLSX', 'xlsx.full.min.js');
+      const wb = X.read(await file.arrayBuffer(), { type: 'array' });
+      aoa = X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
+    }
+    const txt = v => String(v ?? '').trim();
+    const h = aoa.findIndex(r => /^position/i.test(txt(r[0])));
+    if (h < 0) throw new Error('Could not find the "Position" header row. Use the template from this app.');
+    const events = aoa[h].slice(1).map(txt).filter(Boolean);
+    const positions = [], cells = {};
+    for (let i = h + 1; i < aoa.length; i++) {
+      const p = txt(aoa[i][0]); if (!p) continue;
+      positions.push(p);
+      events.forEach((e, j) => { const v = txt(aoa[i][j + 1]); if (v) cells[tgKey(p, e)] = v; });
+    }
+    if (!positions.length || !events.length) throw new Error('The table is empty.');
+    const meta = k => { const r = aoa.slice(0, h).find(r => new RegExp('^' + k, 'i').test(txt(r[0]))); return r ? txt(r[1]) : ''; };
+    Object.assign(st, { positions, events, cells, title: meta('Competition') || st.title, venue: meta('Venue') || st.venue, dates: meta('Dates') || st.dates });
+    LS.set('trr-taskgrid', st); viewTaskGrid();
+    toast(`Loaded ${positions.length} jobs × ${events.length} events`);
+  } catch (e) { openSheet(`<h2>Could not read the file</h2><p>${esc(e.message || 'Unknown problem.')}</p><p class="note-s">Download the Excel or Word template from this page, fill in the names, and upload that file.</p><button class="btn" data-close>Close</button>`); }
+}
+
+/* printing */
+function printHTML(title, inner, landscape) {
+  let pa = $('printArea'); if (!pa) { pa = document.createElement('div'); pa.id = 'printArea'; document.body.appendChild(pa); }
+  pa.innerHTML = `<h1>${esc(title)}</h1>${inner}<div class="pfoot">${CREDIT} · Printed ${new Date().toLocaleDateString()}</div>`;
+  let ps = $('printPage'); if (!ps) { ps = document.createElement('style'); ps.id = 'printPage'; document.head.appendChild(ps); }
+  ps.textContent = `@page{size:A4 ${landscape ? 'landscape' : 'portrait'};margin:10mm}`;
+  document.body.classList.add('printing');
+  setTimeout(() => { try { window.print(); } catch { toast('Printing is not available here'); } }, 60);
+}
+addEventListener('afterprint', () => document.body.classList.remove('printing'));
+
 /* ---------- sheets ---------- */
 function openSheet(html) { $('sheetBody').innerHTML = html; $('sheet').hidden = false; }
 function closeSheet() { $('sheet').hidden = true; $('sheetBody').innerHTML = ''; }
@@ -539,7 +866,7 @@ function colInfo() {
 }
 $('bookBtn').addEventListener('click', () => {
   if (isHome()) return;
-  const keys = Object.keys(S.books).sort((a, b) => parseInt(a.slice(5)) - parseInt(b.slice(5)));
+  const keys = sortKeys(Object.keys(S.books));
   openSheet(`<h2>Rulebooks</h2>${keys.map(k => { const m = S.books[k]; const v = m.versions.find(x => x.vid === m.current); return `<button class="mi" data-book="${esc(k)}" aria-current="${k === S.key}"><span><b>Part ${esc(m.part)} · ${esc(m.title)}</b><small>Version ${esc(v ? v.version : '')}</small></span></button>`; }).join('')}
   <button class="btn alt" data-close style="width:100%;margin-top:12px">Close</button>`);
 });
@@ -588,12 +915,17 @@ async function getPdf() {
   S.pdfP.catch(() => { S.pdfP = null; });
   return S.pdfP;
 }
-// draw one cut-out of a PDF page into a canvas
-async function drawRegion(canvas, p, r, pxWidth) {
-  const doc = await getPdf(), page = await doc.getPage(p);
+const pdfByUrl = {};
+function getPdfUrl(url) {
+  if (!pdfByUrl[url]) { pdfByUrl[url] = (async () => { const lib = await loadPdfjs(); const r = await fetch(url); if (!r.ok) throw new Error(r.status); return lib.getDocument({ data: await r.arrayBuffer() }).promise; })(); pdfByUrl[url].catch(() => { delete pdfByUrl[url]; }); }
+  return pdfByUrl[url];
+}
+// draw one cut-out of a PDF page (or the whole page when r is null) into a canvas
+async function drawRegion(canvas, p, r, pxWidth, url) {
+  const doc = url ? await getPdfUrl(url) : await getPdf(), page = await doc.getPage(p);
   const vp1 = page.getViewport({ scale: 1 });
   let scale, vp;
-  if (page.rotate) { scale = Math.min(4, pxWidth / vp1.width); vp = page.getViewport({ scale }); canvas.width = vp.width; canvas.height = vp.height; }
+  if (page.rotate || !r) { scale = Math.min(4, pxWidth / vp1.width); vp = page.getViewport({ scale }); canvas.width = vp.width; canvas.height = vp.height; }
   else {
     const w = r[2] - r[0], h = r[3] - r[1];
     scale = Math.min(5, Math.max(0.5, pxWidth / w));
@@ -608,21 +940,21 @@ const figIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => 
 function queueFig(fig) {
   figQ = figQ.then(async () => {
     if (!fig.isConnected || fig.dataset.done) return;
-    const r = fig.dataset.r.split(',').map(Number), cv = document.createElement('canvas');
-    try { await drawRegion(cv, +fig.dataset.p, r, Math.max(320, fig.clientWidth) * Math.min(3, devicePixelRatio || 2)); fig.innerHTML = ''; fig.appendChild(cv); fig.style.aspectRatio = ''; fig.dataset.done = 1; }
+    const r = fig.dataset.r ? fig.dataset.r.split(',').map(Number) : null, cv = document.createElement('canvas');
+    try { await drawRegion(cv, +fig.dataset.p, r, Math.max(320, fig.clientWidth) * Math.min(3, devicePixelRatio || 2), fig.dataset.src); fig.innerHTML = ''; fig.appendChild(cv); fig.style.aspectRatio = ''; fig.dataset.done = 1; }
     catch { fig.querySelector('.ph') && (fig.querySelector('.ph').textContent = `Could not show this from the PDF. The first time, the app needs internet to download the PDF. Use "PDF p.${fig.dataset.p}" below.`); }
   });
 }
 function hydrateFigs() { document.querySelectorAll('figure.pdfimg:not([data-done])').forEach(f => figIO ? figIO.observe(f) : queueFig(f)); }
 new MutationObserver(() => hydrateFigs()).observe(document.getElementById('app'), { childList: true, subtree: true });
 async function zoomFig(fig) {
-  const p = +fig.dataset.p, r = fig.dataset.r.split(',').map(Number);
-  openSheet(`<h2>PDF page ${p}</h2><div class="zoomwrap" id="zw"><p class="note-s" style="padding:10px">Loading…</p></div>
-  <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn alt" id="zOut">−</button><button class="btn alt" id="zIn">+</button><button class="btn alt" data-act="page" data-p="${p}">Whole page</button><button class="btn" data-close style="margin-left:auto">Close</button></div>
+  const p = +fig.dataset.p, r = fig.dataset.r ? fig.dataset.r.split(',').map(Number) : null, src = fig.dataset.src;
+  openSheet(`<h2>${src ? 'Zoom' : 'PDF page ' + p}</h2><div class="zoomwrap" id="zw"><p class="note-s" style="padding:10px">Loading…</p></div>
+  <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn alt" id="zOut">−</button><button class="btn alt" id="zIn">+</button>${src ? '' : `<button class="btn alt" data-act="page" data-p="${p}">Whole page</button>`}<button class="btn" data-close style="margin-left:auto">Close</button></div>
   <p class="note-s">Pinch or use + and − to zoom. Drag to move around.</p>`);
   let z = 1.6;
   const draw = async () => { const zw = $('zw'); if (!zw) return; const cv = document.createElement('canvas'); const base = zw.clientWidth || 340;
-    try { await drawRegion(cv, p, r, base * z * Math.min(2, devicePixelRatio || 2)); cv.style.width = (base * z) + 'px'; zw.innerHTML = ''; zw.appendChild(cv); } catch { zw.innerHTML = '<p style="padding:10px">Could not load the PDF. Check your connection.</p>'; } };
+    try { await drawRegion(cv, p, r, base * z * Math.min(2, devicePixelRatio || 2), src); cv.style.width = (base * z) + 'px'; zw.innerHTML = ''; zw.appendChild(cv); } catch { zw.innerHTML = '<p style="padding:10px">Could not load the PDF. Check your connection.</p>'; } };
   $('zIn').onclick = () => { z = Math.min(5, z * 1.4); draw(); };
   $('zOut').onclick = () => { z = Math.max(1, z / 1.4); draw(); };
   draw();

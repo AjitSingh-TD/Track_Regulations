@@ -47,11 +47,28 @@
      "file": "UCI Part 2 Road 19.10.2026.pdf"
     }
    ]
+  },
+  "equipment": {
+   "part": "EQ",
+   "title": "Equipment Clarification Guide",
+   "current": "2026-10-13",
+   "versions": [
+    {
+     "vid": "2026-10-13",
+     "version": "13.10.2026",
+     "at": 1797576312190,
+     "json": "data/equipment/2026-10-13.json",
+     "pdf": "data/equipment/2026-10-13.pdf",
+     "articles": 42,
+     "file": "UCI Clarification Guide Technical Regulation 13.10.2026.pdf"
+    }
+   ]
   }
  },
  "processed": {
   "32a35397be5c0111ea7d130ad504666c241a54aa6db61752697b23951dc732e8": "part-4/2026-01-01",
   "878aea01ba6b111a3843c702e5eebfc04e732e0f88f5e6d413cbcc41a7e8993f": "part-3/2026-09-01",
-  "bbd8376198d84a2bac5aa3db859495a1f9aefa5d0f2bf747b79b5b537cb48451": "part-2/2026-10-19"
+  "bbd8376198d84a2bac5aa3db859495a1f9aefa5d0f2bf747b79b5b537cb48451": "part-2/2026-10-19",
+  "c375a79f3f3b6b8b1193b31c4d7c2ac0669af7f40a9126a295c5bf1e90b2e28c": "equipment/2026-10-13"
  }
 }

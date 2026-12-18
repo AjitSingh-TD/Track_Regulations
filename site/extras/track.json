@@ -1,0 +1,74 @@
+{
+ "source": "UCI Training Guide for Track Commissaires 2019, chapter 15 appendices",
+ "sanctions": [
+  {"k": "A", "en": "Warning", "fr": "Avertissement", "es": "Advertencia", "c": "#3fb6d9"},
+  {"k": "B", "en": "Fine", "fr": "Amende", "es": "Multa", "c": "#f2d230"},
+  {"k": "C", "en": "Relegation", "fr": "Déclassement", "es": "Desclasificación", "c": "#f08a3c"},
+  {"k": "D", "en": "Disqualification", "fr": "Disqualification", "es": "Expulsión", "c": "#d7261e"}
+ ],
+ "penaltyGroups": [
+  {"en": "Movements of riders on the track", "fr": "Évolution des coureurs sur la piste", "codes": [
+   [1, "for not holding his/her line during the final sprint", "pour avoir quitté sa ligne pendant le sprint final", "por desviarse de su línea durante el sprint final"],
+   [2, "for riding on the blue band during the sprint", "pour avoir roulé sur la côte d'azur lors du sprint", "por pasar por la zona azul durante el sprint"],
+   [3, "for deliberately riding on the blue band during the race", "pour passage volontaire sur la côte d'azur au cours de l'épreuve", "por pasar de forma intencionada por la zona azul en el transcurso de la prueba"],
+   [4, "for not having held his/her line during the last 200 metres of the race", "pour ne pas avoir tenu sa ligne dans les 200 derniers mètres de l'épreuve", "por no mantener su línea en los últimos 200 metros de la prueba"],
+   [5, "for irregular movement to prevent his/her opponent from passing", "pour manœuvre illicite, faite pour empêcher son adversaire de passer", "por maniobra irregular para impedir el paso de su oponente"],
+   [6, "for dangerous riding in the final bend", "pour manœuvre dangereuse dans le dernier virage", "por maniobra peligrosa en la última curva"],
+   [7, "for dangerous riding during the race", "pour manœuvre dangereuse au cours de l'épreuve", "por movimientos peligrosos durante la prueba"],
+   [8, "for entering the sprinters' lane when the opponent was already there", "pour être entré dans le couloir des sprinters alors que son adversaire s'y trouvait déjà", "por entrar en el pasillo de sprinters cuando estaba ocupado por su adversario"],
+   [9, "for moving down towards the inside of the track when a rival was already there", "pour s'être rabattu vers l'intérieur alors que son concurrent s'y trouvait déjà", "por movimiento brusco hacia el interior donde se encontraba su oponente"],
+   [10, "for moving down towards the inside of the track and forcing the other competitor off the track", "pour s'être rabattu à la corde obligeant ainsi son adversaire à sortir de la piste", "por desplazamiento hacia el interior forzando a su adversario a salir de la pista"],
+   [11, "for crowding his/her opponent with the intention of causing him/her to slow down", "pour avoir tassé l'adversaire dans le but de le faire ralentir", "por presionar cerrando al adversario para obligarle a disminuir su marcha"],
+   [12, "for moving outward with the intention of forcing the opponent to go up", "pour avoir dévié de sa trajectoire et conduit son adversaire vers l'extérieur de la piste", "por presionar cerrando al adversario para obligarle a subir hacia el exterior"],
+   [13, "for going down too quickly after overtaking his/her opponent", "pour s'être rabattu trop rapidement après avoir dépassé son adversaire", "por descender demasiado rápido y cerrar a su adversario después de adelantarle"],
+   [14, "for deliberate and flagrant fault against …", "pour faute flagrante et volontaire contre …", "por acción flagrante y voluntaria en contra de …"],
+   [15, "for causing the crash of his/her opponent", "pour avoir provoqué la chute de son adversaire", "por provocar la caída de su adversario"],
+   [16, "for having blocked an opponent", "pour avoir gêné son adversaire", "por acciones de bloqueo sobre su oponente"],
+   [21, "for pushing his/her rival", "pour avoir poussé son adversaire", "por empujón sobre su oponente"]
+  ]},
+  {"en": "Behaviour", "fr": "Comportement", "codes": [
+   [17, "for being late at the start line", "pour retard au départ", "por presentarse con retraso a la línea de salida"],
+   [19, "for incorrect gestures", "pour geste incorrect", "por realizar gestos incorrectos"],
+   [20, "for incorrect behaviour", "pour comportement incorrect", "por comportamiento incorrecto"],
+   [23, "for incorrect behaviour or disrespect towards an official", "pour comportement incorrect envers un commissaire", "por comportamiento incorrecto hacia un comisario"],
+   [27, "for protest with hands off handlebar", "pour avoir levé la main en guise de protestation", "por realizar gestos de protesta levantando las manos del manillar"],
+   [30, "for ignoring commissaires' instructions to leave the track after being overlapped", "pour avoir ignoré les instructions des commissaires de quitter la piste après avoir été rejoint par son adversaire", "por haber ignorado las instrucciones de los comisarios de salirse de la pista después de haber sido alcanzado por su adversario"],
+   [31, "for failure to obey commissaires' instructions", "pour avoir ignoré les instructions des commissaires", "por haber ignorado las instrucciones de los comisarios"],
+   [32, "for failing to maintain proper control of the bicycle", "pour ne pas être arrivé à maintenir le contrôle du vélo", "por no haber conseguido mantener la bicicleta bajo control"],
+   [33, "for taking off their helmet when on the track after passing the finish line", "pour avoir enlevé son casque sur la piste après avoir franchi la ligne d'arrivée", "por haberse quitado el casco después de cruzar la meta"],
+   [34, "for incorrect behaviour behind the derny", "pour comportement incorrect derrière le derny", "por comportamiento incorrecto detrás del derny"]
+  ]},
+  {"en": "Advertising", "fr": "Publicité", "codes": [
+   [22, "for improper attire/advertising during the protocol ceremony", "pour vêtement/publicité non conforme lors de la cérémonie protocolaire", "por usar vestimenta/publicidad contraria a la ceremonia de protocolo"],
+   [25, "for improper advertising on national jersey or shorts", "pour publicité non conforme sur le maillot / cuissard / équipement", "por publicidad no autorizada en la vestimenta"]
+  ]},
+  {"en": "Spare material", "fr": "Matériel de rechange", "codes": [
+   [29, "for not being ready with extra wheels or other equipment at the start", "pour insuffisance de matériel de rechange au départ", "por no estar preparado con material de recambio"]
+  ]},
+  {"en": "Intervention of staff", "fr": "Intervention de l'encadrement", "codes": [
+   [28, "for using two persons to give information to the team / rider", "pour avoir utilisé deux personnes pour informer son équipe / coureur", "por utilizar dos personas para informar a su equipo / corredor"]
+  ]},
+  {"en": "Absences", "fr": "Absences", "codes": [
+   [26, "qualified to … but did not start without justification", "qualifié pour les … et absent au départ sans justification", "clasificado para … y ausente sin justificación"]
+  ]},
+  {"en": "Race number", "fr": "Dossard", "codes": [
+   [18, "for wearing only one number", "pour avoir porté un seul dossard", "por llevar un sólo dorsal"],
+   [24, "for folding or mutilating the race number", "pour avoir plié ou modifié son dossard", "por llevar el dorsal doblado o modificado"]
+  ]}
+ ],
+ "starterRows": ["Special rules", "Seeding", "Number to qualify for championship", "Start", "False start", "Action", "Mishap / re-rides", "Catch", "End of race", "Time ties"],
+ "starter": [
+  {"name": "500 m / Kilo", "match": "kilometre|500 metres", "cells": ["", "For CDM and WC, by UCI.", "Ridden as a final.", "2-ups World Cup. Riders alone for World Champs. Held by starting gate. 50 sec countdown when both bikes are in the gates.", "Called immediately.", "Double gunshot and restart immediately.", "Restart after approx. 15 min. Max. 2 starts.", "No action.", "", "Riders placed equally."]},
+  {"name": "Flying 200 m", "match": "200 metres|^sprint$", "cells": ["Sprint bike.", "For CDM and WC, by UCI.", "Top 24.", "3.5 laps. Rider starts immediately after the previous rider passes the starter on the timed 200 m.", "", "", "Allowed to restart. Max. 2 starts.", "", "", "Last 100 m time, then draw lots."]},
+  {"name": "Team Sprint – qualifying", "match": "team sprint", "cells": ["3 laps with 3 riders (Men); 2 laps with 2 riders (Women).", "For CDM and WC, by UCI. Pairs: in final, highest seed on the home straight.", "Top 4 to finals.", "Line up vertically along the pursuit line, 1.5 m gaps. Lead rider held by starting gate. 50 sec countdown.", "Anticipating the start, or leading (bottom) rider fails to take the lead.", "Double gunshot and restart immediately.", "Any mishap = restart at end of round. Max. 2 starts per team.", "", "", "Faster final lap time."]},
+  {"name": "Team Sprint – finals", "match": "team sprint", "cells": ["3 laps with 3 riders (Men); 2 laps with 2 riders (Women).", "Pairs: in final, highest seed on the home straight.", "3 vs 4, 1 vs 2.", "Line up along the pursuit line, 1.5 m gaps. Lead rider held by starting gate. 50 sec countdown.", "Anticipating the start, or leading (bottom) rider fails to take the lead.", "Double gunshot and restart immediately.", "Any mishap = stop with double gunshot and restart. Max. 2 starts per team.", "", "", "Faster final lap time."]},
+  {"name": "Individual Pursuit – qualifying", "match": "individual pursuit", "cells": ["4 km = Elite Men (16 laps); 3 km = Elite Women (12 laps).", "For CDM and WC, by UCI. Pairs, fastest last without matching presumed best. In final, highest seed finishes on the home straight.", "Top 4 to finals.", "Held by starting gate. 50 sec countdown begins when both riders' bikes are secured in the start gates.", "Called immediately.", "Double gunshot and restart immediately.", "Any mishap in the 1st half lap: double gunshot and immediate restart. Any mishap after the 1st half lap: do not stop, rider will restart at end of round. Max. 2 starts.", "Must finish for time.", "Gunshot at each finish.", "Faster final lap time."]},
+  {"name": "Individual Pursuit – final", "match": "individual pursuit", "cells": ["4 km = Elite Men (16 laps); 3 km = Elite Women (12 laps).", "In final, highest seed finishes on the home straight.", "3 vs 4, 1 vs 2.", "Held by starting gate. 50 sec countdown begins when both riders' bikes are secured in the start gates.", "Called immediately.", "Double gunshot and restart immediately.", "Any mishap in the 1st half lap: double gunshot and immediate restart. Between half lap and final km: restart positions based on last half-lap times. Final km: race is stopped and last half-lap times decide the winner. Max. 2 starts.", "Single gunshot at catch (leading rider may continue for time at their discretion).", "Gunshot at each finish.", "Faster final lap time."]},
+  {"name": "Team Pursuit – qualifying", "match": "team pursuit", "cells": ["Final time is on the front wheel of the 3rd rider; half-lap times are on the 3rd rider. Men and Women = 4 km. Must have 4 riders to start.", "For CDM and WC, by UCI. Qualifying is run one team at a time, highest seed last.", "Top 8 to finals.", "Riders line up with 1 m between them vertically along the pursuit line. Lead rider held by starting gate. 50 sec countdown begins when both teams' leading riders' bikes are secured in the start gates.", "Anticipating the start, or leading (bottom) rider fails to take the lead.", "Double gunshot and restart immediately.", "Half lap: any = double gunshot and immediate restart. After half lap: any = team decides within 1 lap to continue or stop; team will restart at end of round. Max. 2 starts per team.", "N/A", "Gunshot at each finish.", "Faster final lap time."]},
+  {"name": "Team Pursuit – final", "match": "team pursuit", "cells": ["Final time is on the front wheel of the 3rd rider; half-lap times are on the 3rd rider. Men and Women = 4 km.", "", "7 vs 8, 5 vs 6, 3 vs 4, 1 vs 2.", "Riders line up with 1 m between them vertically along the pursuit line. Lead rider held by starting gate. 50 sec countdown.", "Anticipating the start, or leading (bottom) rider fails to take the lead.", "Double gunshot and restart immediately.", "Any mishap in the 1st half lap: double gunshot and immediate restart. First round and finals: after half lap no mishap is taken into consideration; team must continue if they have 3 riders, otherwise race is over. Max. 2 starts per team.", "Single gunshot at catch (leading team may continue for time at their discretion).", "Gunshot at each finish.", "Faster final lap time."]}
+ ],
+ "taskGrid": {
+  "positions": ["President Commissaire", "Starter", "Assistant Starter", "Judge Referee", "Secretary", "Asst. Secretary", "Chief Judge", "Assistant Judges", "Points Tally Sheet", "Scorer (laps up/down)", "Timekeeper (Frontstraight)", "Timekeeper (Backstraight)", "Corner 1", "Corner 2", "Backstraight", "Pit", "Corner 3", "Corner 4", "Equipment Lead", "Bike Measurement (Frontstraight)", "Bike Measurement (Backstraight)", "Laps & Bell (Frontstraight)", "Laps & Bell (Backstraight)", "Frontstraight Flag", "Backstraight Flag", "Holders (Frontstraight)", "Holders (Backstraight)", "Protocol"],
+  "events": ["Team Sprint", "Flying 200", "Sprint", "Keirin", "1km/500m", "Team Pursuit", "Points", "Tempo", "Elimination", "Scratch", "Madison"]
+ }
+}
