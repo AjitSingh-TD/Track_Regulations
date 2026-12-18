@@ -33,10 +33,18 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 .bookbtn b{font:700 22px/1 "Barlow Condensed",sans-serif}.bookbtn small{color:var(--mute);font-size:13px}
 .icon{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;flex:none}
 .icon svg{width:22px;height:22px}
+body.home nav.tabs,body.home #homeBtn,body.home #menuBtn{display:none}body.home{padding-bottom:20px}
+.disc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
+.dc{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 96px;align-items:center;gap:12px;min-height:150px;padding:20px;border-radius:20px;background:var(--dc);color:#fff;text-decoration:none;overflow:hidden;border:0;text-align:left;width:100%}
+.dc b{display:block;font:700 clamp(32px,8vw,42px)/1 "Barlow Condensed","Arial Narrow",sans-serif}
+.dc small{display:block;margin-top:8px;font-size:14px;opacity:.92}.dc em{display:inline-block;margin-top:12px;font-style:normal;font-weight:600;font-size:14px;background:rgb(255 255 255/.2);padding:4px 10px;border-radius:999px}
+.dc svg{width:96px;height:96px}
+.homehero h1{font-size:clamp(40px,11vw,60px)}.homehero p{color:var(--mute);margin:8px 0 0}
 .lines{height:8px;background:linear-gradient(var(--band) 0 3px,transparent 3px 4px,var(--ink) 4px 5px,transparent 5px 6px,var(--red) 6px 7px,transparent 7px 7.4px,var(--blue) 7.4px 8px)}
 </style>
 <header>
   <div class="bar">
+    <a class="icon" id="homeBtn" href="#home" aria-label="All disciplines"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></a>
     <button class="bookbtn" id="bookBtn" aria-label="Choose rulebook"><b id="bookTitle">Track regulations</b><small id="bookSub">Loading…</small></button>
     <button class="icon" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg></button>
   </div>
@@ -183,9 +191,6 @@ function setBook(book, meta, vid) {
   book.articles.forEach((a, i) => { a.i = i; S.byId.set(a.id, a); if (a.n) S.byN.set(a.n.replace(/\s+/g, ''), a); });
   S.idx = null;
   S.changed = new Set(book.changedThisEdition || []);
-  $('bookTitle').textContent = `Part ${book.part} · ${book.title}`;
-  const old = S.meta && vid !== S.meta.current;
-  $('bookSub').textContent = `Version ${book.version || '—'}${old ? ' (older version)' : ''} · ${book.articles.filter(a => a.n).length} articles`;
   renderTabs(); route();
 }
 async function boot() {
@@ -196,6 +201,7 @@ async function boot() {
   const keys = Object.keys(S.books);
   if (!keys.length) { $('app').innerHTML = '<div class="empty">No rulebooks yet. Upload a regulations PDF to the pdfs folder on GitHub.</div>'; $('bookSub').textContent = ''; return; }
   if (!S.key || !S.books[S.key]) S.key = S.books['part-3'] ? 'part-3' : keys[0];
+  if (isHome()) route();
   await openBook(S.key, true);
 }
 async function openBook(k, first) {
@@ -209,6 +215,30 @@ async function openBook(k, first) {
     LS.set('trr-seen-' + k, meta.current);
     if (!first) location.hash = 'rules';
   } catch { toast('Could not load that rulebook. Check your connection.'); }
+}
+
+/* ---------- main page ---------- */
+const DISC = {
+  'part-2': { name: 'Road', color: '#c8231c', icon: '<path d="M38 92 54 8h12l16 84z" fill="rgb(255 255 255/.25)"/><path d="M60 14v10M60 34v12M60 56v14M60 80v12" stroke="#fff" stroke-width="5" stroke-linecap="round"/>' },
+  'part-3': { name: 'Track', color: '#1f5fbf', icon: '<rect x="6" y="22" width="108" height="56" rx="28" fill="none" stroke="#9fd0f0" stroke-width="9"/><rect x="17" y="33" width="86" height="34" rx="17" fill="none" stroke="#fff" stroke-width="3"/><rect x="27" y="41" width="66" height="18" rx="9" fill="none" stroke="#ff6b61" stroke-width="3"/>' },
+  'part-4': { name: 'Mountain Bike', color: '#2c7a47', icon: '<path d="M4 90 40 30l18 28 14-20 44 52z" fill="rgb(255 255 255/.28)"/><path d="M4 90 40 30l18 28 14-20 44 52" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M34 40l6-10 6 10" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>' }
+};
+const isHome = () => /^(home)?$/.test(curRoute());
+function setHeader() {
+  document.body.classList.toggle('home', isHome());
+  if (isHome()) { $('bookTitle').textContent = 'UCI Regulations'; $('bookSub').textContent = 'Choose a discipline'; return; }
+  if (!S.book) return;
+  const d = DISC[S.key];
+  $('bookTitle').textContent = (d ? d.name : 'Part ' + S.book.part) + ' · Part ' + S.book.part;
+  const old = S.meta && S.vid !== S.meta.current;
+  $('bookSub').textContent = `Version ${S.book.version || '—'}${old ? ' (older version)' : ''} · ${S.book.articles.filter(a => a.n).length} articles`;
+}
+function viewHome() {
+  const keys = Object.keys(S.books).sort((a, b) => parseInt(a.slice(5)) - parseInt(b.slice(5)));
+  app().innerHTML = `<section class="homehero" style="margin-top:10px"><h1>UCI Regulations</h1><p>Official UCI cycling regulations, readable on your phone and usable offline. Tap a discipline.</p></section>
+  <div class="disc">${keys.map(k => { const m = S.books[k], v = m.versions.find(x => x.vid === m.current) || {}, d = DISC[k] || { name: m.title, color: '#444', icon: '' };
+    return `<button class="dc" data-open="${esc(k)}" style="--dc:${d.color}"><span><b>${esc(d.name)}</b><small>Part ${esc(m.part)} · ${esc(m.title)}</small><small>Version ${esc(v.version || '')} · ${v.articles || ''} articles</small>${k === S.key && S.book ? '<em>Last opened</em>' : ''}</span><svg viewBox="0 0 120 100" aria-hidden="true">${d.icon}</svg></button>`; }).join('')}</div>
+  <p class="note-s">The app checks for newer versions each time it opens with internet. The PDF is the official text.</p>`;
 }
 
 /* ---------- routing ---------- */
@@ -228,10 +258,12 @@ const curRoute = () => decodeURIComponent(location.hash.slice(1));
 const isReader = () => /^(c\d|a\d|x\d)/.test(curRoute());
 let lastRoute = null;
 function route(keepScroll) {
+  setHeader();
+  if (isHome()) { if (!Object.keys(S.books).length) return; const ch = curRoute() !== lastRoute; lastRoute = curRoute(); viewHome(); if (ch) scrollTo(0, 0); return; }
   if (!S.book) return;
   const r = curRoute(), y = scrollY;
   const changedRoute = r !== lastRoute; lastRoute = r;
-  if (/^(rules)?$/.test(r)) { S.fromEvents = false; viewRules(); }
+  if (r === 'rules') { S.fromEvents = false; viewRules(); }
   else if (r === 'events') { S.fromEvents = true; viewEvents(); }
   else if (r === 'search') viewSearch();
   else if (r === 'fines') viewFines();
@@ -298,7 +330,7 @@ function viewRules() {
   const counts = B.chapters.map((c, i) => B.articles.filter(a => a.c === i && a.n).length);
   app().innerHTML = `
   <section class="hero"><div><h1>${esc(B.title)}</h1><p>UCI Regulations Part ${esc(B.part)} · version ${esc(B.version)} · ${B.pages} pages</p></div>
-  <svg viewBox="0 0 140 90" aria-hidden="true"><rect x="4" y="8" width="132" height="74" rx="37" fill="var(--panel)"/><rect x="10" y="14" width="120" height="62" rx="31" fill="none" stroke="var(--band)" stroke-width="7"/><rect x="17" y="21" width="106" height="48" rx="24" fill="none" stroke="var(--ink)" stroke-width="1.4"/><rect x="22" y="26" width="96" height="38" rx="19" fill="none" stroke="var(--red)" stroke-width="1.6"/><rect x="30" y="33" width="80" height="24" rx="12" fill="none" stroke="var(--blue)" stroke-width="1.6"/><path d="M70 8v12" stroke="var(--ink)" stroke-width="2"/></svg></section>
+  <svg viewBox="0 0 120 100" style="background:${(DISC[S.key] || {}).color || '#444'};border-radius:18px;padding:10px" aria-hidden="true">${(DISC[S.key] || {}).icon || ''}</svg></section>
   <button class="qs" data-go="search">${ico('search')}<span>Search rules, terms or article numbers</span></button>
   ${S.changed.size ? `<button class="strip" data-go="changes"><b>${S.changed.size}</b><span>articles changed in this edition (${esc(B.versionShort)}). See what changed →</span></button>` : ''}
   <ul class="list">${B.chapters.map((c, i) => `<li class="ch"><button class="chrow" data-tog="${i}" aria-expanded="${S.open === i}"><span class="rn">${esc(c.num)}</span><span class="rt">${esc(c.title)}<small>${counts[i]} articles${c.sections.length ? ' · ' + c.sections.length + ' sections' : ''} · from p.${c.p}</small></span></button>
@@ -462,6 +494,7 @@ function viewSaved() {
 document.addEventListener('click', async e => {
   const t = e.target.closest('button,a'); if (!t) return;
   if (t.dataset.go) { location.hash = t.dataset.go; return; }
+  if (t.dataset.open) { const k = t.dataset.open; if (k === S.key && S.book && S.vid === S.meta?.current) location.hash = 'rules'; else openBook(k); return; }
   if (t.dataset.tog != null) { const i = +t.dataset.tog; S.open = S.open === i ? null : i; viewRules(); return; }
   if (t.dataset.col != null) { if (t.dataset.col === 'all') S.allCols = !S.allCols; else { S.allCols = false; S.finesCol = +t.dataset.col; LS.set('trr-col-' + S.book.part, S.finesCol); } const y = scrollY; viewFines(); scrollTo(0, y); return; }
   if (t.dataset.colinfo) return colInfo();
@@ -498,6 +531,7 @@ function colInfo() {
   openSheet(`<h2>Which column applies?</h2>${P.cols.map((c, i) => `<div class="sum"><b>Column ${i + 1}</b><br>${esc(c)}</div>`).join('')}<button class="btn" data-close>Close</button>`);
 }
 $('bookBtn').addEventListener('click', () => {
+  if (isHome()) return;
   const keys = Object.keys(S.books).sort((a, b) => parseInt(a.slice(5)) - parseInt(b.slice(5)));
   openSheet(`<h2>Rulebooks</h2>${keys.map(k => { const m = S.books[k]; const v = m.versions.find(x => x.vid === m.current); return `<button class="mi" data-book="${esc(k)}" aria-current="${k === S.key}"><span><b>Part ${esc(m.part)} · ${esc(m.title)}</b><small>Version ${esc(v ? v.version : '')}</small></span></button>`; }).join('')}
   <button class="btn alt" data-close style="width:100%;margin-top:12px">Close</button>`);

@@ -1,5 +1,5 @@
 // Offline support for the Track Regulations app.
-const CACHE = 'trr-v2';
+const CACHE = 'trr-v3';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
   'data/books.json', 'vendor/pdf.min.js', 'vendor/pdf.worker.min.js'];
 
