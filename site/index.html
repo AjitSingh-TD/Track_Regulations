@@ -31,6 +31,8 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 .bar{display:flex;align-items:center;gap:8px;max-width:900px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left))}
 .bookbtn{flex:1;display:flex;flex-direction:column;align-items:flex-start;background:none;border:0;padding:4px 0;text-align:left;min-height:44px}
 .bookbtn b{font:700 22px/1 "Barlow Condensed",sans-serif}.bookbtn small{color:var(--mute);font-size:13px}
+.icon.sm{width:38px}.icon.sm svg{width:20px;height:20px}.icon.lang{font:700 17px/1 system-ui,sans-serif;color:var(--ink)}
+.bookbtn{min-width:0}.bookbtn b,.bookbtn small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .icon{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;flex:none}
 .icon svg{width:22px;height:22px}
 body.home nav.tabs,body.home #homeBtn,body.home #menuBtn{display:none}body.home{padding-bottom:20px}
@@ -42,11 +44,14 @@ body.home nav.tabs,body.home #homeBtn,body.home #menuBtn{display:none}body.home{
 .homehero h1{font-size:clamp(40px,11vw,60px)}.homehero p{color:var(--mute);margin:8px 0 0}
 .lines{height:8px;background:linear-gradient(var(--band) 0 3px,transparent 3px 4px,var(--ink) 4px 5px,transparent 5px 6px,var(--red) 6px 7px,transparent 7px 7.4px,var(--blue) 7.4px 8px)}
 </style>
+<script>try{var t=JSON.parse(localStorage.getItem('trr-theme'));if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <header>
   <div class="bar">
     <a class="icon" id="homeBtn" href="#home" aria-label="All disciplines"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></a>
     <img class="hlogo" src="img/cfi.png" alt="Cycling Federation of India" width="50" height="42">
     <button class="bookbtn" id="bookBtn" aria-label="Choose rulebook"><b id="bookTitle">Track regulations</b><small id="bookSub">Loading…</small></button>
+    <button class="icon sm" id="themeBtn" aria-label="Switch theme"></button>
+    <button class="icon sm lang" id="langBtn" aria-label="हिंदी में देखें">हि</button>
     <button class="icon" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg></button>
   </div>
   <div class="lines"></div>
@@ -1008,6 +1013,187 @@ async function shareArticle(a) {
 const FZ = [0.9, 1, 1.12, 1.25, 1.4];
 function applyFz() { document.documentElement.style.setProperty('--fz', FZ[LS.get('trr-fz', 1)] || 1); }
 applyFz();
+/* ---------- theme and language (Hindi interface; regulation text stays in the official English) ---------- */
+const HI = {
+  'Rules': 'नियम', 'Guide': 'गाइड', 'Events': 'इवेंट', 'Search': 'खोज', 'Fines': 'जुर्माना', 'Penalties': 'पेनल्टी', 'Tools': 'टूल्स', 'Sheets': 'शीट', 'Saved': 'सेव किए',
+  'UCI Regulations': 'UCI नियमावली', 'Choose a discipline': 'खेल चुनें', 'Choose rulebook': 'नियम पुस्तिका चुनें', 'All disciplines': 'सभी खेल', 'Sections': 'भाग',
+  'Official UCI cycling regulations, readable on your phone and usable offline. Tap a discipline.': 'UCI साइक्लिंग के आधिकारिक नियम, फ़ोन पर पढ़ें, बिना इंटरनेट भी। किसी खेल पर टैप करें।',
+  'Prepared by': 'तैयार किया', 'Regulations of the': 'नियम', 'Last opened': 'पिछली बार खोला',
+  'Road': 'रोड', 'Track': 'ट्रैक', 'Mountain Bike': 'माउंटेन बाइक', 'Equipment': 'उपकरण', 'Equipment Guide': 'उपकरण गाइड',
+  'UCI technical regulation explained': 'UCI तकनीकी नियमों की व्याख्या',
+  'The app checks for newer versions each time it opens with internet. The PDF is the official text.': 'इंटरनेट के साथ खुलने पर ऐप हर बार नया संस्करण देखता है। आधिकारिक पाठ PDF ही है।',
+  'An unofficial reading aid prepared by the Cycling Federation of India. The UCI PDFs are the official text.': 'साइक्लिंग फ़ेडरेशन ऑफ़ इंडिया द्वारा तैयार अनौपचारिक पठन सहायक। आधिकारिक पाठ UCI की PDF ही है।',
+  'Crafted by: Ajit Singh, Technical Director, CFI': 'निर्माता: अजीत सिंह, तकनीकी निदेशक, CFI', 'Crafted by Ajit Singh · Technical Director, CFI': 'निर्माता: अजीत सिंह · तकनीकी निदेशक, CFI',
+  'Menu': 'मेनू', 'Close': 'बंद करें', 'Install on this phone': 'इस फ़ोन पर इंस्टॉल करें', 'Copy link to share': 'शेयर करने के लिए लिंक कॉपी करें',
+  'In Chrome: open the ⋮ menu, then "Install app" or "Add to Home screen".': 'Chrome में: ⋮ मेनू खोलें, फिर "Install app" या "Add to Home screen" चुनें।',
+  'In Safari: tap Share, then "Add to Home Screen".': 'Safari में: Share दबाएँ, फिर "Add to Home Screen" चुनें।',
+  'Adds an app icon to your home screen. Works offline.': 'होम स्क्रीन पर ऐप आइकन जोड़ता है। बिना इंटरनेट चलता है।',
+  'Race day': 'रेस डे', 'Communiqué': 'कम्युनिके', 'Text size': 'अक्षर का आकार', 'Larger text': 'बड़े अक्षर', 'Smaller text': 'छोटे अक्षर',
+  'What changed in this version': 'इस संस्करण में क्या बदला', 'What changed': 'क्या बदला', 'Set the competition and fines column': 'प्रतियोगिता और जुर्माना कॉलम चुनें',
+  'Text was read automatically from the official UCI PDF. Tables and drawings may lose their layout: use "PDF p." on any article to see the original page. The PDF is the official text.': 'पाठ आधिकारिक UCI PDF से अपने-आप पढ़ा गया है। तालिकाओं और चित्रों का रूप बिगड़ सकता है: मूल पेज देखने के लिए किसी भी अनुच्छेद पर "PDF p." दबाएँ। आधिकारिक पाठ PDF ही है।',
+  'Rulebooks': 'नियम पुस्तिकाएँ', 'Versions in this app': 'इस ऐप में संस्करण',
+  // search, saved, changes
+  'Search the regulations': 'नियमों में खोजें', 'Search rules, terms or article numbers': 'नियम, शब्द या अनुच्छेद संख्या खोजें',
+  'Type at least two letters. Search finds words anywhere in an article; an article number like 3.2.017 jumps straight to it.': 'कम से कम दो अक्षर लिखें (अंग्रेज़ी में)। खोज अनुच्छेद में कहीं भी शब्द ढूँढती है; 3.2.017 जैसी संख्या सीधे उस अनुच्छेद पर ले जाती है।',
+  'Saved articles': 'सेव किए अनुच्छेद', 'Saved on this phone only, with your notes.': 'केवल इस फ़ोन पर, आपके नोट्स के साथ सेव।',
+  'Nothing saved yet. Tap Save on any article to keep it here, with your own notes.': 'अभी कुछ सेव नहीं है। किसी अनुच्छेद पर Save दबाएँ, वह आपके नोट्स के साथ यहाँ रहेगा।',
+  'Taken from the "(text modified on …)" notes in the PDF. Upload the next version of the PDF and this page will also compare the two versions word by word.': 'PDF के "(text modified on …)" नोट्स से लिया गया। अगला PDF संस्करण अपलोड करने पर यह पेज दोनों संस्करणों की शब्द-दर-शब्द तुलना भी दिखाएगा।',
+  'Open the article': 'अनुच्छेद खोलें', 'Original page': 'मूल पेज', 'Original UCI pages': 'मूल UCI पेज', 'UCI guide page': 'UCI गाइड का पेज',
+  'Chapter II, race by race. Tap an event for its full rules.': 'अध्याय II, हर रेस अलग। पूरे नियमों के लिए इवेंट पर टैप करें।',
+  // fines and penalties
+  'Fines and penalties': 'जुर्माना और पेनल्टी', 'Show all 3 columns': 'तीनों कॉलम दिखाएँ', 'Who is in each column?': 'किस कॉलम में कौन?', 'Filter fines': 'जुर्माना छाँटें', 'Filter penalty codes': 'पेनल्टी कोड छाँटें',
+  'Filter, e.g. helmet, feeding, number': 'छाँटें (अंग्रेज़ी में), जैसे helmet, feeding, number', 'Filter, e.g. blue band, helmet, 12': 'छाँटें (अंग्रेज़ी में), जैसे blue band, helmet, 12',
+  'Column 1': 'कॉलम 1', 'Column 2': 'कॉलम 2', 'Column 3': 'कॉलम 3',
+  'Column 1 · Olympics, Worlds, World Cup': 'कॉलम 1 · ओलंपिक, विश्व चैंपियनशिप, वर्ल्ड कप', 'Column 2 · Continental, Class 1–2 Elite/U23': 'कॉलम 2 · कॉन्टिनेंटल, क्लास 1–2 एलीट/U23', 'Column 3 · National, Junior, other': 'कॉलम 3 · राष्ट्रीय, जूनियर, अन्य',
+  'Olympics, Worlds, World Cup': 'ओलंपिक, विश्व चैंपियनशिप, वर्ल्ड कप', 'Continental, Class 1–2 Elite/U23': 'कॉन्टिनेंटल, क्लास 1–2 एलीट/U23', 'National, Junior, other': 'राष्ट्रीय, जूनियर, अन्य',
+  'Table of race incidents (art. 3.10.008). Amounts are in Swiss francs (CHF).': 'रेस घटनाओं की तालिका (अनु. 3.10.008)। राशि स्विस फ़्रैंक (CHF) में है।',
+  '. The table is read automatically from the PDF: tap "PDF p." on any line to check the original before applying a sanction.': '। तालिका PDF से अपने-आप पढ़ी गई है: सज़ा देने से पहले किसी भी पंक्ति पर "PDF p." दबाकर मूल जाँचें।',
+  'Article 3.10.007: national federations may set fines lower than Column 3 for national calendar races.': 'अनुच्छेद 3.10.007: राष्ट्रीय कैलेंडर की रेसों के लिए राष्ट्रीय फ़ेडरेशन कॉलम 3 से कम जुर्माना तय कर सकते हैं।',
+  'Commissaires\' penalty codes. Tap a code to write the decision. Fine amounts are in the Fines tab.': 'कमिसार के पेनल्टी कोड। निर्णय लिखने के लिए कोड पर टैप करें। जुर्माने की राशि जुर्माना टैब में है।',
+  'From the UCI Training Guide for Track Commissaires 2019 (page 280). Check every decision against the current Track regulations, article 3.10.008, in the Fines tab.': 'UCI ट्रैक कमिसार प्रशिक्षण गाइड 2019 (पेज 280) से। हर निर्णय को जुर्माना टैब में वर्तमान ट्रैक नियम, अनुच्छेद 3.10.008, से जाँचें।',
+  '+ Add': '+ जोड़ें', 'Add to communiqué': 'कम्युनिके में जोड़ें', 'Copy': 'कॉपी', 'Choose a sanction first': 'पहले सज़ा चुनें', 'Write the decision first': 'पहले निर्णय लिखें', 'Decision copied': 'निर्णय कॉपी हुआ',
+  // tools
+  'Race tools': 'रेस टूल्स', 'For commissaires at the velodrome. Everything works offline once opened.': 'वेलोड्रोम पर कमिसारों के लिए। एक बार खोलने के बाद सब कुछ बिना इंटरनेट चलता है।',
+  'Commissaire task grid': 'कमिसार कार्य तालिका', 'Who does which job in each event. Fill in, print, or use an Excel or Word file.': 'हर इवेंट में कौन क्या काम करेगा। भरें, प्रिंट करें, या Excel/Word फ़ाइल इस्तेमाल करें।',
+  'Keirin derny pace': 'कीरिन डर्नी गति', 'Speed and time for each half lap on 250 m, 200 m and 333.33 m tracks. Printable.': '250 मी, 200 मी और 333.33 मी ट्रैक पर हर आधे लैप की गति और समय। प्रिंट योग्य।',
+  'Lap & bell sheets': 'लैप और बेल शीट', 'Points Race, Scratch, Tempo, Elimination and all 4 Omnium races. Grid or detailed list, printable.': 'पॉइंट्स रेस, स्क्रैच, टेम्पो, एलिमिनेशन और ओम्नियम की चारों रेस। ग्रिड या विस्तृत सूची, प्रिंट योग्य।',
+  'Task grid, penalties, starter\'s summary and derny pace from the UCI guide (2019).': 'UCI गाइड (2019) से कार्य तालिका, पेनल्टी, स्टार्टर सारांश और डर्नी गति।',
+  'Set up race day': 'रेस डे सेट करें', 'Set up race day to open on the right column and build a communiqué': 'सही कॉलम पर खुलने और कम्युनिके बनाने के लिए रेस डे सेट करें', 'Set up': 'सेट करें',
+  'Set the competition once. The Fines tab then opens on the right column, and decisions you add go on today\'s communiqué.': 'प्रतियोगिता एक बार सेट करें। फिर जुर्माना टैब सही कॉलम पर खुलेगा और जोड़े गए निर्णय आज के कम्युनिके में जाएँगे।',
+  'Set the competition and its fines column once for the day.': 'दिन के लिए प्रतियोगिता और उसका जुर्माना कॉलम एक बार सेट करें।',
+  'Competition': 'प्रतियोगिता', 'Dates': 'तारीखें', 'Date': 'तारीख', 'Venue': 'स्थान', 'Which fines column applies to this competition?': 'इस प्रतियोगिता पर कौन सा जुर्माना कॉलम लागू है?',
+  'Saved on this phone, for Track Races only. Article 3.10.008 decides which column applies; if in doubt, ask the President of the Commissaires\' Panel.': 'इस फ़ोन पर सेव, केवल ट्रैक रेस के लिए। कौन सा कॉलम लागू है यह अनुच्छेद 3.10.008 तय करता है; संदेह हो तो कमिसार पैनल के अध्यक्ष से पूछें।',
+  'Save race day': 'रेस डे सेव करें', 'Race day ended': 'रेस डे समाप्त', 'End race day': 'रेस डे समाप्त करें',
+  'Decisions collected from Fines and Penalties. Print or send on WhatsApp.': 'जुर्माना और पेनल्टी से जुटाए निर्णय। प्रिंट करें या WhatsApp पर भेजें।',
+  'Decisions added from the Fines and Penalties tabs collect here. Print it, or send it on WhatsApp.': 'जुर्माना और पेनल्टी टैब से जोड़े गए निर्णय यहाँ जमा होते हैं। प्रिंट करें या WhatsApp पर भेजें।',
+  'Saved on this phone. Check every decision before it is published; the President of the Commissaires\' Panel signs the communiqué.': 'इस फ़ोन पर सेव। प्रकाशन से पहले हर निर्णय जाँचें; कम्युनिके पर कमिसार पैनल के अध्यक्ष हस्ताक्षर करते हैं।',
+  'No decisions yet. In Fines, tap "Add" on a line; in Penalties, tap a code.': 'अभी कोई निर्णय नहीं। जुर्माना में किसी पंक्ति पर "जोड़ें" दबाएँ; पेनल्टी में कोई कोड दबाएँ।',
+  'Communiqué No.': 'कम्युनिके सं.', 'Copy for WhatsApp': 'WhatsApp के लिए कॉपी', 'Open WhatsApp': 'WhatsApp खोलें', 'Start next communiqué': 'अगला कम्युनिके शुरू करें', 'Add a line by hand': 'हाथ से पंक्ति जोड़ें',
+  'Communiqué copied': 'कम्युनिके कॉपी हुआ', 'Print or save as PDF': 'प्रिंट करें या PDF सेव करें', 'Print or save as PDF (4 pages)': 'प्रिंट करें या PDF सेव करें (4 पेज)', 'Print': 'प्रिंट',
+  'Type a name once and tap → to copy it across all events. Saved on this phone.': 'नाम एक बार लिखें और सभी इवेंट में कॉपी करने के लिए → दबाएँ। इस फ़ोन पर सेव।',
+  'Layout from the UCI Training Guide for Track Commissaires 2019 (page 279).': 'लेआउट UCI ट्रैक कमिसार प्रशिक्षण गाइड 2019 (पेज 279) से।',
+  'Excel template': 'Excel टेम्पलेट', 'Word template': 'Word टेम्पलेट', 'Upload filled file': 'भरी हुई फ़ाइल अपलोड करें', 'Edit jobs and events': 'काम और इवेंट बदलें', 'Reset to UCI layout': 'UCI लेआउट पर लौटाएँ',
+  'Copied across all events': 'सभी इवेंट में कॉपी हुआ', 'Grid reset': 'तालिका रीसेट हुई', 'Grid updated': 'तालिका अपडेट हुई', 'Keep at least one job and one event': 'कम से कम एक काम और एक इवेंट रखें', 'Type a name in the first box of this row first': 'पहले इस पंक्ति के पहले खाने में नाम लिखें',
+  'Excel file saved. Fill the names, then upload it here.': 'Excel फ़ाइल सेव हुई। नाम भरें, फिर यहाँ अपलोड करें।', 'Word file saved. Fill the names in the table, then upload it here.': 'Word फ़ाइल सेव हुई। तालिका में नाम भरें, फिर यहाँ अपलोड करें।',
+  'Track length': 'ट्रैक की लंबाई', 'Distance (m)': 'दूरी (मी)', 'Start speed (km/h)': 'शुरुआती गति (किमी/घंटा)', 'Leaving speed (km/h)': 'हटने की गति (किमी/घंटा)', 'Half lap': 'आधा लैप', 'Speed (km/h)': 'गति (किमी/घंटा)', 'Half-lap time (s)': 'आधे लैप का समय (से)', 'Time per lap (s)': 'प्रति लैप समय (से)', 'Total time (s)': 'कुल समय (से)', 'Position': 'स्थिति',
+  // lap & bell
+  'For the lap-board and bell official. Pick the race; the laps, sprints and bells follow the UCI articles.': 'लैप-बोर्ड और बेल अधिकारी के लिए। रेस चुनें; लैप, स्प्रिंट और बेल UCI अनुच्छेदों के अनुसार बनते हैं।',
+  'Race': 'रेस', 'Gender': 'लिंग', 'Men': 'पुरुष', 'Women': 'महिला', 'Category': 'श्रेणी', 'Elite': 'एलीट', 'Junior': 'जूनियर', 'Level': 'स्तर', 'Standard': 'सामान्य', 'World Cup / Worlds level': 'वर्ल्ड कप / विश्व चैंपियनशिप स्तर',
+  'Round': 'राउंड', 'Final': 'फ़ाइनल', 'Qualifying heat': 'क्वालिफ़ाइंग हीट', 'Laps': 'लैप', 'or laps': 'या लैप', 'Distance (km)': 'दूरी (किमी)', 'Riders starting': 'शुरू करने वाले राइडर', 'Riders starting the elimination (OM3)': 'एलिमिनेशन (OM3) शुरू करने वाले राइडर',
+  'Final sprint double points (10-6-4-2)': 'अंतिम स्प्रिंट में दोगुने अंक (10-6-4-2)', 'Race name on the sheet': 'शीट पर रेस का नाम', 'Layout': 'लेआउट', 'One-page grid': 'एक पेज ग्रिड', 'Detailed list with record columns': 'विस्तृत सूची (रिकॉर्ड कॉलम सहित)',
+  'Omnium (all 4 races)': 'ओम्नियम (चारों रेस)', 'Enter the number of laps.': 'लैप की संख्या लिखें।', 'Enter the number of laps first': 'पहले लैप की संख्या लिखें',
+  'Omnium distances (art. 3.2.247): Scratch and Tempo 10 km Elite, 7.5 km Junior; Points Race 25 km Men Elite, 20 km Women Elite and Men Junior, 15 km Women Junior.': 'ओम्नियम दूरियाँ (अनु. 3.2.247): स्क्रैच और टेम्पो एलीट 10 किमी, जूनियर 7.5 किमी; पॉइंट्स रेस पुरुष एलीट 25 किमी, महिला एलीट और पुरुष जूनियर 20 किमी, महिला जूनियर 15 किमी।',
+  'Based on the lap & bell charts of the Points Race Tool and Omnium Tool by Ajit Singh. Check laps against the technical guide of the competition.': 'अजीत सिंह के पॉइंट्स रेस टूल और ओम्नियम टूल के लैप और बेल चार्ट पर आधारित। लैप की संख्या प्रतियोगिता की तकनीकी गाइड से मिलाएँ।',
+  'final km': 'अंतिम किमी',
+  // sheets
+  'Measurement sheets': 'माप शीट', 'UCI drawings for checking bikes and positions. Tap one to open it full size.': 'बाइक और पोज़िशन जाँचने के UCI चित्र। पूरे आकार में खोलने के लिए टैप करें।', 'No sheets yet.': 'अभी कोई शीट नहीं।',
+  // messages
+  'Link copied': 'लिंक कॉपी हुआ', 'Link copied. Paste it in WhatsApp.': 'लिंक कॉपी हुआ। WhatsApp में पेस्ट करें।', 'Article copied': 'अनुच्छेद कॉपी हुआ', 'Copy the address from the browser bar': 'ब्राउज़र बार से पता कॉपी करें', 'Copy not allowed here': 'यहाँ कॉपी की अनुमति नहीं',
+  'Could not load that rulebook. Check your connection.': 'वह नियम पुस्तिका नहीं खुली। इंटरनेट जाँचें।', 'Could not load that version. Older versions need internet the first time.': 'वह संस्करण नहीं खुला। पुराने संस्करण पहली बार इंटरनेट से ही खुलते हैं।',
+  'Printing is not available here': 'यहाँ प्रिंट उपलब्ध नहीं', 'Loading…': 'लोड हो रहा है…',
+  'Save': 'सेव', 'Note': 'नोट', 'Share': 'शेयर', 'Save note': 'नोट सेव करें', 'Cancel': 'रद्द करें', 'New article': 'नया अनुच्छेद',
+  '← Previous': '← पिछला', 'Next →': 'अगला →', 'Starter\'s summary': 'स्टार्टर सारांश',
+  'Heats to record': 'रिकॉर्ड करने वाली हीट', 'Other': 'अन्य', 'Race or session': 'रेस या सत्र', 'Start': 'शुरुआत',
+  'to fill in the competition name and date automatically.': 'ताकि प्रतियोगिता का नाम और तारीख अपने-आप भर जाए।',
+  'Light theme': 'लाइट थीम', 'Dark theme': 'डार्क थीम', 'Switch to light theme': 'लाइट थीम पर जाएँ', 'Switch to dark theme': 'डार्क थीम पर जाएँ', 'Switch to English': 'अंग्रेज़ी में देखें'
+};
+const N = s => s; // numbers stay as digits
+const HI_RX = [
+  [/^Version (\S+) · (\d+) articles$/, (m, v, n) => `संस्करण ${v} · ${n} अनुच्छेद`],
+  [/^Version (\S+)( \(older version\))? · (\d+) articles$/, (m, v, o, n) => `संस्करण ${v}${o ? ' (पुराना संस्करण)' : ''} · ${n} अनुच्छेद`],
+  [/^Version (\S+)$/, (m, v) => `संस्करण ${v}`],
+  [/^As from (\S+) · (\d+) articles$/, (m, v, n) => `${v} से लागू · ${n} अनुच्छेद`],
+  [/^Uploaded (\S+) · (\d+) articles · current$/, (m, v, n) => `अपलोड ${v} · ${n} अनुच्छेद · वर्तमान`],
+  [/^§(\d+) · (\d+) articles · p\.(\d+)$/, (m, a, n, p) => `§${a} · ${n} अनुच्छेद · पृ.${p}`],
+  [/^Chapter (\S+) · §(\d+) · (\d+) articles$/, (m, c, sn, n) => `अध्याय ${c} · §${sn} · ${n} अनुच्छेद`],
+  [/^Chapter (\S+) · (\d+) articles$/, (m, c, n) => `अध्याय ${c} · ${n} अनुच्छेद`],
+  [/^(\d+) articles · from p\.(\d+)$/, (m, n, p) => `${n} अनुच्छेद · पृ.${p} से`],
+  [/^(\d+) articles · (\d+) sections · from p\.(\d+)$/, (m, n, k, p) => `${n} अनुच्छेद · ${k} भाग · पृ.${p} से`],
+  [/^UCI Regulations Part (\d+) · version (\S+) · (\d+) pages$/, (m, a, v, n) => `UCI नियमावली भाग ${a} · संस्करण ${v} · ${n} पेज`],
+  [/^Pacer distance: (\d+) laps · (\d+) m$/, (m, l, d) => `पेसर दूरी: ${l} लैप · ${d} मी`],
+  [/^Pacer starts at (\d+) km\/h and builds evenly to (\d+) km\/h when leaving the track, closest to (\d+) m from the finish \(art\. 3\.2\.134 and 3\.2\.137\)\.$/, (m, a, b, d) => `पेसर ${a} किमी/घंटा से शुरू कर समान रूप से ${b} किमी/घंटा तक पहुँचता है और फ़िनिश से लगभग ${d} मी पहले ट्रैक छोड़ता है (अनु. 3.2.134 और 3.2.137)।`],
+  [/^PDF p\.(\d+)$/, (m, p) => `PDF पृ.${p}`],
+  [/^Starter's summary · (.+)$/, (m, e) => `स्टार्टर सारांश · ${e}`],
+  [/^(.+) · (\d+) articles$/, (m, a, n) => `${HI[a] || a} · ${n} अनुच्छेद`],
+  [/^(\d+) articles marked by the UCI$/, (m, n) => `UCI द्वारा चिह्नित ${n} अनुच्छेद`],
+  [/^Marked by the UCI as modified on (.+)$/, (m, d) => `UCI ने ${d} को बदला`],
+  [/^articles changed in this edition \((.+)\)\. See what changed →$/, (m, d) => `अनुच्छेद इस संस्करण (${d}) में बदले। क्या बदला देखें →`],
+  [/^(\d+) decisions? on No\. (\S+)$/, (m, n, c) => `सं. ${c} पर ${n} निर्णय`],
+  [/^(Road|Track|Mountain Bike) · Part (\d+)$/, (m, d, p) => `${HI[d]} · भाग ${p}`],
+  [/^Part (\d+) · (.+)$/, (m, p, t) => `भाग ${p} · ${t}`],
+  [/^(.+) · (\d+) laps$/, (m, t, n) => `${t} · ${n} लैप`],
+  [/^(\d+) · Neutralised lap — flying start as the head of the race crosses the line$/, (m, n) => `${n} · न्यूट्रल लैप — रेस का अगला राइडर लाइन पार करे तो फ़्लाइंग स्टार्ट`],
+  [/^Version (\S+) · added (\S+)\. The app checks for a newer version each time it opens with internet\.$/, (m, v, d) => `संस्करण ${v} · ${d} को जोड़ा। इंटरनेट के साथ खुलने पर ऐप हर बार नया संस्करण देखता है।`],
+  [/^Race day saved\. Fines now open on (.+)$/, (m, c) => `रेस डे सेव हुआ। जुर्माना अब ${HI[c] || c} पर खुलेगा`],
+  [/^Changed (\S+)$/, (m, v) => `${v} में बदला`],
+  [/^Edited vs (\S+)$/, (m, v) => `${v} से बदला`],
+  [/^(Drawing|Table) from PDF page (\d+)\. Tap to enlarge\.$/, (m, k, p) => `PDF पेज ${p} से ${k === 'Table' ? 'तालिका' : 'चित्र'}। बड़ा देखने के लिए टैप करें।`],
+  [/^Loading (drawing|table) from PDF page (\d+)…$/, (m, k, p) => `PDF पेज ${p} से ${k === 'table' ? 'तालिका' : 'चित्र'} लोड हो रहा है…`],
+  [/^Updated to version (.+)$/, (m, v) => `संस्करण ${v} पर अपडेट हुआ`],
+  [/^Points Race (Men|Women) (Elite|Junior): (\d+) laps, (\d+) sprints every (\d+) laps( \(first after (\d+) laps\))? \(art\. 3\.2\.116–117\)\. Bell on each sprint lap; (final sprint double points 10-6-4-2|final sprint 5-3-2-1)\.$/,
+    (m, g, c, L, s, iv, f, fl, d) => `पॉइंट्स रेस ${HI[g]} ${HI[c]}: ${L} लैप, हर ${iv} लैप पर स्प्रिंट, कुल ${s} स्प्रिंट${f ? ` (पहला ${fl} लैप बाद)` : ''} (अनु. 3.2.116–117)। हर स्प्रिंट लैप पर बेल; ${/double/.test(d) ? 'अंतिम स्प्रिंट में दोगुने अंक 10-6-4-2' : 'अंतिम स्प्रिंट 5-3-2-1'}।`],
+  [/^Scratch (Men|Women) (Elite|Junior): (\d+) laps\. Bell on the last lap/, (m, g, c, L) => `स्क्रैच ${HI[g]} ${HI[c]}: ${L} लैप। आखिरी लैप पर बेल (अनु. 3.2.017bis)। रंगीन खाने = अंतिम किलोमीटर (वहाँ गिरने पर राइडर को फ़िनिश करने वालों के बाद रखा जाता है, अनु. 3.2.251ter)।`],
+  [/^Tempo (Men|Women) (Elite|Junior): (\d+) laps\. .* \((\d+) sprints\)/, (m, g, c, L, s) => `टेम्पो ${HI[g]} ${HI[c]}: ${L} लैप। पहले 4 लैप में स्प्रिंट नहीं; रेस का अगला राइडर लैप 5 शुरू करे तब बेल (अनु. 3.2.261), फिर हर लैप पहले राइडर को 1 अंक (${s} स्प्रिंट); आखिरी लैप पर फिर बेल।`],
+  [/^Elimination (Men|Women) (Elite|Junior): (\d+) riders, (\d+) sprints, one every (lap|\d+ laps) \(art\. 3\.2\.222\) = (\d+) laps\.( The lap before each elimination is marked by the bell\.)?/,
+    (m, g, c, N, s, iv, L, b) => `एलिमिनेशन ${HI[g]} ${HI[c]}: ${N} राइडर, ${s} स्प्रिंट, ${iv === 'lap' ? 'हर लैप' : 'हर ' + iv.replace(' laps', ' लैप')} पर एक (अनु. 3.2.222) = ${L} लैप।${b ? ' हर एलिमिनेशन से पहले के लैप पर बेल।' : ' 333.33 मी और लंबे ट्रैक पर हर लैप स्प्रिंट — बेल नहीं।'} "E5 18 left" = 5वाँ एलिमिनेशन, उसके बाद 18 राइडर बचे। आखिरी दो राइडर अंतिम स्प्रिंट करते हैं।`]
+];
+const I18N_SKIP = 'script,style,#printArea,.art p,.art li,.art td,.art pre,.art blockquote,.art .ah,.art .ah2,.art .mod,.mynote,.an,.res p,.res small,.pen td,.fgrp td,.grp td,.secs,.pcode,.sanc,.lbg,.lbl tbody,.zoomwrap,textarea,[data-noi18n]';
+let LANG = LS.get('trr-lang', 'en');
+function hiText(t) {
+  if (HI[t]) return HI[t];
+  for (const [rx, f] of HI_RX) { const m = t.match(rx); if (m) return f(...m); }
+  return null;
+}
+function trNode(n) {
+  const p = n.parentElement; if (!p || p.closest(I18N_SKIP)) return;
+  const raw = n.nodeValue, t = raw.trim(); if (!t || t.length > 400) return;
+  const h = hiText(t); if (h == null) return;
+  n._en = raw; n.nodeValue = raw.replace(t, h);
+}
+function trAttrs(el) {
+  for (const a of ['placeholder', 'aria-label', 'title']) {
+    const v = el.getAttribute(a); if (!v || el.closest(I18N_SKIP)) continue;
+    const h = hiText(v); if (h != null) { el.setAttribute('data-en-' + a, v); el.setAttribute(a, h); }
+  }
+}
+function trTree(root) {
+  if (LANG !== 'hi' || !root) return;
+  if (root.nodeType === 3) return trNode(root);
+  if (root.nodeType !== 1) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; const list = [];
+  while (n = w.nextNode()) list.push(n);
+  list.forEach(trNode);
+  [root, ...root.querySelectorAll('[placeholder],[aria-label],[title]')].forEach(e => e.getAttribute && trAttrs(e));
+}
+function untrAll() {
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+  while (n = w.nextNode()) if (n._en != null) { n.nodeValue = n._en; n._en = null; }
+  for (const a of ['placeholder', 'aria-label', 'title']) document.querySelectorAll('[data-en-' + a + ']').forEach(e => { e.setAttribute(a, e.getAttribute('data-en-' + a)); e.removeAttribute('data-en-' + a); });
+}
+new MutationObserver(ms => {
+  if (LANG !== 'hi') return;
+  for (const m of ms) {
+    if (m.type === 'characterData') { if (m.target._en == null || hiText(m.target.nodeValue.trim())) trNode(m.target); }
+    else m.addedNodes.forEach(trTree);
+  }
+}).observe(document.body, { childList: true, subtree: true, characterData: true });
+function applyLang() {
+  document.documentElement.lang = LANG === 'hi' ? 'hi' : 'en';
+  const b = $('langBtn'); b.textContent = LANG === 'hi' ? 'EN' : 'हि'; b.setAttribute('aria-label', LANG === 'hi' ? 'Switch to English' : 'हिंदी में देखें');
+  if (LANG === 'hi') trTree(document.body); else untrAll();
+}
+const effTheme = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+function applyTheme() {
+  const dark = effTheme() === 'dark', b = $('themeBtn');
+  b.innerHTML = dark ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+  b.setAttribute('aria-label', LANG === 'hi' ? (dark ? 'लाइट थीम पर जाएँ' : 'डार्क थीम पर जाएँ') : (dark ? 'Switch to light theme' : 'Switch to dark theme'));
+  const mc = document.querySelector('meta[name=theme-color]'); if (mc) mc.content = dark ? '#0f1418' : '#ffffff';
+}
+$('themeBtn').addEventListener('click', () => { const t = effTheme() === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; LS.set('trr-theme', t); applyTheme(); });
+$('langBtn').addEventListener('click', () => { LANG = LANG === 'hi' ? 'en' : 'hi'; LS.set('trr-lang', LANG); applyLang(); applyTheme(); toast(LANG === 'hi' ? 'हिंदी चालू। नियमों का पाठ आधिकारिक अंग्रेज़ी में रहेगा।' : 'English'); });
+applyTheme(); applyLang();
+
 
 /* ---------- lap & bell sheets (logic from Ajit Singh's Points Race Tool V2 and Omnium Tool V15) ---------- */
 const LB_TABLE = { // Points Race laps [heat, final] by class, track and category
