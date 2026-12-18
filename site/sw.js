@@ -1,6 +1,6 @@
 // Offline support for the Track Regulations app.
-const CACHE = 'trr-v6';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
+const CACHE = 'trr-v10';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'img/cfi.png', 'img/uci.png', 'icons/icon-512.png',
   'data/books.json', 'vendor/pdf.min.js', 'vendor/pdf.worker.min.js'];
 
 self.addEventListener('install', e => {

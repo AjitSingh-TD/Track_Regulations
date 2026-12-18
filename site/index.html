@@ -16,7 +16,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1418);--ink:light-dark(#14171a,#e9edf0);--mute:light-dark(#5d666e,#9aa5ad);--line:light-dark(#e3e7ea,#252e35);--panel:light-dark(#f2f5f7,#172027);--red:light-dark(#d7261e,#ff5a4f);--blue:light-dark(#1f5fbf,#6aa5ff);--band:light-dark(#9fd0f0,#2c5f80);--chip:light-dark(#e8f2fb,#1a2a38)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg);color:var(--ink);font:calc(16px * var(--fz,1))/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",Barlow,sans-serif;line-height:1.05;margin:0}
 a{color:var(--blue)}button,input,textarea,select{font:inherit;font-size:16px;color:inherit}
 button{cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -45,6 +45,7 @@ body.home nav.tabs,body.home #homeBtn,body.home #menuBtn{display:none}body.home{
 <header>
   <div class="bar">
     <a class="icon" id="homeBtn" href="#home" aria-label="All disciplines"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></a>
+    <img class="hlogo" src="img/cfi.png" alt="Cycling Federation of India" width="50" height="42">
     <button class="bookbtn" id="bookBtn" aria-label="Choose rulebook"><b id="bookTitle">Track regulations</b><small id="bookSub">Loading…</small></button>
     <button class="icon" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg></button>
   </div>
@@ -83,6 +84,35 @@ nav.tabs a[aria-current=page]{color:var(--red);font-weight:600}
 <nav class="tabs" aria-label="Sections"><div id="tabs"></div></nav>
 
 <style>
+.cnt{position:absolute;top:2px;margin-left:16px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font:700 11px/18px Barlow,sans-serif;font-style:normal}
+nav.tabs a{position:relative}
+.dayb{display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:var(--chip);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:10px;padding:8px 12px;margin:0 0 8px;color:var(--ink);text-decoration:none;font-size:14px}.dayb span{margin-left:auto;color:var(--blue);font-weight:600}
+.colpick{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 12px;margin:6px 0;min-height:56px;color:var(--ink)}.colpick small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.colpick[aria-pressed=true]{border:2px solid var(--red);background:var(--chip)}
+.addb{margin:6px 0 0 8px;border:1px solid var(--red);background:none;color:var(--red);border-radius:8px;min-height:32px;padding:0 10px;font-size:13px;font-weight:600}
+.cmi{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid var(--line);padding:10px 0}.cmi>i{font-style:normal;font-weight:700;width:24px;flex:none;color:var(--mute);padding-top:2px}
+.cmi>div{flex:1}.cmi small{color:var(--mute);font-size:13px;display:block}.cmi textarea{width:100%;margin:4px 0;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg);color:var(--ink);min-height:44px}
+.fzrow{display:flex;align-items:center;gap:8px;padding:10px 2px;border-bottom:1px solid var(--line)}.fzrow b{flex:1}.fzrow button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:700}
+.lbform select{display:block;width:100%;margin-top:4px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink)}
+.fl.chk{display:flex;gap:8px;align-items:center;color:var(--ink)}.fl.chk input{width:22px;height:22px;min-height:0;margin:0}
+.lbprev{margin:14px 0}.lbprev h3{font-size:21px;margin-bottom:6px}
+.lbneu{background:#e6e6e6;color:#111;border:1px solid #bbb;padding:6px 8px;font-size:13px;margin-bottom:4px;border-radius:4px}
+.lbg{border-collapse:collapse;width:100%;min-width:520px;table-layout:fixed;color:#111}.lbg td{border:1px solid #999;padding:2px 3px;height:46px;vertical-align:top}
+.lbg td b{display:block;text-align:center;font:700 19px/1.2 Arial,sans-serif}.lbg td span{display:flex;justify-content:space-between;gap:2px;font-size:9px;color:#555}.lbg td em{font-style:normal;font-weight:700;color:#7a3c00;text-align:right}
+.lbg td.lbx{background:repeating-linear-gradient(45deg,#f4f4f4,#f4f4f4 4px,#fff 4px,#fff 8px)}
+.lbl{border-collapse:collapse;width:100%;font-size:13px;color:#111}.lbl th,.lbl td{border:1px solid #aaa;padding:4px 6px;text-align:center}.lbl th{background:#1c1c1c;color:#e8a020;position:sticky;top:0}.lbl td:nth-child(4){text-align:left}.lbl td:nth-child(5),.lbl td:nth-child(6){min-width:90px}
+.lbleg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;margin:6px 0}.lbleg i{display:inline-block;width:16px;height:12px;border:1px solid #999;margin-right:4px;vertical-align:middle}
+.lbnote{font-size:12px;margin:4px 0}
+.rtop{position:sticky;top:var(--hh,69px);z-index:10;background:var(--bg);margin:0 -14px;padding:0 14px;border-bottom:1px solid var(--line);box-shadow:0 6px 10px -10px rgb(0 0 0/.35)}
+.rtop .rhead{position:static;margin:0;padding:8px 0 4px;border:0}.rtop .chips{padding:4px 0 8px}
+.ftop{position:sticky;top:var(--hh,69px);z-index:9;background:var(--bg);margin:0 -14px;padding:6px 14px 8px;border-bottom:1px solid var(--line);box-shadow:0 6px 10px -10px rgb(0 0 0/.35)}
+.ftop .sbox{position:static;padding:6px 0 0}.ftop .seg{margin:0}.ftop .chips{padding:0}
+.art{scroll-margin-top:calc(var(--hh,69px) + 116px)}
+.hlogo{display:none;height:42px;width:auto;flex:none;border-radius:8px;background:#fff;padding:2px 4px}body.home .hlogo{display:block}
+.logos{display:flex;align-items:center;justify-content:space-around;gap:14px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:4px 0 6px}
+.logos figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px}.logos figcaption{font-size:12px;color:#5d666e}
+.logos .lc{height:64px;width:auto}.logos .lu{height:38px;width:auto}
+.credit img{height:28px;vertical-align:middle;margin-right:8px;border-radius:4px;background:#fff}
 .rhead{position:sticky;top:var(--hh,69px);z-index:10;background:var(--bg);margin:0 -14px;padding:8px 14px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}
 .rhead h2{font-size:24px;flex:1}.rhead small{display:block;font:500 13px Barlow;color:var(--mute)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scroll-snap-type:x proximity}
@@ -174,14 +204,19 @@ body.home .wm{bottom:calc(6px + env(safe-area-inset-bottom))}
 .credit{margin:26px 0 10px;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-size:14px;color:var(--mute)}.credit b{color:var(--ink)}
 #printArea{display:none}
 @media print{body>*:not(#printArea){display:none!important}body{padding:0;background:#fff;color:#000}#printArea{display:block!important;font:10pt/1.3 Arial,sans-serif}
-#printArea h1{font-size:16pt;margin:0 0 4px}#printArea table{border-collapse:collapse;width:100%}#printArea th,#printArea td{border:1px solid #777;padding:3px 4px;font-size:8.5pt;text-align:left}
-#printArea thead th{background:#eee}#printArea .pfoot{margin-top:8px;font-size:8pt;color:#666;text-align:right}}
+#printArea h1{font-size:16pt;margin:0 0 4px;flex:1;text-align:center}#printArea .phead{display:flex;align-items:center;gap:12px;margin-bottom:6px}#printArea .phead img:first-child{height:44px}#printArea .phead img:last-child{height:24px}#printArea table{border-collapse:collapse;width:100%}#printArea th,#printArea td{border:1px solid #777;padding:3px 4px;font-size:8.5pt;text-align:left}
+#printArea thead th{background:#eee}#printArea *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printArea .pbreak{break-before:page}#printArea .lbt{font-size:13pt;margin:6px 0 2px;text-align:center}#printArea .lbhead{text-align:center;margin:0 0 4px;font-size:9pt}
+#printArea .lbg{min-width:0}#printArea .lbg td{height:10.5mm;padding:1px 2px;border:1px solid #777}#printArea .lbg td b{font-size:15pt}#printArea .lbg td span{font-size:6.5pt}
+#printArea .lbl th{background:#1c1c1c!important;color:#e8a020!important;font-size:8.5pt;position:static}#printArea .lbl thead{display:table-header-group}#printArea .lbl td{font-size:9pt;padding:2px 4px;height:6mm}
+#printArea .lbsign{margin-top:10px;font-size:9pt}#printArea .lbnote,#printArea .lbleg{font-size:8pt}#printArea .pfoot{margin-top:8px;font-size:8pt;color:#666;text-align:right}}
 .pdfimg{margin:12px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in;position:relative}
 .pdfimg canvas{display:block;width:100%;height:auto}
 .pdfimg .ph{display:grid;place-items:center;height:100%;min-height:80px;color:#5d666e;font-size:14px;padding:12px;text-align:center}
 .pdfimg figcaption{font-size:12px;color:var(--mute);background:var(--panel);padding:6px 10px;border-top:1px solid var(--line)}
 .zoomwrap{overflow:auto;max-height:70vh;background:#fff;border-radius:8px;touch-action:pan-x pan-y pinch-zoom}
 .zoomwrap canvas{display:block}
+.seg .notday{opacity:.55}
 .pdfp{margin:6px 0 0 48px;border:1px solid var(--line);background:none;border-radius:8px;min-height:32px;padding:0 10px;font-size:13px;color:var(--mute)}
 .notes{margin-top:20px;font-size:14px;color:var(--mute)}
 </style>
@@ -283,23 +318,25 @@ function setHeader() {
 function viewHome() {
   const keys = sortKeys(Object.keys(S.books));
   app().innerHTML = `<section class="homehero" style="margin-top:10px"><h1>UCI Regulations</h1><p>Official UCI cycling regulations, readable on your phone and usable offline. Tap a discipline.</p></section>
+  <div class="logos"><figure><img class="lc" src="img/cfi.png" alt="Cycling Federation of India" width="76" height="64"><figcaption>Prepared by</figcaption></figure><figure><img class="lu" src="img/uci.png" alt="Union Cycliste Internationale" width="234" height="38"><figcaption>Regulations of the</figcaption></figure></div>
   <div class="disc">${keys.map(k => { const m = S.books[k], v = m.versions.find(x => x.vid === m.current) || {}, d = DISC[k] || { name: m.title, color: '#444', icon: '' };
     return `<button class="dc" data-open="${esc(k)}" style="--dc:${d.color}"><span><b>${esc(d.name)}</b><small>${k === 'equipment' ? 'UCI technical regulation explained' : 'Part ' + esc(m.part) + ' · ' + esc(m.title)}</small><small>${k === 'equipment' ? 'As from' : 'Version'} ${esc(v.version || '')} · ${v.articles || ''} articles</small>${k === S.key && S.book ? '<em>Last opened</em>' : ''}</span><svg viewBox="0 0 120 100" aria-hidden="true">${d.icon}</svg></button>`; }).join('')}</div>
   <p class="note-s">The app checks for newer versions each time it opens with internet. The PDF is the official text.</p>
-  <p class="credit"><b>${CREDIT}</b></p>`;
+  <p class="note-s">An unofficial reading aid prepared by the Cycling Federation of India. The UCI PDFs are the official text.</p>
+  <p class="credit"><img src="img/cfi.png" alt="" width="33" height="28"><b>${CREDIT}</b></p>`;
 }
 
 /* ---------- routing ---------- */
 const TABS = [['rules', 'Rules'], ['events', 'Events'], ['search', 'Search'], ['fines', 'Fines'], ['penalties', 'Penalties'], ['tools', 'Tools'], ['sheets', 'Sheets'], ['saved', 'Saved']];
 function renderTabs() {
-  const t = TABS.filter(([k]) => (k !== 'events' || hasEvents()) && (k !== 'fines' || (S.book && S.book.penalties)) && (!/^(penalties|tools)$/.test(k) || (isTrack() && S.extras)) && (k !== 'sheets' || bookSheets().length)).map(([k, l]) => [k, k === 'rules' && isGuide() ? 'Guide' : l]);
+  const t = TABS.filter(([k]) => (k !== 'events' || hasEvents()) && (k !== 'fines' || (S.book && S.book.penalties)) && (k !== 'penalties' || (isTrack() && S.extras)) && (k !== 'tools' || (isTrack() && S.extras) || hasDayTools()) && (k !== 'sheets' || bookSheets().length)).map(([k, l]) => [k, k === 'rules' && isGuide() ? 'Guide' : l]);
   $('tabs').style.setProperty('--n', t.length);
   $('tabs').innerHTML = t.map(([k, l]) => `<a href="#${k === 'rules' ? 'rules' : k}" data-tab="${k}">${ico(k)}<span>${l}</span></a>`).join('');
-  markTab();
+  markTab(); setTimeout(updateCommBadge, 0);
 }
 function markTab() {
   const r = curRoute(); let tab = r.split('-')[0] || 'rules';
-  if (/^(derny|taskgrid)$/.test(r)) tab = 'tools';
+  if (/^(derny|taskgrid|raceday|comm|lapbell)$/.test(r)) tab = 'tools';
   if (/^sheet/.test(r)) tab = 'sheets';
   if (/^(c\d|a\d)/.test(r)) tab = S.fromEvents ? 'events' : 'rules';
   document.querySelectorAll('#tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.tab === tab ? 'page' : 'false'));
@@ -323,6 +360,9 @@ function route(keepScroll) {
   else if (r === 'tools') viewTools();
   else if (r === 'derny') viewDerny();
   else if (r === 'taskgrid') viewTaskGrid();
+  else if (r === 'raceday') viewRaceDay();
+  else if (r === 'lapbell') viewLapBell();
+  else if (r === 'comm') viewComm();
   else if (r === 'sheets') viewSheets();
   else if (/^sheet-/.test(r)) viewSheet(r.slice(6));
   else if (/^c\d+/.test(r)) { const m = r.match(/^c(\d+)(?:-s(\d+))?$/); if (m) viewReader(+m[1] - 1, m[2] ? +m[2] - 1 : -1); }
@@ -376,7 +416,7 @@ function artHTML(a, hi) {
       <button data-act="mark" data-id="${a.id}" aria-pressed="${!!mk}">${ico('star')}${mk ? 'Saved' : 'Save'}</button>
       <button data-act="note" data-id="${a.id}">${ico('note')}Note</button>
       <button data-act="page" data-p="${a.p}">${ico('page')}PDF p.${a.p}</button>
-      ${a.n ? `<button data-act="copy" data-id="${a.id}" aria-label="Copy article text">${ico('link')}Copy</button>` : ''}
+      ${a.n ? `<button data-act="share" data-id="${a.id}" aria-label="Share a link to article ${esc(a.n)}">${ico('link')}Share</button><button data-act="copy" data-id="${a.id}" aria-label="Copy article text">${ico('note')}Copy</button>` : ''}
     </div></article>`;
 }
 function diffState(id) { const d = S.book.diff; if (!d) return ''; if (d.added.includes(id)) return 'New article'; if (d.changed.includes(id)) return 'Edited vs ' + d.from; return ''; }
@@ -409,8 +449,8 @@ function viewReader(c, s, focus) {
   const ui = units.findIndex(u => u[0] === c && u[1] === s);
   const lk = u => u ? `#c${u[0] + 1}${u[1] >= 0 ? '-s' + (u[1] + 1) : ''}` : null;
   const prev = ui > 0 ? units[ui - 1] : null, next = ui >= 0 && ui < units.length - 1 ? units[ui + 1] : null;
-  app().innerHTML = `<div class="rhead"><a class="icon" href="#${S.fromEvents ? 'events' : 'rules'}" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg></a><h2>${esc(title)}<small>${esc(sub)}</small></h2></div>
-  ${ch.sections.length ? `<div class="chips">${ch.sections.map((x, j) => `<a href="#c${c + 1}-s${j + 1}" aria-current="${j === s}">§${esc(x.num)} ${esc(x.title)}</a>`).join('')}</div>` : ''}
+  app().innerHTML = `<div class="rtop"><div class="rhead"><a class="icon" href="#${S.fromEvents ? 'events' : 'rules'}" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg></a><h2>${esc(title)}<small>${esc(sub)}</small></h2></div>
+  ${ch.sections.length ? `<div class="chips">${ch.sections.map((x, j) => `<a href="#c${c + 1}-s${j + 1}" aria-current="${j === s}">§${esc(x.num)} ${esc(x.title)}</a>`).join('')}</div>` : ''}</div>
   ${s >= 0 && c === 1 ? starterHTML(ch.sections[s].title) : ''}
   ${arts.map(a => artHTML(a)).join('') || '<div class="empty">No articles found in this part.</div>'}
   <div class="pager">${prev ? `<a href="${lk(prev)}"><small>← Previous</small>${esc(secName(prev[0], prev[1]))}</a>` : '<span></span>'}${next ? `<a href="${lk(next)}"><small>Next →</small>${esc(secName(next[0], next[1]))}</a>` : ''}</div>`;
@@ -498,11 +538,13 @@ function viewFines() {
   const P = S.book.penalties, CN = colNames(), nc = P.cols.length;
   const key = 'trr-col-' + S.book.part;
   let col = LS.get(key, nc - 1); if (col >= nc) col = nc - 1; S.finesCol = col;
+  const day = getDay();
   const nat = NATNOTE[S.book.part] && S.byN.get(NATNOTE[S.book.part]);
   app().innerHTML = `<section class="hero" style="grid-template-columns:1fr;margin-bottom:6px"><div><h1>Fines and penalties</h1><p>Table of race incidents${P.art ? ' (art. ' + esc(P.art) + ')' : ''}. Amounts are in Swiss francs (CHF).</p></div></section>
-  <div class="seg" style="grid-template-columns:repeat(${nc},minmax(0,1fr))">${CN.map((c, i) => `<button data-col="${i}" aria-pressed="${!S.allCols && col === i}"><b>${c[0]}</b>${esc(c[1])}</button>`).join('')}</div>
+  ${day ? dayBanner() : '<a class="dayb" href="#raceday">Set up race day to open on the right column and build a communiqué<span>Set up</span></a>'}
   <div class="chips" style="padding-top:0"><button data-col="all" aria-current="${S.allCols}">Show all ${nc} columns</button><button data-colinfo="1">Who is in each column?</button></div>
-  <div class="sbox" style="top:var(--hh,69px)"><input id="fq" type="search" placeholder="Filter, e.g. helmet, feeding, number" aria-label="Filter fines" value="${esc(S.fq || '')}" autocomplete="off"></div>
+  <div class="ftop"><div class="seg" style="grid-template-columns:repeat(${nc},minmax(0,1fr))">${CN.map((c, i) => `<button data-col="${i}" aria-pressed="${!S.allCols && col === i}"${day && day.col !== i ? ' class="notday"' : ''}><b>${c[0]}${day && day.col === i ? ' ✓' : ''}</b>${esc(c[1])}</button>`).join('')}</div>
+  <div class="sbox"><input id="fq" type="search" placeholder="Filter, e.g. helmet, feeding, number" aria-label="Filter fines" value="${esc(S.fq || '')}" autocomplete="off"></div></div>
   <div id="flist"></div>
   ${P.notes.length ? `<div class="notes">${P.notes.map(n => `<p>${esc(n)}</p>`).join('')}</div>` : ''}
   <p class="note-s">${nat ? `Article ${esc(nat.n)}: national federations may set fines lower than Column ${nc} for national calendar races. <a href="#${nat.id}">Open the article</a>. ` : ''}The table is read automatically from the PDF: tap "PDF p." on any line to check the original before applying a sanction.</p>`;
@@ -514,7 +556,7 @@ function viewFines() {
   };
   const draw = () => {
     const f = (S.fq || '').toLowerCase().trim();
-    $('flist').innerHTML = P.groups.map(g => {
+    $('flist').innerHTML = P.groups.map((g, gi) => {
       const self = g.rows.length >= 1 && g.rows[0].n === g.n;
       const title = self ? g.rows[0].t : g.t;
       const rows = g.rows.filter(r => !f || (g.t + ' ' + r.n + ' ' + r.t + ' ' + r.c.join(' ') + ' ' + r.note).toLowerCase().includes(f));
@@ -524,7 +566,7 @@ function viewFines() {
         if (isSub) return `<div class="fsub"><i>${esc(r.n)}</i> ${hilite(esc(r.t), f ? [f] : [])}</div>`;
         const head = self && r === g.rows[0] ? '' : `<div class="ft"><i>${esc(r.n)}</i><span>${hilite(esc(r.t), f ? [f] : [])}</span></div>`;
         const pens = S.allCols ? (r.same && r.c.every(x => !x) ? `<div class="pen"><i>No sanction printed on this line. It probably shares the one for ${esc(r.same)} above: check the PDF page.</i></div>` : r.c.map((c, i) => `<div class="pen"><em>${CN[i][0]} · ${esc(CN[i][1])}</em>${c ? penHTML(c) : '—'}</div>`).join('')) : `<div class="pen">${cell(r, col)}</div>`;
-        return `<div class="frow">${head}${pens}${r.note ? `<div class="fnote">${esc(r.note)}</div>` : ''}${r.p ? `<button class="pdfp" data-act="page" data-p="${r.p}">PDF p.${r.p}</button>` : ''}</div>`;
+        return `<div class="frow">${head}${pens}${r.note ? `<div class="fnote">${esc(r.note)}</div>` : ''}${r.p ? `<button class="pdfp" data-act="page" data-p="${r.p}">PDF p.${r.p}</button>` : ''}<button class="addb" data-addfine="${gi}|${g.rows.indexOf(r)}">+ Add</button></div>`;
       }).join('')}</div>`;
     }).join('') || '<div class="empty">No matching infringements.</div>';
   };
@@ -557,6 +599,8 @@ function viewSaved() {
 document.addEventListener('click', async e => {
   const t = e.target.closest('button,a'); if (!t) return;
   if (t.dataset.go) { location.hash = t.dataset.go; return; }
+  if (t.dataset.addfine) { const [gi, ri] = t.dataset.addfine.split('|').map(Number); fineSheet(gi, ri); return; }
+  if (t.dataset.fz) { const i = Math.max(0, Math.min(FZ.length - 1, LS.get('trr-fz', 1) + +t.dataset.fz)); LS.set('trr-fz', i); applyFz(); setHH(); const el = $('fzv'); if (el) el.textContent = Math.round(FZ[i] * 100) + '%'; return; }
   if (t.dataset.plang) { S.penLang = t.dataset.plang; viewPenalties(); return; }
   if (t.dataset.pcode) { codeSheet(+t.dataset.pcode); return; }
   if (t.dataset.gpage) { if (t.closest('.tcard')) guidePages(); else guidePage(+t.dataset.gpage, ({ 279: 'Commissaire task grid', 280: 'Track penalties summary', 281: 'Starter regulation summary', 282: 'Keirin derny pace guidelines' })[t.dataset.gpage]); return; }
@@ -572,6 +616,7 @@ document.addEventListener('click', async e => {
   if (act === 'cancelnote') { const id = S.editing; S.editing = null; rerenderArt(S.byId.get(id)); return; }
   if (act === 'savenote') { const v = $('ned-' + a.id).value.trim(); S.editing = null; await saveMark(a, v, true); rerenderArt(a); return; }
   if (act === 'page') return showPage(+t.dataset.p);
+  if (act === 'share') return shareArticle(a);
   if (act === 'copy') { try { await navigator.clipboard.writeText(plain(a) + `\n(UCI Part ${S.book.part}, version ${S.book.version})`); toast('Article copied'); } catch { toast('Copy not allowed here'); } return; }
 });
 function rerenderArt(a) { const el = $('art-' + a.id); if (el) el.outerHTML = artHTML(a); }
@@ -625,8 +670,8 @@ function viewPenalties() {
   const li = L === 'fr' ? 2 : L === 'es' ? 3 : 1;
   app().innerHTML = `<section class="hero" style="grid-template-columns:1fr;margin-bottom:6px"><div><h1>Penalties</h1><p>Commissaires' penalty codes. Tap a code to write the decision. Fine amounts are in the Fines tab.</p></div></section>
   <div class="sanc">${X.sanctions.map(s => `<span style="--sc:${s.c}"><b>${s.k}</b>${esc(s.en)}</span>`).join('')}</div>
-  <div class="chips" style="padding-top:4px">${[['en', 'English'], ['fr', 'Français'], ['es', 'Español']].map(([k, n]) => `<button data-plang="${k}" aria-current="${L === k}">${n}</button>`).join('')}<button data-gpage="280">Original page</button></div>
-  <div class="sbox"><input id="pq" type="search" placeholder="Filter, e.g. blue band, helmet, 12" aria-label="Filter penalty codes" value="${esc(S.pq || '')}" autocomplete="off"></div>
+  <div class="ftop"><div class="chips">${[['en', 'English'], ['fr', 'Français'], ['es', 'Español']].map(([k, n]) => `<button data-plang="${k}" aria-current="${L === k}">${n}</button>`).join('')}<button data-gpage="280">Original page</button></div>
+  <div class="sbox"><input id="pq" type="search" placeholder="Filter, e.g. blue band, helmet, 12" aria-label="Filter penalty codes" value="${esc(S.pq || '')}" autocomplete="off"></div></div>
   <div id="plist"></div>
   <p class="note-s">From the UCI Training Guide for Track Commissaires 2019 (page 280). Check every decision against the current Track regulations, article 3.10.008, in the Fines tab.</p>`;
   const draw = () => {
@@ -649,11 +694,12 @@ function codeSheet(n) {
   <label class="fl">Rider or team number<input id="pcRider" inputmode="numeric" autocomplete="off" placeholder="e.g. 45"></label>
   <div class="sanc pick">${X.sanctions.map(s => `<button data-psanc="${s.k}" style="--sc:${s.c}"><b>${s.k}</b>${esc(s.en)}</button>`).join('')}</div>
   <div class="sum" id="pcOut">Choose a sanction.</div>
-  <div style="display:flex;gap:8px"><button class="btn" id="pcCopy">Copy decision</button><button class="btn alt" data-close style="margin-left:auto">Close</button></div>`);
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="pcAdd">Add to communiqué</button><button class="btn alt" id="pcCopy">Copy</button><button class="btn alt" data-close style="margin-left:auto">Close</button></div>`);
   let k = null;
   const out = () => { const r = $('pcRider').value.trim(); const s = k && sanc(k); $('pcOut').textContent = s ? `${r ? 'No. ' + r + ' – ' : ''}${n}${k} ${s.en.toUpperCase()} – ${code[1]}` : 'Choose a sanction.'; };
   $('pcRider').addEventListener('input', out);
   $('sheetBody').querySelectorAll('[data-psanc]').forEach(b => b.onclick = () => { k = b.dataset.psanc; $('sheetBody').querySelectorAll('[data-psanc]').forEach(x => x.setAttribute('aria-pressed', x === b)); out(); });
+  $('pcAdd').onclick = () => { if (!k) return toast('Choose a sanction first'); const s = sanc(k); addDecision({ rider: $('pcRider').value.trim(), ref: 'Code ' + n + k, decision: s.en.toUpperCase() + ' – ' + code[1] }); closeSheet(); };
   $('pcCopy').onclick = async () => { if (!k) return toast('Choose a sanction first'); try { await navigator.clipboard.writeText($('pcOut').textContent); toast('Decision copied'); } catch { toast('Copy not allowed here'); } };
 }
 
@@ -670,12 +716,16 @@ function starterHTML(title) {
 
 /* Tools */
 function viewTools() {
-  app().innerHTML = `<section class="hero" style="grid-template-columns:1fr"><div><h1>Race tools</h1><p>For commissaires at the velodrome. Everything works offline once opened.</p></div></section>
+  const d = hasDayTools() && getDay(), n = hasDayTools() ? getComm().items.length : 0;
+  app().innerHTML = `<section class="hero" style="grid-template-columns:1fr"><div><h1>Race tools</h1><p>For commissaires at the ${isTrack() ? 'velodrome' : 'race'}. Everything works offline once opened.</p></div></section>
   <div class="tgrid">
+    ${hasDayTools() ? `<a class="tcard" href="#raceday"><b>Race day</b><span>${d ? esc(d.event || 'Set') + ' · ' + esc(colNames()[d.col][0]) + '. Tap to change.' : 'Set the competition and its fines column once for the day.'}</span></a>
+    <a class="tcard" href="#comm"><b>Communiqué${n ? ' · ' + n : ''}</b><span>Decisions collected from Fines${isTrack() ? ' and Penalties' : ''}. Print or send on WhatsApp.</span></a>` : ''}
+  ${isTrack() && S.extras ? `
     <a class="tcard" href="#taskgrid"><b>Commissaire task grid</b><span>Who does which job in each event. Fill in, print, or use an Excel or Word file.</span></a>
     <a class="tcard" href="#derny"><b>Keirin derny pace</b><span>Speed and time for each half lap on 250 m, 200 m and 333.33 m tracks. Printable.</span></a>
-    <div class="tcard off"><b>Lap and bell sheets</b><span>Coming next, matched to the Points Race and Omnium tools.</span></div>
-    <button class="tcard" data-gpage="279"><b>Original UCI pages</b><span>Task grid, penalties, starter's summary and derny pace from the UCI guide (2019).</span></button>
+    <a class="tcard" href="#lapbell"><b>Lap &amp; bell sheets</b><span>Points Race, Scratch, Tempo, Elimination and all 4 Omnium races. Grid or detailed list, printable.</span></a>
+    <button class="tcard" data-gpage="279"><b>Original UCI pages</b><span>Task grid, penalties, starter's summary and derny pace from the UCI guide (2019).</span></button>` : ''}
   </div>`;
 }
 function guidePages() {
@@ -847,13 +897,235 @@ async function importGrid(file, st) {
 /* printing */
 function printHTML(title, inner, landscape) {
   let pa = $('printArea'); if (!pa) { pa = document.createElement('div'); pa.id = 'printArea'; document.body.appendChild(pa); }
-  pa.innerHTML = `<h1>${esc(title)}</h1>${inner}<div class="pfoot">${CREDIT} · Printed ${new Date().toLocaleDateString()}</div>`;
+  pa.innerHTML = `<div class="phead"><img src="img/cfi.png" alt="CFI"><h1>${esc(title)}</h1><img src="img/uci.png" alt="UCI"></div>${inner}<div class="pfoot">${CREDIT} · Printed ${new Date().toLocaleDateString()}</div>`;
   let ps = $('printPage'); if (!ps) { ps = document.createElement('style'); ps.id = 'printPage'; document.head.appendChild(ps); }
   ps.textContent = `@page{size:A4 ${landscape ? 'landscape' : 'portrait'};margin:10mm}`;
   document.body.classList.add('printing');
   setTimeout(() => { try { window.print(); } catch { toast('Printing is not available here'); } }, 60);
 }
 addEventListener('afterprint', () => document.body.classList.remove('printing'));
+
+/* ---------- race day + communiqué ---------- */
+const hasDayTools = () => S.book && !isGuide() && !!S.book.penalties;
+const dayKey = () => 'trr-day-' + S.key, commKey = () => 'trr-comm-' + S.key;
+const getDay = () => LS.get(dayKey(), null);
+const todayStr = () => { const d = new Date(); return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()}`; };
+function getComm() { return LS.get(commKey(), null) || { no: 1, race: '', items: [] }; }
+function saveComm(c) { LS.set(commKey(), c); updateCommBadge(); }
+function updateCommBadge() {
+  const a = document.querySelector('#tabs a[data-tab="tools"]'); if (!a) return;
+  const n = hasDayTools() ? getComm().items.length : 0;
+  let b = a.querySelector('.cnt'); if (!n) { if (b) b.remove(); return; }
+  if (!b) { b = document.createElement('i'); b.className = 'cnt'; a.appendChild(b); } b.textContent = n;
+}
+function dayBanner() {
+  const d = getDay(); if (!d || !S.book.penalties) return '';
+  const CN = colNames();
+  return `<a class="dayb" href="#raceday"><b>Race day:</b> ${esc(d.event || 'Event')} · ${esc(CN[d.col] ? CN[d.col][0] : '')}${d.date ? ' · ' + esc(d.date) : ''}<span>Change</span></a>`;
+}
+function viewRaceDay() {
+  if (!hasDayTools()) { app().innerHTML = '<div class="empty">Race day is for rulebooks with a fines table.</div>'; return; }
+  const d = getDay() || { event: '', venue: '', date: todayStr(), col: S.book.penalties.cols.length - 1 };
+  const CN = colNames(), P = S.book.penalties;
+  app().innerHTML = `<section class="hero" style="grid-template-columns:1fr;margin-bottom:6px"><div><h1>Race day</h1><p>Set the competition once. The Fines tab then opens on the right column, and decisions you add go on today's communiqué.</p></div></section>
+  <div class="form"><label class="fl">Competition<input id="rdEvent" value="${esc(d.event)}" placeholder="e.g. 78th National Track Championships"></label>
+  <div class="row3"><label class="fl">Venue<input id="rdVenue" value="${esc(d.venue)}" placeholder="e.g. Ranchi"></label><label class="fl">Date<input id="rdDate" value="${esc(d.date)}" placeholder="dd.mm.yyyy"></label></div>
+  <div class="lbl" style="margin-top:12px">Which fines column applies to this competition?</div>
+  ${P.cols.map((c, i) => `<button class="colpick" data-rdcol="${i}" aria-pressed="${d.col === i}"><b>${CN[i][0]} · ${esc(CN[i][1])}</b><small>${esc(c)}</small></button>`).join('')}</div>
+  <div class="acts" style="margin-top:12px"><button class="btn" id="rdSave">Save race day</button>${getDay() ? '<button class="btn alt" id="rdClear">End race day</button>' : ''}</div>
+  <p class="note-s">Saved on this phone, for ${esc(S.book.title)} only. Article ${esc(P.art || '')} decides which column applies; if in doubt, ask the President of the Commissaires' Panel.</p>`;
+  let col = d.col;
+  app().querySelectorAll('[data-rdcol]').forEach(b => b.onclick = () => { col = +b.dataset.rdcol; app().querySelectorAll('[data-rdcol]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  $('rdSave').onclick = () => {
+    LS.set(dayKey(), { event: $('rdEvent').value.trim(), venue: $('rdVenue').value.trim(), date: $('rdDate').value.trim(), col });
+    LS.set('trr-col-' + S.book.part, col); S.allCols = false;
+    toast('Race day saved. Fines now open on ' + CN[col][0] + '.'); location.hash = 'fines';
+  };
+  if ($('rdClear')) $('rdClear').onclick = () => { LS.set(dayKey(), null); toast('Race day ended'); viewRaceDay(); };
+}
+// add a decision to today's communiqué
+function addDecision(item) {
+  const c = getComm(); c.items.push(Object.assign({ id: Date.now().toString(36), at: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) }, item));
+  saveComm(c); toast(`Added to communiqué No. ${c.no} (${c.items.length} decision${c.items.length > 1 ? 's' : ''})`);
+}
+function fineSheet(gi, ri) {
+  const P = S.book.penalties, g = P.groups[gi], r = g.rows[ri], CN = colNames();
+  const d = getDay(), col = d ? d.col : S.finesCol;
+  const plainCell = x => (x || '').replace(/\n/g, '; ');
+  const txt = r.c[col] || r.c.find(Boolean) || '';
+  const roles = plainCell(txt).split(/(?=\b(?:Riders?|Rider\(s\)|Sport Director(?: in charge)?|Team Manager(?:\/Coach)?|Team|Other licen[cs]e holders?|Other team member|Licen[cs]e holder|Mechanic)\s*:)/).map(x => x.trim().replace(/[;,]$/, '')).filter(x => /:/.test(x));
+  openSheet(`<h2>Add to communiqué</h2><p class="note-s">${esc(P.art ? 'Art. ' + P.art + ' · ' : '')}${esc(r.n)} · ${CN[col] ? CN[col][0] : ''}</p>
+  <p><b>${esc(r.t || g.t)}</b></p>
+  <label class="fl">Rider or team number<input id="fdRider" inputmode="numeric" autocomplete="off" placeholder="e.g. 45"></label>
+  ${roles.length > 1 ? `<div class="lbl">Who is sanctioned?</div><div class="chips" style="padding:4px 0">${roles.map((x, i) => `<button data-role="${i}">${esc(x.split(':')[0])}</button>`).join('')}<button data-role="all">All</button></div>` : ''}
+  <label class="fl">Decision (edit if needed)<textarea id="fdText" rows="4">${esc(plainCell(txt))}</textarea></label>
+  <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="fdAdd">Add to communiqué</button><button class="btn alt" data-close style="margin-left:auto">Cancel</button></div>`);
+  $('sheetBody').querySelectorAll('[data-role]').forEach(b => b.onclick = () => { $('fdText').value = b.dataset.role === 'all' ? plainCell(txt) : roles[+b.dataset.role]; $('sheetBody').querySelectorAll('[data-role]').forEach(x => x.setAttribute('aria-current', x === b)); });
+  $('fdAdd').onclick = () => {
+    const rider = $('fdRider').value.trim(), dec = $('fdText').value.trim();
+    if (!dec) return toast('Write the decision first');
+    addDecision({ rider, ref: `${P.art ? P.art + ' ' : ''}${r.n}`, what: r.t || g.t, decision: dec });
+    closeSheet();
+  };
+}
+function commLine(it, i) { return `${i + 1}. ${it.rider ? 'No. ' + it.rider + ' – ' : ''}${it.ref ? it.ref + ' – ' : ''}${it.decision}${it.what ? ' – ' + it.what : ''}`; }
+function viewComm() {
+  if (!hasDayTools()) { app().innerHTML = '<div class="empty">The communiqué is for rulebooks with a fines table.</div>'; return; }
+  const c = getComm(), d = getDay() || {};
+  app().innerHTML = `<section class="hero" style="grid-template-columns:1fr;margin-bottom:6px"><div><h1>Communiqué</h1><p>Decisions added from the Fines${isTrack() ? ' and Penalties' : ''} tabs collect here. Print it, or send it on WhatsApp.</p></div></section>
+  ${d.event ? '' : '<p class="note-s"><a href="#raceday">Set up race day</a> to fill in the competition name and date automatically.</p>'}
+  <div class="form"><div class="row3"><label class="fl">Communiqué No.<input id="cmNo" inputmode="numeric" value="${esc(c.no)}"></label><label class="fl">Race or session<input id="cmRace" value="${esc(c.race || '')}" placeholder="e.g. Elite Men Points Race final"></label></div></div>
+  <div id="cmList">${c.items.length ? c.items.map((it, i) => `<div class="cmi"><i>${i + 1}</i><div><b>${it.rider ? 'No. ' + esc(it.rider) : 'No number'}</b> <small>${esc(it.ref || '')} · ${esc(it.at || '')}</small><textarea data-cmtext="${i}" rows="2" aria-label="Decision ${i + 1}">${esc(it.decision)}</textarea>${it.what ? `<small>${esc(it.what)}</small>` : ''}</div><button class="fillr" data-cmdel="${i}" aria-label="Remove decision ${i + 1}">×</button></div>`).join('') : '<div class="empty">No decisions yet. In Fines, tap "Add" on a line' + (isTrack() ? '; in Penalties, tap a code' : '') + '.</div>'}</div>
+  <div class="acts" style="margin-top:10px"><button class="btn alt" id="cmManual">Add a line by hand</button></div>
+  <div class="acts" style="margin-top:6px"><button class="btn" id="cmPrint">Print or save as PDF</button><button class="btn alt" id="cmCopy">Copy for WhatsApp</button><a class="btn alt" id="cmWa" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Open WhatsApp</a></div>
+  <div class="acts" style="margin-top:6px"><button class="btn alt" id="cmNext">Start next communiqué</button></div>
+  <p class="note-s">Saved on this phone. Check every decision before it is published; the President of the Commissaires' Panel signs the communiqué.</p>`;
+  const persist = () => saveComm(c);
+  $('cmNo').oninput = e => { c.no = e.target.value; persist(); };
+  $('cmRace').oninput = e => { c.race = e.target.value; persist(); };
+  app().querySelectorAll('[data-cmtext]').forEach(t => t.oninput = () => { c.items[+t.dataset.cmtext].decision = t.value; persist(); });
+  app().querySelectorAll('[data-cmdel]').forEach(b => b.onclick = () => { c.items.splice(+b.dataset.cmdel, 1); persist(); viewComm(); });
+  const text = () => [`*${S.book.title.toUpperCase()} – COMMUNIQUÉ No. ${c.no}*`, [d.event, d.venue, d.date].filter(Boolean).join(' · '), c.race, '', ...c.items.map(commLine), '', "President of the Commissaires' Panel"].filter((x, i, a) => x !== '' || (a[i - 1] !== '' && i > 0)).join('\n');
+  $('cmWa').href = 'https://wa.me/?text=' + encodeURIComponent(text());
+  $('cmCopy').onclick = async () => { try { await navigator.clipboard.writeText(text()); toast('Communiqué copied'); } catch { toast('Copy not allowed here'); } };
+  $('cmManual').onclick = () => {
+    openSheet(`<h2>Add a line</h2><label class="fl">Rider or team number<input id="mlR" inputmode="numeric"></label><label class="fl">Article or code<input id="mlRef" placeholder="e.g. 3.10.008 2.3"></label><label class="fl">Decision<textarea id="mlD" rows="3"></textarea></label><div style="display:flex;gap:8px"><button class="btn" id="mlAdd">Add</button><button class="btn alt" data-close style="margin-left:auto">Cancel</button></div>`);
+    $('mlAdd').onclick = () => { const dec = $('mlD').value.trim(); if (!dec) return toast('Write the decision first'); addDecision({ rider: $('mlR').value.trim(), ref: $('mlRef').value.trim(), decision: dec }); closeSheet(); viewComm(); };
+  };
+  $('cmPrint').onclick = () => printHTML(`${S.book.title} – Communiqué No. ${c.no}`, `<p><b>${esc([d.event, d.venue, d.date].filter(Boolean).join(' · '))}</b>${c.race ? '<br>' + esc(c.race) : ''}</p>
+    <table><thead><tr><th style="width:5%">#</th><th style="width:10%">Rider / team</th><th style="width:14%">Article / code</th><th>Decision</th></tr></thead><tbody>${c.items.map((it, i) => `<tr><td>${i + 1}</td><td>${esc(it.rider || '')}</td><td>${esc(it.ref || '')}</td><td>${esc(it.decision)}${it.what ? '<br><small>' + esc(it.what) + '</small>' : ''}</td></tr>`).join('') || '<tr><td colspan="4">No decisions.</td></tr>'}</tbody></table>
+    <p style="margin-top:28px">Time of publication: __________ &nbsp;&nbsp;&nbsp; President of the Commissaires' Panel: ______________________</p>`, false);
+  $('cmNext').onclick = () => openSheet(`<h2>Start communiqué No. ${(+c.no || 0) + 1}?</h2><p>This clears the ${c.items.length} decision${c.items.length === 1 ? '' : 's'} on this one. Print or send it first.</p><div style="display:flex;gap:8px"><button class="btn red" id="cmGo">Clear and start next</button><button class="btn alt" data-close>Cancel</button></div>`) || ($('cmGo').onclick = () => { saveComm({ no: (+c.no || 0) + 1, race: '', items: [] }); closeSheet(); viewComm(); });
+}
+
+/* share an article, text size */
+async function shareArticle(a) {
+  const url = location.origin + location.pathname + '#' + a.id;
+  const title = `UCI ${S.book.title} – article ${a.n}`;
+  try { if (navigator.share) { await navigator.share({ title, text: title, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(title + '\n' + url); toast('Link copied. Paste it in WhatsApp.'); } catch { toast(url); }
+}
+const FZ = [0.9, 1, 1.12, 1.25, 1.4];
+function applyFz() { document.documentElement.style.setProperty('--fz', FZ[LS.get('trr-fz', 1)] || 1); }
+applyFz();
+
+/* ---------- lap & bell sheets (logic from Ajit Singh's Points Race Tool V2 and Omnium Tool V15) ---------- */
+const LB_TABLE = { // Points Race laps [heat, final] by class, track and category
+  std: { '166': { ME: [90, 180], WE: [60, 120], MJ: [60, 120], WJ: [60, 90] }, '200': { ME: [70, 150], WE: [50, 100], MJ: [50, 100], WJ: [40, 80] }, '250': { ME: [60, 120], WE: [40, 80], MJ: [40, 80], WJ: [40, 60] }, '285.71': { ME: [56, 105], WE: [42, 70], MJ: [42, 70], WJ: [35, 56] }, '333.33': { ME: [42, 90], WE: [30, 60], MJ: [30, 60], WJ: [30, 48] }, '400': { ME: [35, 75], WE: [25, 50], MJ: [25, 50], WJ: [20, 40] } },
+  wc: { '200': { ME: [100, 200], WE: [75, 125], MJ: [75, 125], WJ: [50, 100] }, '250': { ME: [80, 160], WE: [60, 100], MJ: [60, 100], WJ: [40, 80] }, '285.71': { ME: [70, 140], WE: [56, 84], MJ: [56, 84], WJ: [35, 70] }, '333.33': { ME: [60, 120], WE: [48, 75], MJ: [48, 75], WJ: [30, 60] }, '400': { ME: [50, 100], WE: [40, 65], MJ: [40, 60], WJ: [25, 50] } }
+};
+const LB_COL = { bell: '#fff0a8', final: '#fdd696', sprint: '#e3f4e7', km: '#e6eefb' };
+const LB_RACES = [['points', 'Points Race'], ['scratch', 'Scratch Race'], ['tempo', 'Tempo Race'], ['elim', 'Elimination Race'], ['omnium', 'Omnium (all 4 races)']];
+function lbState() {
+  return Object.assign({ race: 'points', track: '250', gender: 'Men', cat: 'Elite', cls: 'std', round: 'final', dbl: true, laps: '', km: '', riders: 24, layout: 'grid', label: '' }, LS.get('trr-lapbell', {}));
+}
+const lbCat = st => (st.gender === 'Men' ? 'M' : 'W') + (st.cat === 'Elite' ? 'E' : 'J');
+function lbPointsLaps(st) { const t = (LB_TABLE[st.cls] || {})[st.track]; const v = t && t[lbCat(st)]; return v ? v[st.round === 'heat' ? 0 : 1] : null; }
+function lbSchedule(laps, t) { // art. 3.2.116 – 3.2.117
+  const iv = Math.abs(t - 333.33) < 0.01 ? 8 : (t < 333.33 ? 10 : 5);
+  if (laps < iv) return { interval: iv, first: null, sprints: [] };
+  const rem = laps % iv, first = iv + rem, sprints = [];
+  for (let l = first; l <= laps; l += iv) sprints.push(l);
+  return { interval: iv, first, sprints };
+}
+// lap model: cells [{lap, board, kind, label}]
+function lbModel(type, st, omn) {
+  const t = parseFloat(st.track) || 250, jr = st.cat === 'Junior', gl = `${st.gender} ${st.cat}`;
+  const lapsFor = km => Math.round(km * 1000 / t);
+  if (type === 'scratch' || type === 'tempo') {
+    const km = omn ? (jr ? 7.5 : 10) : (parseFloat(st.km) || (jr ? 7.5 : 10));
+    const L = omn ? lapsFor(km) : (parseInt(st.laps) || lapsFor(km)); const cells = [];
+    for (let i = 1; i <= L; i++) {
+      const board = L - i + 1; let c = { lap: i, board, kind: '', label: '' };
+      if (type === 'scratch') { if (board === 1) c = { ...c, kind: 'final', label: 'BELL · LAST LAP' }; else if (board * t <= 1000) c = { ...c, kind: 'km', label: 'final km' }; }
+      else { const s = i - 4; if (i === 5) c = { ...c, kind: 'bell', label: 'BELL · S1' }; else if (board === 1) c = { ...c, kind: 'final', label: `BELL · S${s} LAST` }; else if (s >= 1) c = { ...c, kind: 'sprint', label: 'S' + s }; }
+      cells.push(c);
+    }
+    const note = type === 'scratch' ? `Scratch ${gl}: ${L} laps. Bell on the last lap (art. 3.2.017bis). Shaded boxes = final kilometre (a fall there is ranked after the finishers, art. 3.2.251ter).`
+      : `Tempo ${gl}: ${L} laps. First 4 laps no sprint; ring the bell as the head of the race starts lap 5 (art. 3.2.261), then 1 point for the first rider every lap (${Math.max(0, L - 4)} sprints); bell again on the last lap.`;
+    return { title: (omn ? (type === 'scratch' ? 'OM1 ' : 'OM2 ') : '') + (type === 'scratch' ? 'Scratch Race' : 'Tempo Race'), laps: L, track: t, cells, cols: 10, align: 'end', note };
+  }
+  if (type === 'elim') {
+    const N = Math.max(3, parseInt(st.riders) || 24), iv = t < 200 ? 3 : (t < 333.33 - 0.01 ? 2 : 1), nS = N - 1, L = nS * iv, bell = t < 333.33 - 0.01, cells = [];
+    for (let i = 1; i <= L; i++) {
+      const board = L - i + 1; let c = { lap: i, board, kind: '', label: '' };
+      if (i % iv === 0) { const k = i / iv, left = N - k; c = k === nS ? { ...c, kind: 'final', label: (bell ? 'BELL · ' : '') + 'FINAL 2' } : { ...c, kind: bell ? 'bell' : 'sprint', label: `${bell ? 'BELL · ' : ''}E${k} ${left} left` }; }
+      cells.push(c);
+    }
+    const note = `Elimination ${gl}: ${N} riders, ${nS} sprints, one every ${iv === 1 ? 'lap' : iv + ' laps'} (art. 3.2.222) = ${L} laps.${bell ? ' The lap before each elimination is marked by the bell.' : ' On 333.33 m and longer tracks there is a sprint every lap — no bell.'} "E5 18 left" = 5th elimination, 18 riders left after it. The last two ride the final sprint.`;
+    return { title: (omn ? 'OM3 ' : '') + 'Elimination Race', laps: L, track: t, cells, cols: iv === 3 ? 9 : 10, align: 'start', note };
+  }
+  // points race (also OM4)
+  const L = omn ? lapsFor(st.gender === 'Men' ? (jr ? 20 : 25) : (jr ? 15 : 20)) : (parseInt(st.laps) || lbPointsLaps(st) || 0);
+  const sc = lbSchedule(L, t), dbl = omn ? true : !!st.dbl, cells = [];
+  for (let i = 1; i <= L; i++) {
+    const board = L - i + 1, si = sc.sprints.indexOf(i); let c = { lap: i, board, kind: '', label: '' };
+    if (si >= 0) { const last = si === sc.sprints.length - 1; c = { ...c, kind: last ? 'final' : 'bell', label: last ? `BELL · FINAL${dbl ? ' ×2' : ''}` : `BELL · S${si + 1}` }; }
+    cells.push(c);
+  }
+  const note = `Points Race ${gl}: ${L} laps, ${sc.sprints.length} sprints every ${sc.interval} laps${sc.first && sc.first !== sc.interval ? ` (first after ${sc.first} laps)` : ''} (art. 3.2.116–117). Bell on each sprint lap; ${dbl ? 'final sprint double points 10-6-4-2' : 'final sprint 5-3-2-1'}.`;
+  return { title: (omn ? 'OM4 ' : '') + 'Points Race' + (!omn && st.round === 'heat' ? ' – heat' : ''), laps: L, track: t, cells, cols: sc.interval === 5 ? 10 : sc.interval, align: 'end', first: sc.first, note };
+}
+function lbRows(m) {
+  const cells = []; let shift = 0;
+  if (m.align === 'end') { shift = (m.cols - (m.laps % m.cols)) % m.cols; if (m.first) shift = (m.cols - (m.first % m.cols)) % m.cols; }
+  for (let i = 0; i < shift; i++) cells.push(null);
+  cells.push(...m.cells); while (cells.length % m.cols) cells.push(null);
+  const rows = []; for (let i = 0; i < cells.length; i += m.cols) rows.push(cells.slice(i, i + m.cols));
+  return rows;
+}
+function lbGridHTML(m) {
+  const rows = lbRows(m);
+  return `<div class="lbneu"><b>${m.laps}</b> · Neutralised lap — flying start as the head of the race crosses the line</div>
+  <table class="lbg">${rows.map(r => `<tr>${r.map(c => c ? `<td style="background:${LB_COL[c.kind] || '#fff'}"><b>${c.board}</b><span><i>L${c.lap}</i>${c.label ? `<em>${esc(c.label)}</em>` : ''}</span></td>` : '<td class="lbx"></td>').join('')}</tr>`).join('')}</table>`;
+}
+function lbListHTML(m) {
+  return `<table class="lbl"><thead><tr><th>Laps to go (board)</th><th>Lap</th><th>Bell</th><th>Sprint / note</th><th>Lap gained / lost (bib)</th><th>Remarks</th></tr></thead><tbody>
+  <tr style="background:#e6e6e6"><td><b>${m.laps}</b></td><td>N</td><td></td><td><i>Neutralised lap — flying start</i></td><td></td><td></td></tr>
+  ${m.cells.map(c => `<tr style="background:${LB_COL[c.kind] || '#fff'}"><td><b>${c.board}</b></td><td>${c.lap}</td><td>${/BELL/.test(c.label) ? 'BELL' : ''}</td><td>${esc(c.label.replace(/^BELL · /, ''))}</td><td></td><td></td></tr>`).join('')}</tbody></table>`;
+}
+function lbLegend(m) {
+  return `<p class="lbnote">${esc(m.note)}</p><p class="lbnote">Big number = lap board (laps to go). Strike through each box as the head of the race crosses the line. BELL: ring as the head of the race starts that lap.</p>
+  <div class="lbleg">${[['bell', 'Bell lap'], ['final', 'Last lap / final sprint'], ['sprint', 'Sprint lap (no bell)'], ['km', 'Final km']].map(([k, l]) => `<span><i style="background:${LB_COL[k]}"></i>${l}</span>`).join('')}</div>`;
+}
+function lbPageHTML(m, st, layout) {
+  const d = (S.book && hasDayTools() && getDay()) || {};
+  const head = [d.event, st.label].filter(Boolean).join(' — ');
+  const sub = [d.date, d.venue, `Track ${m.track} m`, `${m.laps} laps (${Math.round(m.laps * m.track / 10) / 100} km)`, `${st.gender} ${st.cat}`].filter(Boolean).join('   |   ');
+  return `<div class="lbpage"><p class="lbhead"><b>${esc(head || m.title)}</b><br>${esc(sub)}</p>${layout === 'list' ? lbListHTML(m) : lbGridHTML(m)}${lbLegend(m)}<p class="lbsign">Lap &amp; bell official: ______________________ &nbsp;&nbsp; Signature: ________________</p></div>`;
+}
+function viewLapBell() {
+  const st = lbState(), t = parseFloat(st.track);
+  const isOm = st.race === 'omnium';
+  const ptsDefault = lbPointsLaps(st);
+  const models = isOm ? ['scratch', 'tempo', 'elim', 'points'].map(x => lbModel(x, st, true)) : [lbModel(st.race, st, false)];
+  const opt = (id, val, list) => `<select id="${id}">${list.map(([v, n]) => `<option value="${v}"${String(val) === String(v) ? ' selected' : ''}>${n}</option>`).join('')}</select>`;
+  app().innerHTML = `<section class="hero" style="grid-template-columns:1fr;margin-bottom:6px"><div><h1>Lap &amp; bell sheets</h1><p>For the lap-board and bell official. Pick the race; the laps, sprints and bells follow the UCI articles.</p></div></section>
+  <div class="form lbform">
+    <label class="fl">Race${opt('lbRace', st.race, LB_RACES)}</label>
+    <div class="row3"><label class="fl">Track${opt('lbTrack', st.track, [['166', '166 m'], ['200', '200 m'], ['250', '250 m'], ['285.71', '285.71 m'], ['333.33', '333.33 m'], ['400', '400 m'], ['500', '500 m']])}</label>
+    <label class="fl">Gender${opt('lbGender', st.gender, [['Men', 'Men'], ['Women', 'Women']])}</label><label class="fl">Category${opt('lbCat', st.cat, [['Elite', 'Elite'], ['Junior', 'Junior']])}</label></div>
+    ${st.race === 'points' ? `<div class="row3"><label class="fl">Level${opt('lbCls', st.cls, [['std', 'Standard'], ['wc', 'World Cup / Worlds level']])}</label><label class="fl">Round${opt('lbRound', st.round, [['final', 'Final'], ['heat', 'Qualifying heat']])}</label>
+      <label class="fl">Laps<input id="lbLaps" type="number" inputmode="numeric" value="${esc(st.laps)}" placeholder="${ptsDefault || 'enter laps'}"></label></div>
+      <label class="fl chk"><input type="checkbox" id="lbDbl"${st.dbl ? ' checked' : ''}> Final sprint double points (10-6-4-2)</label>` : ''}
+    ${st.race === 'scratch' || st.race === 'tempo' ? `<div class="row3"><label class="fl">Distance (km)<input id="lbKm" type="number" inputmode="decimal" step="0.5" value="${esc(st.km)}" placeholder="${st.cat === 'Junior' ? '7.5' : '10'}"></label><label class="fl">or laps<input id="lbLaps" type="number" inputmode="numeric" value="${esc(st.laps)}" placeholder="${Math.round((parseFloat(st.km) || (st.cat === 'Junior' ? 7.5 : 10)) * 1000 / t)}"></label></div>` : ''}
+    ${st.race === 'elim' ? `<label class="fl">Riders starting<input id="lbRiders" type="number" inputmode="numeric" min="3" max="40" value="${esc(st.riders)}"></label>` : ''}
+    ${isOm ? `<label class="fl">Riders starting the elimination (OM3)<input id="lbRiders" type="number" inputmode="numeric" min="3" max="40" value="${esc(st.riders)}"></label><p class="note-s">Omnium distances (art. 3.2.247): Scratch and Tempo 10 km Elite, 7.5 km Junior; Points Race 25 km Men Elite, 20 km Women Elite and Men Junior, 15 km Women Junior.</p>` : ''}
+    <div class="row3"><label class="fl">Race name on the sheet<input id="lbLabel" value="${esc(st.label)}" placeholder="e.g. Men Elite Points Race final"></label><label class="fl">Layout${opt('lbLayout', st.layout, [['grid', 'One-page grid'], ['list', 'Detailed list with record columns']])}</label></div>
+  </div>
+  ${models.map(m => `<div class="lbprev"><h3>${esc(m.title)} · ${m.laps} laps</h3>${m.laps ? (st.layout === 'list' ? `<div class="scroll" style="max-height:60vh">${lbListHTML(m)}</div>` : `<div class="scroll">${lbGridHTML(m)}</div>`) + `<p class="note-s">${esc(m.note)}</p>` : '<div class="empty">Enter the number of laps.</div>'}</div>`).join('')}
+  <div class="acts" style="margin-top:10px"><button class="btn" id="lbPrint">Print or save as PDF${isOm ? ' (4 pages)' : ''}</button></div>
+  <p class="note-s">Based on the lap &amp; bell charts of the Points Race Tool and Omnium Tool by Ajit Singh. Check laps against the technical guide of the competition.</p>`;
+  const save = () => { LS.set('trr-lapbell', st); viewLapBell(); };
+  [['lbRace', 'race'], ['lbTrack', 'track'], ['lbGender', 'gender'], ['lbCat', 'cat'], ['lbCls', 'cls'], ['lbRound', 'round'], ['lbLayout', 'layout']].forEach(([id, k]) => { const el = $(id); if (el) el.onchange = () => { st[k] = el.value; if (k !== 'layout') st.laps = ''; save(); }; });
+  [['lbLaps', 'laps'], ['lbKm', 'km'], ['lbRiders', 'riders'], ['lbLabel', 'label']].forEach(([id, k]) => { const el = $(id); if (el) el.onchange = () => { st[k] = el.value.trim(); if (k === 'km') st.laps = ''; save(); }; });
+  if ($('lbDbl')) $('lbDbl').onchange = e => { st.dbl = e.target.checked; save(); };
+  $('lbPrint').onclick = () => {
+    const ok = models.filter(m => m.laps);
+    if (!ok.length) return toast('Enter the number of laps first');
+    printHTML('Lap & bell chart' + (isOm ? ' — Omnium' : ' — ' + ok[0].title), ok.map((m, i) => (i ? '<div class="pbreak"></div>' + `<h2 class="lbt">${esc(m.title)}</h2>` : `<h2 class="lbt">${esc(m.title)}</h2>`) + lbPageHTML(m, st, st.layout)).join(''), false);
+  };
+}
 
 /* ---------- sheets ---------- */
 function openSheet(html) { $('sheetBody').innerHTML = html; $('sheet').hidden = false; }
@@ -879,6 +1151,9 @@ $('menuBtn').addEventListener('click', () => {
   openSheet(`<h2>Menu</h2>
   ${standalone() ? '' : `<button class="mi" data-inst="1"><span><b>Install on this phone</b><small>${installEvt ? 'Adds an app icon to your home screen. Works offline.' : isIOS ? 'In Safari: tap Share, then "Add to Home Screen".' : 'In Chrome: open the ⋮ menu, then "Install app" or "Add to Home screen".'}</small></span></button>`}
   <button class="mi" data-share="1"><span><b>Copy link to share</b><small>${esc(location.origin + location.pathname)}</small></span></button>
+  ${hasDayTools() ? `<button class="mi" data-go2="raceday"><span><b>Race day</b><small>${getDay() ? esc(getDay().event || 'Set') + ' · tap to change' : 'Set the competition and fines column'}</small></span></button>
+  <button class="mi" data-go2="comm"><span><b>Communiqué</b><small>${getComm().items.length} decision${getComm().items.length === 1 ? '' : 's'} on No. ${esc(getComm().no)}</small></span></button>` : ''}
+  <div class="fzrow"><b>Text size</b><button data-fz="-1" aria-label="Smaller text">A−</button><span id="fzv">${Math.round((FZ[LS.get('trr-fz', 1)] || 1) * 100)}%</span><button data-fz="1" aria-label="Larger text">A+</button></div>
   <button class="mi" data-go2="changes"><span><b>What changed in this version</b><small>${S.changed ? S.changed.size : 0} articles marked by the UCI</small></span></button>
   <p class="note-s">Version ${esc(S.book ? S.book.version : '')}${v ? ' · added ' + esc(new Date(v.at).toLocaleDateString()) : ''}. The app checks for a newer version each time it opens with internet.</p>
   <p class="note-s">Text was read automatically from the official UCI PDF. Tables and drawings may lose their layout: use "PDF p." on any article to see the original page. The PDF is the official text.</p>
